@@ -1,0 +1,14 @@
+{
+  "name": "@enterarch/archimate-core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Canonical EnterArch contracts (Zod), edition inventories, model operations and transactional history. UI-independent.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

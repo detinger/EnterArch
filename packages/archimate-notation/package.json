@@ -1,0 +1,14 @@
+{
+  "name": "@enterarch/archimate-notation",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Edition-specific notation registry: element outlines, glyphs, relationship lines and ends, with review status.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*"
+  }
+}

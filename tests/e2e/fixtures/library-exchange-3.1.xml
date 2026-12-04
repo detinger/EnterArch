@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="id-model">
+  <name xml:lang="en">Library services</name>
+  <elements>
+    <element identifier="id-a" xsi:type="BusinessActor"><name xml:lang="en">Librarian</name></element>
+    <element identifier="id-p" xsi:type="BusinessProcess"><name xml:lang="en">Lend book</name></element>
+    <element identifier="id-f" xsi:type="ApplicationFunction"><name xml:lang="en">Record loan</name></element>
+    <element identifier="id-s" xsi:type="ApplicationService"><name xml:lang="en">Loan service</name></element>
+    <element identifier="id-c" xsi:type="ApplicationComponent"><name xml:lang="en">Library system</name></element>
+    <element identifier="id-ct" xsi:type="Contract"><name xml:lang="en">Borrowing terms</name></element>
+  </elements>
+  <relationships>
+    <relationship identifier="id-r1" xsi:type="Assignment" source="id-a" target="id-p"/>
+    <relationship identifier="id-r2" xsi:type="Assignment" source="id-c" target="id-f"/>
+    <relationship identifier="id-r3" xsi:type="Realization" source="id-f" target="id-s"/>
+    <relationship identifier="id-r4" xsi:type="Serving" source="id-s" target="id-p"/>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="id-v" xsi:type="Diagram">
+        <name xml:lang="en">Loans</name>
+        <node identifier="id-n1" elementRef="id-a" xsi:type="Element" x="20" y="20" w="120" h="55"/>
+        <node identifier="id-n2" elementRef="id-p" xsi:type="Element" x="200" y="20" w="120" h="55"/>
+        <node identifier="id-n3" elementRef="id-s" xsi:type="Element" x="200" y="140" w="120" h="55"/>
+        <connection identifier="id-c1" relationshipRef="id-r1" xsi:type="Relationship" source="id-n1" target="id-n2"/>
+        <connection identifier="id-c2" relationshipRef="id-r4" xsi:type="Relationship" source="id-n3" target="id-n2"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

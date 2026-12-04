@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original negative fixture: references that resolve to nothing.
+     Semantic references (relationship ends, propertyDefinitionRef) are import errors;
+     view references (elementRef, relationshipRef, connection ends) are warnings. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       identifier="model-dangling">
+  <name xml:lang="en">Dangling references</name>
+  <elements>
+    <element identifier="d-actor" xsi:type="BusinessActor">
+      <name xml:lang="en">Dock Worker</name>
+      <properties>
+        <property propertyDefinitionRef="pd-missing">
+          <value>orphan value</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="d-role" xsi:type="BusinessRole">
+      <name xml:lang="en">Crane Operator</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="d-assign" source="d-actor" target="d-role" xsi:type="Assignment"/>
+    <relationship identifier="d-broken" source="d-actor" target="d-nowhere" xsi:type="Serving"/>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="d-view" xsi:type="Diagram">
+        <name xml:lang="en">Dock</name>
+        <node identifier="d-n1" elementRef="d-actor" xsi:type="Element" x="10" y="10" w="120" h="55"/>
+        <node identifier="d-n2" elementRef="d-ghost" xsi:type="Element" x="200" y="10" w="120" h="55"/>
+        <node identifier="d-n3" elementRef="d-role" xsi:type="Element" x="400" y="10" w="120" h="55"/>
+        <connection identifier="d-c1" relationshipRef="d-missing-rel" xsi:type="Relationship" source="d-n1" target="d-n3"/>
+        <connection identifier="d-c2" relationshipRef="d-assign" xsi:type="Relationship" source="d-n1" target="d-n-missing"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

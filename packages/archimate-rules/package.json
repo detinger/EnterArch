@@ -1,0 +1,14 @@
+{
+  "name": "@enterarch/archimate-rules",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Edition rule packages, relationship legality, validator and modelling-assistant candidates. UI-independent.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*"
+  }
+}

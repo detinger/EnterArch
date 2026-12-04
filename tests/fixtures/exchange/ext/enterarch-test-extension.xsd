@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original test schema for a made-up extension namespace. Used only to validate
+     tests/fixtures/exchange/extensions.xml, whose extension content the exchange XSDs accept
+     through strict ##other wildcards. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:x-enterarch:test-extension"
+           xmlns="urn:x-enterarch:test-extension"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+  <xs:element name="note">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+          <xs:attribute name="kind" type="xs:string"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="audit">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="entry" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:simpleContent>
+              <xs:extension base="xs:string">
+                <xs:attribute name="by" type="xs:string" use="required"/>
+                <xs:attribute name="on" type="xs:date" use="required"/>
+              </xs:extension>
+            </xs:simpleContent>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:attribute name="reviewed" type="xs:boolean"/>
+  <xs:attribute name="owner" type="xs:string"/>
+</xs:schema>

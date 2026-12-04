@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original negative fixture: one identifier used by two elements and by a node. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       identifier="model-dup">
+  <name xml:lang="en">Duplicate identifiers</name>
+  <elements>
+    <element identifier="dup-1" xsi:type="BusinessActor">
+      <name xml:lang="en">First Pilot</name>
+    </element>
+    <element identifier="dup-1" xsi:type="BusinessRole">
+      <name xml:lang="en">Second Pilot</name>
+    </element>
+    <element identifier="dup-2" xsi:type="BusinessProcess">
+      <name xml:lang="en">Pilot a Vessel</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="dup-r" source="dup-1" target="dup-2" xsi:type="Assignment"/>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="dup-view" xsi:type="Diagram">
+        <name xml:lang="en">Pilots</name>
+        <node identifier="dup-2" elementRef="dup-1" xsi:type="Element" x="10" y="10" w="120" h="55"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

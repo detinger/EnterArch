@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Old library model" id="7a3c91de" version="3.1.1">
+  <folder name="Business" id="1b2c3d4e" type="business">
+    <element xsi:type="archimate:BusinessActor" id="2c3d4e5f" name="Librarian"/>
+    <element xsi:type="archimate:BusinessService" id="3d4e5f60" name="Lending"/>
+  </folder>
+  <folder name="Relations" id="4e5f6071" type="relations">
+    <element xsi:type="archimate:UsedByRelationship" id="5f607182" source="3d4e5f60" target="2c3d4e5f"/>
+  </folder>
+</archimate:model>

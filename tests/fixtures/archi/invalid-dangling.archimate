@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Dangling references" id="id-model" version="4.9.0">
+  <folder name="Business" id="id-f-business" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Librarian" id="id-librarian"/>
+    <element xsi:type="archimate:BusinessRole" name="Desk duty" id="id-desk" profiles="id-p-missing"/>
+  </folder>
+  <folder name="Relations" id="id-f-relations" type="relations">
+    <element xsi:type="archimate:AssignmentRelationship" id="id-r-ok" source="id-librarian" target="id-desk"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-r-dangling" source="id-librarian" target="id-not-there"/>
+  </folder>
+  <folder name="Views" id="id-f-views" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Desk" id="id-view">
+      <child xsi:type="archimate:DiagramObject" id="id-n-librarian" archimateElement="id-librarian">
+        <bounds x="24" y="24" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-gone" source="id-n-librarian" target="id-n-ghost" archimateRelationship="id-r-gone"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-ghost" archimateElement="id-ghost">
+        <bounds x="240" y="24" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramModelReference" id="id-n-ref" model="id-view-gone">
+        <bounds x="24" y="120" width="120" height="55"/>
+      </child>
+    </element>
+  </folder>
+</archimate:model>

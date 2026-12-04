@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+.vite/
+conformance/cache/
+
+# Local working files (models from users; never committed)
+TEMP/

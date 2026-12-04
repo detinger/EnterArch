@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original synthetic fixture (not derived from any Open Group, Archi or case-study file).
+     Covers every ArchiMate 3.x element type, every relationship type, access modes, a directed
+     association, influence modifiers, And/Or junctions, property definitions, organizations,
+     metadata, a viewpoint definition, two views with nested nodes, bendpoints, labels, a
+     container, a line connection, styles and multi-language text. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd"
+       identifier="model-ferry" version="1.4">
+  <name xml:lang="en">Harbour Ferry Cooperative</name>
+  <name xml:lang="de">Hafenfähren-Genossenschaft</name>
+  <documentation xml:lang="en">A small ferry cooperative moving from paper tickets to e-tickets.</documentation>
+  <properties>
+    <property propertyDefinitionRef="pd-owner">
+      <value xml:lang="en">Architecture team</value>
+    </property>
+  </properties>
+  <metadata>
+    <schema>Dublin Core</schema>
+    <schemaversion>1.1</schemaversion>
+  </metadata>
+  <elements>
+    <!-- Business -->
+    <element identifier="ba-coop" xsi:type="BusinessActor">
+      <name xml:lang="en">Ferry Cooperative</name>
+      <name xml:lang="de">Fährgenossenschaft</name>
+      <documentation xml:lang="en">Member-owned operator of three ferries.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-owner">
+          <value xml:lang="en">Harbour board</value>
+          <value xml:lang="fr">Conseil du port</value>
+        </property>
+        <property propertyDefinitionRef="pd-since">
+          <value>1987-05-01</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="ba-traveller" xsi:type="BusinessActor">
+      <name xml:lang="en">Traveller</name>
+    </element>
+    <element identifier="ba-commuter" xsi:type="BusinessActor">
+      <name xml:lang="en">Commuter</name>
+    </element>
+    <element identifier="br-skipper" xsi:type="BusinessRole">
+      <name xml:lang="en">Skipper</name>
+    </element>
+    <element identifier="br-clerk" xsi:type="BusinessRole">
+      <name xml:lang="en">Ticketing Clerk</name>
+    </element>
+    <element identifier="bc-crew" xsi:type="BusinessCollaboration">
+      <name xml:lang="en">Crossing Crew</name>
+    </element>
+    <element identifier="bi-counter" xsi:type="BusinessInterface">
+      <name xml:lang="en">Harbour Ticket Counter</name>
+    </element>
+    <element identifier="bp-sell" xsi:type="BusinessProcess">
+      <name xml:lang="en">Sell Crossing Ticket</name>
+      <properties>
+        <property propertyDefinitionRef="pd-capacity">
+          <value>240</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="bf-fleet" xsi:type="BusinessFunction">
+      <name xml:lang="en">Fleet Operations</name>
+    </element>
+    <element identifier="bx-boarding" xsi:type="BusinessInteraction">
+      <name xml:lang="en">Joint Boarding Check</name>
+    </element>
+    <element identifier="be-arrival" xsi:type="BusinessEvent">
+      <name xml:lang="en">Traveller Arrives at Quay</name>
+    </element>
+    <element identifier="bs-crossing" xsi:type="BusinessService">
+      <name xml:lang="en">Harbour Crossing</name>
+      <properties>
+        <property propertyDefinitionRef="pd-departure">
+          <value>06:45:00</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="bo-ticket" xsi:type="BusinessObject">
+      <name xml:lang="en">Crossing Ticket</name>
+    </element>
+    <element identifier="ct-season" xsi:type="Contract">
+      <name xml:lang="en">Season Pass Agreement</name>
+      <documentation xml:lang="en">Terms for unlimited crossings over twelve months.</documentation>
+    </element>
+    <element identifier="rp-stub" xsi:type="Representation">
+      <name xml:lang="en">Printed Ticket Stub</name>
+    </element>
+    <element identifier="pd-season" xsi:type="Product">
+      <name xml:lang="en">Season Pass</name>
+    </element>
+    <!-- Application -->
+    <element identifier="ac-booking" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Booking System</name>
+      <properties>
+        <property propertyDefinitionRef="pd-cost">
+          <value>18500.00</value>
+        </property>
+        <property propertyDefinitionRef="pd-live">
+          <value>true</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="ac-payment" xsi:type="ApplicationComponent">
+      <name xml:lang="en">Payment Gateway</name>
+    </element>
+    <element identifier="acl-integration" xsi:type="ApplicationCollaboration">
+      <name xml:lang="en">Booking and Payment Integration</name>
+    </element>
+    <element identifier="ai-web" xsi:type="ApplicationInterface">
+      <name xml:lang="en">Booking Web Form</name>
+    </element>
+    <element identifier="af-fares" xsi:type="ApplicationFunction">
+      <name xml:lang="en">Fare Calculation</name>
+    </element>
+    <element identifier="ax-settle" xsi:type="ApplicationInteraction">
+      <name xml:lang="en">Payment Settlement Exchange</name>
+    </element>
+    <element identifier="ap-issue" xsi:type="ApplicationProcess">
+      <name xml:lang="en">Issue E-Ticket</name>
+    </element>
+    <element identifier="ae-paid" xsi:type="ApplicationEvent">
+      <name xml:lang="en">Payment Confirmed</name>
+    </element>
+    <element identifier="as-booking" xsi:type="ApplicationService">
+      <name xml:lang="en">Online Booking</name>
+    </element>
+    <element identifier="do-booking" xsi:type="DataObject">
+      <name xml:lang="en">Booking Record</name>
+    </element>
+    <!-- Technology -->
+    <element identifier="nd-server" xsi:type="Node">
+      <name xml:lang="en">Harbour Server</name>
+    </element>
+    <element identifier="dv-scanner" xsi:type="Device">
+      <name xml:lang="en">Gangway Ticket Scanner</name>
+    </element>
+    <element identifier="ss-db" xsi:type="SystemSoftware">
+      <name xml:lang="en">Booking Database Engine</name>
+    </element>
+    <element identifier="tc-cluster" xsi:type="TechnologyCollaboration">
+      <name xml:lang="en">Server and Scanner Cluster</name>
+    </element>
+    <element identifier="ti-sync" xsi:type="TechnologyInterface">
+      <name xml:lang="en">Scanner Sync Port</name>
+    </element>
+    <element identifier="pa-quay" xsi:type="Path">
+      <name xml:lang="en">Quay Data Link</name>
+    </element>
+    <element identifier="cn-wifi" xsi:type="CommunicationNetwork">
+      <name xml:lang="en">Harbour Wi-Fi</name>
+    </element>
+    <element identifier="tf-hosting" xsi:type="TechnologyFunction">
+      <name xml:lang="en">Data Hosting</name>
+    </element>
+    <element identifier="tp-backup" xsi:type="TechnologyProcess">
+      <name xml:lang="en">Nightly Backup</name>
+    </element>
+    <element identifier="tx-handshake" xsi:type="TechnologyInteraction">
+      <name xml:lang="en">Scanner Synchronisation Handshake</name>
+    </element>
+    <element identifier="te-power" xsi:type="TechnologyEvent">
+      <name xml:lang="en">Power Restored</name>
+    </element>
+    <element identifier="ts-storage" xsi:type="TechnologyService">
+      <name xml:lang="en">Booking Storage</name>
+    </element>
+    <element identifier="ar-war" xsi:type="Artifact">
+      <name xml:lang="en">booking-app.war</name>
+    </element>
+    <!-- Physical -->
+    <element identifier="eq-ferry" xsi:type="Equipment">
+      <name xml:lang="en">Ferry MV Lantern</name>
+    </element>
+    <element identifier="fa-terminal" xsi:type="Facility">
+      <name xml:lang="en">North Quay Terminal</name>
+    </element>
+    <element identifier="dn-fuel" xsi:type="DistributionNetwork">
+      <name xml:lang="en">Fuel Supply Line</name>
+    </element>
+    <element identifier="ma-diesel" xsi:type="Material">
+      <name xml:lang="en">Marine Diesel</name>
+    </element>
+    <!-- Motivation -->
+    <element identifier="sh-commuters" xsi:type="Stakeholder">
+      <name xml:lang="en">Commuting Travellers</name>
+    </element>
+    <element identifier="dr-demand" xsi:type="Driver">
+      <name xml:lang="en">Rising Commuter Demand</name>
+    </element>
+    <element identifier="as-queues" xsi:type="Assessment">
+      <name xml:lang="en">Queues at Peak Hours</name>
+    </element>
+    <element identifier="go-punctual" xsi:type="Goal">
+      <name xml:lang="en">Punctual Crossings</name>
+    </element>
+    <element identifier="oc-boarding" xsi:type="Outcome">
+      <name xml:lang="en">Boarding Under Five Minutes</name>
+    </element>
+    <element identifier="pr-digital" xsi:type="Principle">
+      <name xml:lang="en">Digital First</name>
+    </element>
+    <element identifier="rq-scan" xsi:type="Requirement">
+      <name xml:lang="en">Scan Tickets at the Gangway</name>
+    </element>
+    <element identifier="cs-eu" xsi:type="Constraint">
+      <name xml:lang="en">Keep Personal Data in the EU</name>
+    </element>
+    <element identifier="me-loyalty" xsi:type="Meaning">
+      <name xml:lang="en">Loyalty Commitment</name>
+    </element>
+    <element identifier="va-time" xsi:type="Value">
+      <name xml:lang="en">Time Saved</name>
+    </element>
+    <!-- Strategy -->
+    <element identifier="rs-fleet" xsi:type="Resource">
+      <name xml:lang="en">Ferry Fleet</name>
+    </element>
+    <element identifier="cp-ticketing" xsi:type="Capability">
+      <name xml:lang="en">Ticketing</name>
+    </element>
+    <element identifier="vs-journey" xsi:type="ValueStream">
+      <name xml:lang="en">Commuter Journey</name>
+    </element>
+    <element identifier="ca-digitise" xsi:type="CourseOfAction">
+      <name xml:lang="en">Digitise Ticketing</name>
+    </element>
+    <!-- Implementation and migration -->
+    <element identifier="wp-rollout" xsi:type="WorkPackage">
+      <name xml:lang="en">E-Ticket Rollout</name>
+    </element>
+    <element identifier="dl-scanners" xsi:type="Deliverable">
+      <name xml:lang="en">Scanner Installation</name>
+    </element>
+    <element identifier="ie-golive" xsi:type="ImplementationEvent">
+      <name xml:lang="en">Go-Live</name>
+    </element>
+    <element identifier="pl-paper" xsi:type="Plateau">
+      <name xml:lang="en">Paper Ticketing</name>
+    </element>
+    <element identifier="pl-digital" xsi:type="Plateau">
+      <name xml:lang="en">Digital Ticketing</name>
+    </element>
+    <element identifier="gp-ticketing" xsi:type="Gap">
+      <name xml:lang="en">Ticketing Gap</name>
+    </element>
+    <!-- Composites and junctions -->
+    <element identifier="gr-quay" xsi:type="Grouping">
+      <name xml:lang="en">Quay Operations</name>
+    </element>
+    <element identifier="lo-north" xsi:type="Location">
+      <name xml:lang="en">North Harbour</name>
+    </element>
+    <element identifier="jn-and" xsi:type="AndJunction"/>
+    <element identifier="jn-or" xsi:type="OrJunction"/>
+  </elements>
+  <relationships>
+    <!-- Business -->
+    <relationship identifier="r-coop-skipper" source="ba-coop" target="br-skipper" xsi:type="Assignment"/>
+    <relationship identifier="r-clerk-sell" source="br-clerk" target="bp-sell" xsi:type="Assignment"/>
+    <relationship identifier="r-skipper-fleet" source="br-skipper" target="bf-fleet" xsi:type="Assignment"/>
+    <relationship identifier="r-crew-skipper" source="bc-crew" target="br-skipper" xsi:type="Aggregation"/>
+    <relationship identifier="r-crew-clerk" source="bc-crew" target="br-clerk" xsi:type="Aggregation"/>
+    <relationship identifier="r-crew-boarding" source="bc-crew" target="bx-boarding" xsi:type="Assignment"/>
+    <relationship identifier="r-coop-counter" source="ba-coop" target="bi-counter" xsi:type="Composition"/>
+    <relationship identifier="r-counter-crossing" source="bi-counter" target="bs-crossing" xsi:type="Assignment"/>
+    <relationship identifier="r-sell-crossing" source="bp-sell" target="bs-crossing" xsi:type="Realization">
+      <name xml:lang="en">delivers</name>
+    </relationship>
+    <relationship identifier="r-arrival-sell" source="be-arrival" target="bp-sell" xsi:type="Triggering"/>
+    <relationship identifier="r-arrival-boarding" source="be-arrival" target="bx-boarding" xsi:type="Flow">
+      <name xml:lang="en">passenger list</name>
+    </relationship>
+    <relationship identifier="r-sell-ticket" source="bp-sell" target="bo-ticket" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="r-boarding-ticket" source="bx-boarding" target="bo-ticket" xsi:type="Access" accessType="Read"/>
+    <relationship identifier="r-sell-season" source="bp-sell" target="ct-season" xsi:type="Access" accessType="ReadWrite"/>
+    <relationship identifier="r-fleet-ticket" source="bf-fleet" target="bo-ticket" xsi:type="Access"/>
+    <relationship identifier="r-fleet-season" source="bf-fleet" target="ct-season" xsi:type="Access" accessType="Access"/>
+    <relationship identifier="r-stub-ticket" source="rp-stub" target="bo-ticket" xsi:type="Realization"/>
+    <relationship identifier="r-season-crossing" source="pd-season" target="bs-crossing" xsi:type="Composition"/>
+    <relationship identifier="r-season-contract" source="pd-season" target="ct-season" xsi:type="Aggregation"/>
+    <relationship identifier="r-crossing-commuter" source="bs-crossing" target="ba-commuter" xsi:type="Serving">
+      <documentation xml:lang="en">Every weekday, about 600 commuters.</documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-capacity">
+          <value>600</value>
+        </property>
+      </properties>
+    </relationship>
+    <relationship identifier="r-commuter-traveller" source="ba-commuter" target="ba-traveller" xsi:type="Specialization"/>
+    <!-- Application -->
+    <relationship identifier="r-booking-sell" source="as-booking" target="bp-sell" xsi:type="Serving"/>
+    <relationship identifier="r-issue-booking" source="ap-issue" target="as-booking" xsi:type="Realization"/>
+    <relationship identifier="r-booking-issue" source="ac-booking" target="ap-issue" xsi:type="Assignment"/>
+    <relationship identifier="r-booking-fares" source="ac-booking" target="af-fares" xsi:type="Assignment"/>
+    <relationship identifier="r-integration-booking" source="acl-integration" target="ac-booking" xsi:type="Aggregation"/>
+    <relationship identifier="r-integration-payment" source="acl-integration" target="ac-payment" xsi:type="Aggregation"/>
+    <relationship identifier="r-integration-settle" source="acl-integration" target="ax-settle" xsi:type="Assignment"/>
+    <relationship identifier="r-booking-web" source="ac-booking" target="ai-web" xsi:type="Composition"/>
+    <relationship identifier="r-web-booking" source="ai-web" target="as-booking" xsi:type="Assignment"/>
+    <relationship identifier="r-settle-paid" source="ax-settle" target="ae-paid" xsi:type="Triggering"/>
+    <relationship identifier="r-paid-issue" source="ae-paid" target="ap-issue" xsi:type="Triggering"/>
+    <relationship identifier="r-issue-record" source="ap-issue" target="do-booking" xsi:type="Access" accessType="Write"/>
+    <relationship identifier="r-record-ticket" source="do-booking" target="bo-ticket" xsi:type="Realization"/>
+    <relationship identifier="r-fares-issue" source="af-fares" target="ap-issue" xsi:type="Flow"/>
+    <!-- Technology and physical -->
+    <relationship identifier="r-server-db" source="nd-server" target="ss-db" xsi:type="Assignment"/>
+    <relationship identifier="r-scanner-sync" source="dv-scanner" target="ti-sync" xsi:type="Composition"/>
+    <relationship identifier="r-server-hosting" source="nd-server" target="tf-hosting" xsi:type="Assignment"/>
+    <relationship identifier="r-db-backup" source="ss-db" target="tp-backup" xsi:type="Assignment"/>
+    <relationship identifier="r-storage-booking" source="ts-storage" target="ac-booking" xsi:type="Serving"/>
+    <relationship identifier="r-server-war" source="nd-server" target="ar-war" xsi:type="Assignment"/>
+    <relationship identifier="r-war-booking" source="ar-war" target="ac-booking" xsi:type="Realization"/>
+    <relationship identifier="r-cluster-server" source="tc-cluster" target="nd-server" xsi:type="Aggregation"/>
+    <relationship identifier="r-cluster-scanner" source="tc-cluster" target="dv-scanner" xsi:type="Aggregation"/>
+    <relationship identifier="r-cluster-handshake" source="tc-cluster" target="tx-handshake" xsi:type="Assignment"/>
+    <relationship identifier="r-power-backup" source="te-power" target="tp-backup" xsi:type="Triggering"/>
+    <relationship identifier="r-wifi-quay" source="cn-wifi" target="pa-quay" xsi:type="Realization"/>
+    <relationship identifier="r-sync-server" source="ti-sync" target="nd-server" xsi:type="Serving"/>
+    <relationship identifier="r-terminal-ferry" source="fa-terminal" target="eq-ferry" xsi:type="Composition"/>
+    <relationship identifier="r-ferry-diesel" source="eq-ferry" target="ma-diesel" xsi:type="Assignment"/>
+    <relationship identifier="r-fuel-terminal" source="dn-fuel" target="fa-terminal" xsi:type="Association" isDirected="true">
+      <name xml:lang="en">supplies</name>
+    </relationship>
+    <relationship identifier="r-quay-scanner" source="pa-quay" target="dv-scanner" xsi:type="Association" isDirected="false"/>
+    <!-- Motivation -->
+    <relationship identifier="r-commuters-demand" source="sh-commuters" target="dr-demand" xsi:type="Association"/>
+    <relationship identifier="r-demand-queues" source="dr-demand" target="as-queues" xsi:type="Influence" modifier="+"/>
+    <relationship identifier="r-queues-punctual" source="as-queues" target="go-punctual" xsi:type="Influence" modifier="--"/>
+    <relationship identifier="r-time-punctual" source="va-time" target="go-punctual" xsi:type="Influence" modifier="5"/>
+    <relationship identifier="r-boarding-punctual" source="oc-boarding" target="go-punctual" xsi:type="Realization"/>
+    <relationship identifier="r-digital-punctual" source="pr-digital" target="go-punctual" xsi:type="Realization"/>
+    <relationship identifier="r-scan-boarding" source="rq-scan" target="oc-boarding" xsi:type="Realization"/>
+    <relationship identifier="r-eu-digital" source="cs-eu" target="pr-digital" xsi:type="Realization"/>
+    <relationship identifier="r-scanner-scan" source="dv-scanner" target="rq-scan" xsi:type="Realization"/>
+    <relationship identifier="r-loyalty-season" source="me-loyalty" target="ct-season" xsi:type="Association"/>
+    <relationship identifier="r-time-crossing" source="va-time" target="bs-crossing" xsi:type="Association"/>
+    <!-- Strategy -->
+    <relationship identifier="r-fleet-ticketing" source="rs-fleet" target="cp-ticketing" xsi:type="Assignment"/>
+    <relationship identifier="r-sell-ticketing" source="bp-sell" target="cp-ticketing" xsi:type="Realization"/>
+    <relationship identifier="r-ticketing-journey" source="cp-ticketing" target="vs-journey" xsi:type="Serving"/>
+    <relationship identifier="r-ticketing-digitise" source="cp-ticketing" target="ca-digitise" xsi:type="Realization"/>
+    <relationship identifier="r-digitise-punctual" source="ca-digitise" target="go-punctual" xsi:type="Realization"/>
+    <relationship identifier="r-ferry-fleet" source="eq-ferry" target="rs-fleet" xsi:type="Realization"/>
+    <relationship identifier="r-sell-journey" source="bp-sell" target="vs-journey" xsi:type="Realization"/>
+    <!-- Implementation and migration -->
+    <relationship identifier="r-coop-rollout" source="ba-coop" target="wp-rollout" xsi:type="Assignment"/>
+    <relationship identifier="r-rollout-scanners" source="wp-rollout" target="dl-scanners" xsi:type="Realization"/>
+    <relationship identifier="r-scanners-scanner" source="dl-scanners" target="dv-scanner" xsi:type="Realization"/>
+    <relationship identifier="r-rollout-golive" source="wp-rollout" target="ie-golive" xsi:type="Triggering"/>
+    <relationship identifier="r-paper-digital" source="pl-paper" target="pl-digital" xsi:type="Triggering"/>
+    <relationship identifier="r-gap-paper" source="gp-ticketing" target="pl-paper" xsi:type="Association"/>
+    <relationship identifier="r-gap-digital" source="gp-ticketing" target="pl-digital" xsi:type="Association"/>
+    <relationship identifier="r-digital-booking" source="pl-digital" target="ac-booking" xsi:type="Composition"/>
+    <relationship identifier="r-scanners-digital" source="dl-scanners" target="pl-digital" xsi:type="Realization"/>
+    <!-- Composites, relationship on relationship, junctions -->
+    <relationship identifier="r-quay-sell" source="gr-quay" target="bp-sell" xsi:type="Aggregation"/>
+    <relationship identifier="r-quay-trigger" source="gr-quay" target="r-arrival-sell" xsi:type="Aggregation"/>
+    <relationship identifier="r-north-terminal" source="lo-north" target="fa-terminal" xsi:type="Aggregation"/>
+    <relationship identifier="r-sell-and" source="bp-sell" target="jn-and" xsi:type="Triggering"/>
+    <relationship identifier="r-and-boarding" source="jn-and" target="bx-boarding" xsi:type="Triggering"/>
+    <relationship identifier="r-and-issue" source="jn-and" target="ap-issue" xsi:type="Triggering"/>
+    <relationship identifier="r-backup-or" source="tp-backup" target="jn-or" xsi:type="Realization"/>
+    <relationship identifier="r-hosting-or" source="tf-hosting" target="jn-or" xsi:type="Realization"/>
+    <relationship identifier="r-or-storage" source="jn-or" target="ts-storage" xsi:type="Realization"/>
+  </relationships>
+  <organizations>
+    <item>
+      <label xml:lang="en">Business</label>
+      <label xml:lang="de">Geschäft</label>
+      <item identifierRef="ba-coop"/>
+      <item identifierRef="bp-sell"/>
+      <item>
+        <label xml:lang="en">Agreements</label>
+        <documentation xml:lang="en">Contracts and products.</documentation>
+        <item identifierRef="ct-season"/>
+        <item identifierRef="pd-season"/>
+      </item>
+    </item>
+    <item>
+      <label xml:lang="en">Relations</label>
+      <item identifierRef="r-sell-crossing"/>
+    </item>
+    <item>
+      <label xml:lang="en">Views</label>
+      <item identifierRef="view-quay"/>
+      <item identifierRef="view-tech"/>
+    </item>
+  </organizations>
+  <propertyDefinitions>
+    <propertyDefinition identifier="pd-owner" type="string">
+      <name xml:lang="en">Owner</name>
+      <name xml:lang="de">Verantwortlich</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-cost" type="currency">
+      <name xml:lang="en">Annual cost</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-live" type="boolean">
+      <name xml:lang="en">In service</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-since" type="date">
+      <name xml:lang="en">Since</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-departure" type="time">
+      <name xml:lang="en">First departure</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="pd-capacity" type="number">
+      <name xml:lang="en">Capacity</name>
+    </propertyDefinition>
+  </propertyDefinitions>
+  <views>
+    <viewpoints>
+      <viewpoint identifier="vp-quay">
+        <name xml:lang="en">Quay viewpoint</name>
+        <documentation xml:lang="en">Shows who serves travellers at the quay.</documentation>
+        <concern>
+          <label xml:lang="en">Boarding speed</label>
+          <stakeholders>
+            <stakeholder>
+              <label xml:lang="en">Skipper</label>
+            </stakeholder>
+          </stakeholders>
+        </concern>
+        <viewpointPurpose>Designing Informing</viewpointPurpose>
+        <viewpointContent>Details</viewpointContent>
+        <allowedElementType type="BusinessActor"/>
+        <allowedElementType type="BusinessProcess"/>
+        <allowedRelationshipType type="Serving"/>
+        <modelingNote type="text">
+          <documentation xml:lang="en">Show one actor per crew.</documentation>
+        </modelingNote>
+      </viewpoint>
+    </viewpoints>
+    <diagrams>
+      <view identifier="view-quay" xsi:type="Diagram" viewpoint="Layered" viewpointRef="vp-quay">
+        <name xml:lang="en">Quay Operations</name>
+        <name xml:lang="de">Kaibetrieb</name>
+        <documentation xml:lang="en">Business view of selling and boarding.</documentation>
+        <properties>
+          <property propertyDefinitionRef="pd-owner">
+            <value xml:lang="en">Operations lead</value>
+          </property>
+        </properties>
+        <node identifier="n-quay" elementRef="gr-quay" xsi:type="Element" x="20" y="20" w="520" h="300">
+          <style lineWidth="1">
+            <fillColor r="210" g="230" b="255" a="100"/>
+            <lineColor r="60" g="60" b="60"/>
+            <font name="Inter" size="9.5" style="bold">
+              <color r="0" g="0" b="0"/>
+            </font>
+          </style>
+          <node identifier="n-coop" elementRef="ba-coop" xsi:type="Element" x="40" y="60" w="140" h="60">
+            <style>
+              <fillColor r="255" g="255" b="181"/>
+            </style>
+            <viewRef ref="view-tech"/>
+          </node>
+          <node identifier="n-sell" elementRef="bp-sell" xsi:type="Element" x="240" y="60" w="160" h="60"/>
+          <node identifier="n-arrival" elementRef="be-arrival" xsi:type="Element" x="240" y="200" w="160" h="60"/>
+          <node identifier="n-and" elementRef="jn-and" xsi:type="Element" x="460" y="85" w="15" h="15"/>
+        </node>
+        <node identifier="n-crossing" elementRef="bs-crossing" xsi:type="Element" x="240" y="380" w="160" h="60"/>
+        <node identifier="n-agreements" xsi:type="Container" x="600" y="20" w="320" h="260">
+          <label xml:lang="en">Agreements</label>
+          <node identifier="n-season" elementRef="ct-season" xsi:type="Element" x="620" y="60" w="140" h="60"/>
+          <node identifier="n-stub" elementRef="rp-stub" xsi:type="Element" x="620" y="180" w="140" h="60"/>
+          <node identifier="n-ticket" elementRef="bo-ticket" xsi:type="Element" x="780" y="120" w="120" h="60"/>
+        </node>
+        <node identifier="n-boarding" elementRef="bx-boarding" xsi:type="Element" x="600" y="380" w="160" h="60"/>
+        <node identifier="n-note" xsi:type="Label" x="20" y="480" w="300" h="50">
+          <label xml:lang="en">Season passes are checked at the counter &amp; at the gangway.</label>
+          <documentation xml:lang="en">Reviewed with the crew in spring.</documentation>
+        </node>
+        <connection identifier="c-sell-crossing" relationshipRef="r-sell-crossing" xsi:type="Relationship" source="n-sell" target="n-crossing">
+          <style lineWidth="2">
+            <lineColor r="0" g="0" b="128"/>
+          </style>
+          <bendpoint x="320" y="340"/>
+        </connection>
+        <connection identifier="c-arrival-sell" relationshipRef="r-arrival-sell" xsi:type="Relationship" source="n-arrival" target="n-sell"/>
+        <connection identifier="c-quay-sell" relationshipRef="r-quay-sell" xsi:type="NestingRelationship" source="n-quay" target="n-sell"/>
+        <connection identifier="c-quay-trigger" relationshipRef="r-quay-trigger" xsi:type="Relationship" source="n-quay" target="c-arrival-sell"/>
+        <connection identifier="c-sell-and" relationshipRef="r-sell-and" xsi:type="Relationship" source="n-sell" target="n-and"/>
+        <connection identifier="c-and-boarding" relationshipRef="r-and-boarding" xsi:type="Relationship" source="n-and" target="n-boarding">
+          <label xml:lang="en">then board</label>
+          <sourceAttachment x="468" y="100"/>
+          <bendpoint x="560" y="92"/>
+          <bendpoint x="560" y="410"/>
+          <targetAttachment x="600" y="410"/>
+        </connection>
+        <connection identifier="c-sell-season" relationshipRef="r-sell-season" xsi:type="Relationship" source="n-sell" target="n-season"/>
+        <connection identifier="c-stub-ticket" relationshipRef="r-stub-ticket" xsi:type="Relationship" source="n-stub" target="n-ticket"/>
+        <connection identifier="c-boarding-ticket" relationshipRef="r-boarding-ticket" xsi:type="Relationship" source="n-boarding" target="n-ticket">
+          <bendpoint x="840" y="410"/>
+        </connection>
+        <connection identifier="c-arrival-boarding" relationshipRef="r-arrival-boarding" xsi:type="Relationship" source="n-arrival" target="n-boarding"/>
+        <connection identifier="c-crossing-coop" relationshipRef="r-coop-counter" xsi:type="Relationship" source="n-coop" target="n-crossing"/>
+        <connection identifier="c-note" xsi:type="Line" source="n-note" target="n-crossing">
+          <documentation xml:lang="en">Points at the service.</documentation>
+        </connection>
+      </view>
+      <view identifier="view-tech" xsi:type="Diagram">
+        <name xml:lang="en">Ticketing Technology</name>
+        <node identifier="n-server" elementRef="nd-server" xsi:type="Element" x="40" y="40" w="420" h="260">
+          <node identifier="n-db" elementRef="ss-db" xsi:type="Element" x="60" y="80" w="160" h="60">
+            <node identifier="n-backup" elementRef="tp-backup" xsi:type="Element" x="70" y="100" w="130" h="30"/>
+          </node>
+          <node identifier="n-war" elementRef="ar-war" xsi:type="Element" x="260" y="80" w="160" h="60"/>
+          <node identifier="n-hosting" elementRef="tf-hosting" xsi:type="Element" x="60" y="200" w="160" h="60"/>
+        </node>
+        <node identifier="n-or" elementRef="jn-or" xsi:type="Element" x="520" y="160" w="15" h="15"/>
+        <node identifier="n-storage" elementRef="ts-storage" xsi:type="Element" x="600" y="140" w="160" h="60"/>
+        <node identifier="n-booking" elementRef="ac-booking" xsi:type="Element" x="600" y="20" w="160" h="60"/>
+        <node identifier="n-scanner" elementRef="dv-scanner" xsi:type="Element" x="40" y="380" w="160" h="60"/>
+        <node identifier="n-quay-link" elementRef="pa-quay" xsi:type="Element" x="300" y="380" w="160" h="60"/>
+        <node identifier="n-wifi" elementRef="cn-wifi" xsi:type="Element" x="300" y="500" w="160" h="60"/>
+        <connection identifier="c-war-booking" relationshipRef="r-war-booking" xsi:type="Relationship" source="n-war" target="n-booking">
+          <bendpoint x="500" y="110"/>
+          <bendpoint x="500" y="50"/>
+        </connection>
+        <connection identifier="c-backup-or" relationshipRef="r-backup-or" xsi:type="Relationship" source="n-backup" target="n-or"/>
+        <connection identifier="c-hosting-or" relationshipRef="r-hosting-or" xsi:type="Relationship" source="n-hosting" target="n-or"/>
+        <connection identifier="c-or-storage" relationshipRef="r-or-storage" xsi:type="Relationship" source="n-or" target="n-storage"/>
+        <connection identifier="c-storage-booking" relationshipRef="r-storage-booking" xsi:type="Relationship" source="n-storage" target="n-booking"/>
+        <connection identifier="c-wifi-quay" relationshipRef="r-wifi-quay" xsi:type="Relationship" source="n-wifi" target="n-quay-link"/>
+        <connection identifier="c-quay-scanner" relationshipRef="r-quay-scanner" xsi:type="Relationship" source="n-quay-link" target="n-scanner"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

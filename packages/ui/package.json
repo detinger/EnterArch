@@ -1,0 +1,13 @@
+{
+  "name": "@enterarch/ui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Shared theme tokens (STYLE.md section 16) and base CSS for studio and viewer.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/index.css"
+  },
+  "dependencies": {}
+}

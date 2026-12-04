@@ -1,0 +1,15 @@
+{
+  "name": "@enterarch/io",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Interchange adapters: Open Group Model Exchange File Format (3.x) parse/serialize with loss reports, and ArchiMate 3.x to 4 migration planning.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*",
+    "@enterarch/archimate-rules": "*"
+  }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original negative fixture: element and relationship types the 3.x schema does not
+     define. Import keeps them with warnings; migration asks what to do with them. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       identifier="model-unknown">
+  <name xml:lang="en">Unknown types</name>
+  <elements>
+    <element identifier="u-actor" xsi:type="BusinessActor">
+      <name xml:lang="en">Lock Keeper</name>
+    </element>
+    <element identifier="u-widget" xsi:type="BusinessWidget">
+      <name xml:lang="en">Tide Gauge Widget</name>
+    </element>
+    <element identifier="u-process" xsi:type="BusinessProcess">
+      <name xml:lang="en">Open the Lock</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="u-uses" source="u-actor" target="u-widget" xsi:type="Association"/>
+    <relationship identifier="u-odd" source="u-actor" target="u-process" xsi:type="UsedBy"/>
+    <relationship identifier="u-assign" source="u-actor" target="u-process" xsi:type="Assignment"/>
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="u-view" xsi:type="Diagram">
+        <name xml:lang="en">Lock</name>
+        <node identifier="u-n1" elementRef="u-actor" xsi:type="Element" x="10" y="10" w="120" h="55"/>
+        <node identifier="u-n2" elementRef="u-widget" xsi:type="Element" x="200" y="10" w="120" h="55"/>
+        <node identifier="u-n3" elementRef="u-process" xsi:type="Element" x="400" y="10" w="120" h="55"/>
+        <connection identifier="u-c1" relationshipRef="u-uses" xsi:type="Relationship" source="u-n1" target="u-n2"/>
+        <connection identifier="u-c2" relationshipRef="u-assign" xsi:type="Relationship" source="u-n1" target="u-n3"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

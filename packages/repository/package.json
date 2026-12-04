@@ -1,0 +1,14 @@
+{
+  "name": "@enterarch/repository",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Revisioned IndexedDB project storage with transactional autosave, conflict detection and native backup.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*"
+  }
+}

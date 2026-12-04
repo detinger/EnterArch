@@ -1,0 +1,156 @@
+/*
+ * EnterArch theme layer (STYLE.md section 16). Palette values live here only; components
+ * use semantic variables. Notation colours come from the notation registry, not from here.
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --font-sans: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #f4f6f9;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eef1f5;
+  --bg-sunken: #e6eaf0;
+  --bg-hover: #e9eef5;
+  --border: #d6dce5;
+  --border-strong: #b7c1cf;
+  --text: #17202c;
+  --text-muted: #4b5867;
+  --text-subtle: #6b7787;
+  --text-on-primary: #ffffff;
+  --text-on-accent: #1d1205;
+  --primary: #1f5f8b;
+  --primary-hover: #184d72;
+  --primary-soft: #e3eef7;
+  --primary-strong: #123b59;
+  --accent: #d9822b;
+  --accent-hover: #c47320;
+  --accent-soft: #fbeedd;
+  --error: #c0392b;
+  --error-soft: #fbe9e7;
+  --warning: #b7791f;
+  --warning-soft: #fdf3dc;
+  --recommendation: #2b6cb0;
+  --recommendation-soft: #e6f0fa;
+  --info: #5a6779;
+  --info-soft: #eef1f5;
+  --success: #2f855a;
+  --success-soft: #e3f4ea;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 2px 8px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --focus-ring: 0 0 0 3px rgba(31, 95, 139, 0.35);
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-grid: #e1e0d9;
+  --chart-axis: #c3c2b7;
+  --chart-muted: #898781;
+  --chart-surface: #ffffff;
+  /* Sequential (ordinal) heat ramp, one hue light→dark; validated with the dataviz ordinal checks. */
+  --heat-1: #84b9f3;
+  --heat-2: #519ced;
+  --heat-3: #257de0;
+  --heat-4: #1b64be;
+  --heat-5: #0f4a96;
+  --heat-missing: #898781;
+  --canvas-bg: #ffffff;
+  --canvas-selection: #1f5f8b;
+  --canvas-focus: #d9822b;
+  --canvas-grid-dot: #dce4ee;
+  --canvas-guide: #2a78d6;
+
+  /* Spacing scale (STYLE.md section 4) */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 14px;
+  --space-8: 16px;
+  --space-9: 18px;
+  --space-10: 20px;
+  --space-11: 24px;
+  --space-12: 28px;
+  --space-13: 32px;
+  --space-14: 40px;
+  --space-15: 48px;
+
+  /* Shell (STYLE.md section 5) */
+  --sidebar-width: 232px;
+  --sidebar-width-collapsed: 64px;
+  --header-height: 56px;
+  --page-max-width: 1080px;
+  --inspector-width: 420px;
+  --config-width: 380px;
+  --index-width: 280px;
+
+  /* Layers (STYLE.md section 6) */
+  --z-watermark: 10;
+  --z-canvas-controls: 15;
+  --z-canvas-overlay: 20;
+  --z-menu: 30;
+  --z-dialog: 50;
+  --z-toast: 60;
+  --z-skip-link: 100;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f141b;
+  --bg-elevated: #171e27;
+  --bg-subtle: #1c2430;
+  --bg-sunken: #121821;
+  --bg-hover: #233042;
+  --border: #2b3645;
+  --border-strong: #3b4a5e;
+  --text: #e6ebf1;
+  --text-muted: #b2bdcb;
+  --text-subtle: #8a97a8;
+  --text-on-primary: #0b1520;
+  --primary: #5aa7d8;
+  --primary-hover: #7ab9e3;
+  --primary-soft: #16314a;
+  --primary-strong: #a8d3ef;
+  --accent: #f0a457;
+  --accent-hover: #f4b673;
+  --accent-soft: #3a2a17;
+  --error: #f2776a;
+  --error-soft: #3b1d1a;
+  --warning: #e8b45a;
+  --warning-soft: #3a2d14;
+  --recommendation: #79b2ec;
+  --recommendation-soft: #172a40;
+  --info: #a3afbf;
+  --info-soft: #1f2833;
+  --success: #6fcf97;
+  --success-soft: #16301f;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 3px rgba(90, 167, 216, 0.45);
+  --chart-1: #3987e5;
+  --chart-2: #d95926;
+  --chart-3: #199e70;
+  --chart-grid: #2c2c2a;
+  --chart-axis: #383835;
+  --chart-muted: #898781;
+  --chart-surface: #171e27;
+  /* Dark: low values recede toward the surface, high values are lightest. */
+  --heat-1: #1757ac;
+  --heat-2: #2370cd;
+  --heat-3: #338ced;
+  --heat-4: #6aabf1;
+  --heat-5: #9dc8f7;
+  --heat-missing: #898781;
+  --canvas-bg: #141a22;
+  --canvas-selection: #5aa7d8;
+  --canvas-focus: #f0a457;
+  --canvas-grid-dot: #2b3645;
+  --canvas-guide: #79b2ec;
+}

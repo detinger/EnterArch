@@ -1,0 +1,167 @@
+/* ArchiMate Modeler (STYLE.md 5 "ArchiMate Modeler", 8, 9, 12). */
+.modeler { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.modeler__toolbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  min-height: 44px; padding: 5px 12px;
+  border-bottom: 1px solid var(--border); background: var(--bg-elevated);
+}
+.toolbar-sep { width: 1px; height: 20px; margin: 0 4px; background: var(--border); }
+.toolbar-spacer { flex: 1; }
+.zoom-readout { min-width: 44px; text-align: right; font-size: 12px; }
+.modeler__identity { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; overflow: hidden; padding: 0 4px; }
+.modeler__identity .shell__title { max-width: 28ch; min-width: 6ch; flex: 0 1 auto; }
+.modeler__identity .badge, .modeler__identity .project-rev { flex: none; white-space: nowrap; }
+/* One ribbon whenever the Modeler is wide enough: the project name truncates first; below that the ribbon wraps. */
+.modeler { container-type: inline-size; }
+@container (max-width: 999px) {
+  .modeler__identity .project-rev { display: none; }
+}
+@container (min-width: 940px) {
+  .modeler__toolbar { flex-wrap: nowrap; }
+  .modeler__toolbar > :not(.modeler__identity) { flex-shrink: 0; }
+}
+.modeler__toolbar .save-status { padding: 0 6px; white-space: nowrap; }
+.validation-count { gap: 4px; }
+.validation-count > svg + .num + svg { margin-left: 4px; }
+.modeler__body {
+  position: relative; display: grid; flex: 1; min-height: 0;
+  grid-template-columns: 248px minmax(0, 1fr) min(var(--inspector-width), 60%);
+}
+.modeler[data-palette='closed'] .modeler__body { grid-template-columns: minmax(0, 1fr) min(var(--inspector-width), 60%); }
+.modeler[data-inspector='closed'] .modeler__body { grid-template-columns: 248px minmax(0, 1fr); }
+.modeler[data-palette='closed'][data-inspector='closed'] .modeler__body { grid-template-columns: minmax(0, 1fr); }
+.modeler__canvas { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--canvas-bg); }
+.modeler__flow { position: relative; flex: 1; min-height: 0; }
+.modeler__flow:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
+.modeler__flow .react-flow { background: var(--canvas-bg); }
+.canvas-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none; color: var(--text-muted); text-align: center; z-index: var(--z-canvas-overlay);
+}
+
+/* View tabs */
+.modeler__filterbar { flex: none; padding: 8px 12px 6px; border-bottom: 1px solid var(--border); background: var(--bg-elevated); display: flex; flex-direction: column; gap: 6px; }
+.filterbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.filterbar__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.filterbar__summary { margin: 0; font-size: 12px; color: var(--text-muted); }
+.filterbar__warnings { margin: 0; padding-left: 18px; font-size: 12px; color: var(--warning); }
+.chip--sm { padding: 1px 8px; font-size: 12px; }
+.view-tabs { display: flex; align-items: center; gap: 2px; padding: 4px 8px 0; border-bottom: 1px solid var(--border); background: var(--bg-subtle); overflow-x: auto; flex: none; }
+.view-tab { display: inline-flex; align-items: center; border: 1px solid transparent; border-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.view-tab.is-active { background: var(--canvas-bg); border-color: var(--border); margin-bottom: -1px; }
+.view-tab__btn { border: 0; background: transparent; padding: 6px 10px; font-size: 13px; font-weight: 550; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+.view-tab.is-active .view-tab__btn { color: var(--primary); }
+.view-tab__close { border: 0; background: transparent; padding: 2px 6px 2px 0; color: var(--text-subtle); cursor: pointer; display: inline-flex; }
+.view-tab__close:hover { color: var(--error); }
+
+/* Palette */
+.palette { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--border); background: var(--bg-elevated); }
+.palette__search { padding: 8px; border-bottom: 1px solid var(--border); }
+.palette__search .input { width: 100%; }
+.palette__body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 8px 16px; }
+.palette__hint { margin: 4px 2px 8px; }
+.palette__group-label { margin: 10px 2px 4px; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
+.palette__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.palette__item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%;
+  padding: 6px 4px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: transparent; cursor: grab; font-size: 11px; text-align: center; line-height: 1.2;
+}
+.palette__item:hover { background: var(--bg-hover); border-color: var(--border); }
+.palette__item svg { background: var(--canvas-bg); border-radius: 3px; }
+.palette__name { color: var(--text-muted); }
+
+/* Inspector */
+.inspector { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--border); background: var(--bg-elevated); }
+.inspector__body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 32px; font-size: 13px; }
+.inspector__body .input, .inspector__body .select, .inspector__body .textarea { width: 100%; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin-bottom: 12px; font-size: 13px; }
+.kv > span:nth-child(odd) { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.kv .mono { font-size: 12px; word-break: break-all; }
+.prop-row { display: grid; grid-template-columns: 1fr 1fr 64px 28px; gap: 4px; }
+.rel-reading { font-weight: 600; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--primary); cursor: pointer; text-align: left; font: inherit; }
+.link-btn:hover { text-decoration: underline; }
+.compact-list { margin: 0 0 12px; padding-left: 18px; font-size: 13px; }
+.compact-list li { margin-bottom: 3px; }
+
+/* Menus */
+.menu__item--stack { flex-direction: column; align-items: flex-start; gap: 1px; }
+.menu__hint { font-size: 11px; color: var(--text-muted); white-space: normal; text-align: left; }
+.btn-split { display: inline-flex; }
+.btn-split > .btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.btn-split > .btn + .btn { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; padding-inline: 4px; }
+.menu__toolbar { display: flex; flex-direction: column; gap: 6px; padding: 6px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.menu__toolbar .input { width: 100%; }
+.menu__explain { margin: 0; padding: 4px 10px 8px 24px; font-size: 12px; color: var(--text-muted); max-height: 200px; overflow-y: auto; }
+.menu__empty { padding: 8px 10px; font-size: 12px; color: var(--text-subtle); }
+
+/* React Flow nodes and edges: interaction adornments stay outside the notation. */
+.am-rf-node { position: relative; }
+.am-rf-node > svg { display: block; overflow: visible; }
+.am-rf-node.is-selected { outline: 2px solid var(--canvas-selection); outline-offset: 3px; border-radius: 2px; }
+.am-cue-compatible { outline: 2px dashed var(--success); outline-offset: 4px; }
+.am-cue-incompatible { opacity: 0.45; }
+.am-cue {
+  position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%);
+  padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 650; white-space: nowrap; pointer-events: none;
+}
+.am-cue--compatible { background: var(--success-soft); color: var(--success); }
+.am-cue--incompatible { background: var(--bg-subtle); color: var(--text-subtle); }
+.am-occ-badge {
+  position: absolute; left: -8px; top: -8px; padding: 0 4px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 650; pointer-events: none;
+}
+.react-flow__handle.am-handle {
+  width: 10px; height: 10px; right: -14px; border: 2px solid var(--bg-elevated); background: var(--primary); opacity: 0; transition: opacity 120ms;
+}
+.react-flow__node:hover .am-handle, .react-flow__node.selected .am-handle, .am-rf-node.is-selected .am-handle { opacity: 1; }
+/* Connections are drawn above elements (z-index 1). The element under the pointer, or selected,
+   comes above them so its connect handle and resize handles stay reachable. Not groupings: they
+   would cover the elements inside them. */
+.react-flow__node:not(.am-grouping):hover, .react-flow__node.selected:not(.am-grouping) { z-index: 2 !important; }
+.react-flow__node:focus-visible { outline: none; }
+.react-flow__node:focus-visible .am-rf-node { outline: 2px solid var(--canvas-focus); outline-offset: 3px; }
+.am-context-pad { display: flex; gap: 4px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.am-bendpoint { fill: var(--bg-elevated); stroke: var(--canvas-selection); stroke-width: 2; cursor: move; }
+.am-resize-handle { width: 8px !important; height: 8px !important; border-radius: 2px; background: var(--bg-elevated) !important; border: 1.5px solid var(--canvas-selection) !important; }
+.am-resize-line { border-color: transparent !important; }
+.react-flow__edge.selected .am-rel-label, .react-flow__edge:hover .am-line { stroke-width: 1.5; }
+.react-flow__controls { box-shadow: var(--shadow-sm); }
+.react-flow__controls-button { background: var(--bg-elevated); border-bottom-color: var(--border); color: var(--text); fill: var(--text); }
+.react-flow__controls-button:hover { background: var(--bg-hover); }
+.react-flow__selection { background: color-mix(in srgb, var(--canvas-selection) 8%, transparent); border: 1px dashed var(--canvas-selection); }
+
+@media (max-width: 1100px) {
+  .modeler:not([style*='--inspector-width']) { --inspector-width: 340px; }
+  .modeler__body { grid-template-columns: 220px minmax(0, 1fr) min(var(--inspector-width), 60%); }
+  .modeler[data-inspector='closed'] .modeler__body { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .modeler__body, .modeler[data-palette] .modeler__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(320px, 1fr) minmax(280px, 45vh);
+  }
+  .modeler[data-palette='closed'] .modeler__body { grid-template-rows: minmax(320px, 1fr) minmax(280px, 45vh); }
+  .modeler[data-inspector='closed'] .modeler__body { grid-template-rows: auto minmax(320px, 1fr); }
+  .modeler[data-palette='closed'][data-inspector='closed'] .modeler__body { grid-template-rows: minmax(320px, 1fr); }
+  .palette { max-height: 220px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .pane-resizer { display: none; }
+  .inspector { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+/* Invisible anchor for floating edges; connections end by hit-testing the node box. */
+.react-flow__handle.am-handle-target { opacity: 0; pointer-events: none; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; left: 50%; top: 50%; }
+
+/* Inspector splitter: an 8px hit area centred on the inspector's left border. */
+.pane-resizer {
+  position: absolute; top: 0; bottom: 0; z-index: 6;
+  right: min(var(--inspector-width), 60%); width: 8px; margin-right: -4px;
+  cursor: col-resize; touch-action: none; background: transparent;
+}
+.pane-resizer::after { content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; transition: background-color 120ms; }
+.pane-resizer:hover::after, .pane-resizer.is-dragging::after { background: var(--primary); }
+.pane-resizer:focus-visible { outline: none; }
+.pane-resizer:focus-visible::after { background: var(--primary); width: 3px; }
+.modeler:has(.pane-resizer.is-dragging) { cursor: col-resize; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .pane-resizer::after { transition: none; } }

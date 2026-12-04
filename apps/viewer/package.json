@@ -1,0 +1,25 @@
+{
+  "name": "@enterarch/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node ../../scripts/inline-viewer.mjs"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*",
+    "@enterarch/archimate-notation": "*",
+    "@enterarch/archimate-renderer": "*",
+    "@enterarch/archimate-views": "*",
+    "@enterarch/simulation": "*",
+    "@enterarch/ui": "*",
+    "lucide-react": "1.72.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@enterarch/publisher": "*"
+  }
+}

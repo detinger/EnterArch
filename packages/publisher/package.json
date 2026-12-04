@@ -1,0 +1,16 @@
+{
+  "name": "@enterarch/publisher",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Full-model bundle assembly and safe single-file offline HTML publishing.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./read": "./src/read.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*",
+    "@enterarch/archimate-rules": "*"
+  }
+}

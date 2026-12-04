@@ -1,0 +1,2344 @@
+{
+  "reportVersion": 1,
+  "edition": "archimate-4",
+  "editionName": "ArchiMate 4",
+  "revisions": {
+    "inventory": "4.0.0-provisional.1",
+    "rules": "rules-4.0.0-provisional.1",
+    "notation": "notation-4.0.0-unresolved.1"
+  },
+  "rows": [
+    {
+      "area": "element-inventory",
+      "id": "role",
+      "name": "Role",
+      "status": "provisional",
+      "sources": 5,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "collaboration",
+      "name": "Collaboration",
+      "status": "provisional",
+      "sources": 5,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "process",
+      "name": "Process",
+      "status": "provisional",
+      "sources": 5,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "function",
+      "name": "Function",
+      "status": "provisional",
+      "sources": 5,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "event",
+      "name": "Event",
+      "status": "provisional",
+      "sources": 5,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "service",
+      "name": "Service",
+      "status": "provisional",
+      "sources": 5,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "path",
+      "name": "Path",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "grouping",
+      "name": "Grouping",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "location",
+      "name": "Location",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "resource",
+      "name": "Resource",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "capability",
+      "name": "Capability",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "value-stream",
+      "name": "Value Stream",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "course-of-action",
+      "name": "Course of Action",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "business-actor",
+      "name": "Business Actor",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "business-interface",
+      "name": "Business Interface",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "business-object",
+      "name": "Business Object",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "product",
+      "name": "Product",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "application-component",
+      "name": "Application Component",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "application-interface",
+      "name": "Application Interface",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "data-object",
+      "name": "Data Object",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "node",
+      "name": "Node",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "device",
+      "name": "Device",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "system-software",
+      "name": "System Software",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "technology-interface",
+      "name": "Technology Interface",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "communication-network",
+      "name": "Communication Network",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "artifact",
+      "name": "Artifact",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "equipment",
+      "name": "Equipment",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "facility",
+      "name": "Facility",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "distribution-network",
+      "name": "Distribution Network",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "material",
+      "name": "Material",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "stakeholder",
+      "name": "Stakeholder",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "driver",
+      "name": "Driver",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "assessment",
+      "name": "Assessment",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "goal",
+      "name": "Goal",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "outcome",
+      "name": "Outcome",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "principle",
+      "name": "Principle",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "requirement",
+      "name": "Requirement",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "meaning",
+      "name": "Meaning",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "value",
+      "name": "Value",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "work-package",
+      "name": "Work Package",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "deliverable",
+      "name": "Deliverable",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "element-inventory",
+      "id": "plateau",
+      "name": "Plateau",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "composition",
+      "name": "Composition",
+      "status": "unresolved",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Sources conflict: one vendor reports composition removed from the core set; another reports it retained as a specialization of aggregation. Resolve against C260 before release."
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "aggregation",
+      "name": "Aggregation",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "assignment",
+      "name": "Assignment",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "realization",
+      "name": "Realization",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "serving",
+      "name": "Serving",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "access",
+      "name": "Access",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "influence",
+      "name": "Influence",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "triggering",
+      "name": "Triggering",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "flow",
+      "name": "Flow",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "specialization",
+      "name": "Specialization",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "relationship-inventory",
+      "id": "association",
+      "name": "Association",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "junction",
+      "id": "junction",
+      "name": "Junction (And / Or)",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Public C260 sources do not describe junctions. And/Or junction support follows C226 conventions until reviewed."
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S01",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S02",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S03",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S04",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S05",
+      "name": "aggregation (direct)",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S06",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S07",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S08",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S09",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S10",
+      "name": "aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-S11",
+      "name": "composition, aggregation (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A01",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A02",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A03",
+      "name": "assignment (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A04",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A05",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A06",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A07",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A08",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A09",
+      "name": "assignment (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-A10",
+      "name": "assignment (direct)",
+      "status": "unresolved",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Reported by one secondary source as new in C260; not corroborated. Verify before release."
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R01",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R02",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R03",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R04",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R05",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R06",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R07",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R08",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R09",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R10",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R11",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R12",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R13",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R14",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R15",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-R16",
+      "name": "realization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-V01",
+      "name": "serving (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-V02",
+      "name": "serving (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-V03",
+      "name": "serving (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-V04",
+      "name": "serving (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-V05",
+      "name": "serving (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-V06",
+      "name": "serving (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-C01",
+      "name": "access (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-C02",
+      "name": "access (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-N01",
+      "name": "influence (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-N02",
+      "name": "influence (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-T01",
+      "name": "triggering (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-T02",
+      "name": "triggering (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-T03",
+      "name": "triggering (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-T04",
+      "name": "triggering, flow (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-T05",
+      "name": "triggering, flow (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-T06",
+      "name": "triggering (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-F01",
+      "name": "flow (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "Flow to and from events is excluded pending review."
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-F02",
+      "name": "flow (derived-eligible)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-X01",
+      "name": "specialization (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-O01",
+      "name": "association (direct)",
+      "status": "provisional",
+      "sources": 2,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "semantic-rules",
+      "id": "A4-J01",
+      "name": "assignment, realization, serving, access, influence, triggering, flow, association (direct)",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Public C260 sources do not describe junctions."
+    },
+    {
+      "area": "element-notation",
+      "id": "role",
+      "name": "rect outline, role glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "collaboration",
+      "name": "rect outline, collaboration glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "process",
+      "name": "rounded outline, process glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "function",
+      "name": "rounded outline, function glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "event",
+      "name": "rounded outline, event glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "service",
+      "name": "rounded outline, service glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "path",
+      "name": "rect outline, path glyph",
+      "status": "unresolved",
+      "sources": 2,
+      "hasSpecificationLocator": false,
+      "note": "C260 introduces Common Domain symbols that are not publicly described; this C226-style placeholder may be wrong."
+    },
+    {
+      "area": "element-notation",
+      "id": "grouping",
+      "name": "grouping outline, none glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "location",
+      "name": "rect outline, location glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "resource",
+      "name": "rect outline, resource glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "capability",
+      "name": "rounded outline, capability glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "value-stream",
+      "name": "rounded outline, value-stream glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "course-of-action",
+      "name": "rounded outline, course-of-action glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "business-actor",
+      "name": "rect outline, actor glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "business-interface",
+      "name": "rect outline, interface glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "business-object",
+      "name": "object outline, none glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "product",
+      "name": "product outline, none glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "application-component",
+      "name": "rect outline, component glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "application-interface",
+      "name": "rect outline, interface glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "data-object",
+      "name": "object outline, none glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "node",
+      "name": "rect outline, node glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "device",
+      "name": "rect outline, device glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "system-software",
+      "name": "rect outline, system-software glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "technology-interface",
+      "name": "rect outline, interface glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "communication-network",
+      "name": "rect outline, network glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "artifact",
+      "name": "rect outline, artifact glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "equipment",
+      "name": "rect outline, equipment glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "facility",
+      "name": "rect outline, facility glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "distribution-network",
+      "name": "rect outline, distribution-network glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "material",
+      "name": "rect outline, material glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "stakeholder",
+      "name": "chamfered outline, stakeholder glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "driver",
+      "name": "chamfered outline, driver glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "assessment",
+      "name": "chamfered outline, assessment glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "goal",
+      "name": "chamfered outline, goal glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "outcome",
+      "name": "chamfered outline, outcome glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "principle",
+      "name": "chamfered outline, principle glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "requirement",
+      "name": "chamfered outline, requirement glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "meaning",
+      "name": "chamfered outline, meaning glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "value",
+      "name": "chamfered outline, value glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "work-package",
+      "name": "rounded outline, work-package glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "deliverable",
+      "name": "deliverable outline, none glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "plateau",
+      "name": "rect outline, plateau glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "element-notation",
+      "id": "junction",
+      "name": "junction outline, none glyph",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Placeholder pending review against C260 notation figures."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "composition",
+      "name": "solid, diamond-filled → none",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "aggregation",
+      "name": "solid, diamond-open → none",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "assignment",
+      "name": "solid, dot → arrow-filled",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "realization",
+      "name": "dash 6 4, none → triangle-open",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "serving",
+      "name": "solid, none → arrow-open",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "access",
+      "name": "dash 2 3, none → arrow-small-open",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "influence",
+      "name": "dash 6 4, none → arrow-open",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "triggering",
+      "name": "solid, none → arrow-filled",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "flow",
+      "name": "dash 9 4, none → arrow-filled",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "specialization",
+      "name": "solid, none → triangle-open",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "relationship-notation",
+      "id": "association",
+      "name": "solid, none → none",
+      "status": "unresolved",
+      "sources": 1,
+      "hasSpecificationLocator": false,
+      "note": "Line pattern and end shapes follow C226 conventions; dash ratios and marker proportions are placeholders."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-actor",
+      "name": "same → business-actor",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-interface",
+      "name": "same → business-interface",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-object",
+      "name": "same → business-object",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "product",
+      "name": "same → product",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-component",
+      "name": "same → application-component",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-interface",
+      "name": "same → application-interface",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "data-object",
+      "name": "same → data-object",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "node",
+      "name": "same → node",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "device",
+      "name": "same → device",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "system-software",
+      "name": "same → system-software",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-interface",
+      "name": "same → technology-interface",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "communication-network",
+      "name": "same → communication-network",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "artifact",
+      "name": "same → artifact",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "equipment",
+      "name": "same → equipment",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "facility",
+      "name": "same → facility",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "distribution-network",
+      "name": "same → distribution-network",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "material",
+      "name": "same → material",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "stakeholder",
+      "name": "same → stakeholder",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "driver",
+      "name": "same → driver",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "assessment",
+      "name": "same → assessment",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "goal",
+      "name": "same → goal",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "outcome",
+      "name": "same → outcome",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "principle",
+      "name": "same → principle",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "requirement",
+      "name": "same → requirement",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "meaning",
+      "name": "same → meaning",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "value",
+      "name": "same → value",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "resource",
+      "name": "same → resource",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "capability",
+      "name": "same → capability",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "value-stream",
+      "name": "same → value-stream",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "course-of-action",
+      "name": "same → course-of-action",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "work-package",
+      "name": "same → work-package",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "deliverable",
+      "name": "same → deliverable",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "plateau",
+      "name": "same → plateau",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "grouping",
+      "name": "same → grouping",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "location",
+      "name": "same → location",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-role",
+      "name": "merged → role",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-collaboration",
+      "name": "merged → collaboration",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-collaboration",
+      "name": "merged → collaboration",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-collaboration",
+      "name": "merged → collaboration",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-process",
+      "name": "merged → process",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-function",
+      "name": "merged → function",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-event",
+      "name": "merged → event",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-service",
+      "name": "merged → service",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-process",
+      "name": "merged → process",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-function",
+      "name": "merged → function",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-event",
+      "name": "merged → event",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-service",
+      "name": "merged → service",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-process",
+      "name": "merged → process",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-function",
+      "name": "merged → function",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-event",
+      "name": "merged → event",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-service",
+      "name": "merged → service",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "implementation-event",
+      "name": "merged → event",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "path",
+      "name": "moved → path",
+      "status": "provisional",
+      "sources": 1,
+      "hasSpecificationLocator": false
+    },
+    {
+      "area": "edition-mapping",
+      "id": "business-interaction",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Process (or Function) assigned from a Collaboration with at least two participants."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "application-interaction",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Process (or Function) assigned from a Collaboration with at least two participants."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "technology-interaction",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Process (or Function) assigned from a Collaboration with at least two participants."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "constraint",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Requirement, optionally specialized as a constraint."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "contract",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Business Object, optionally specialized as a contract."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "gap",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Assessment of the difference between Plateaus (sources differ: some also suggest Deliverable)."
+    },
+    {
+      "area": "edition-mapping",
+      "id": "representation",
+      "name": "removed",
+      "status": "provisional",
+      "sources": 3,
+      "hasSpecificationLocator": false,
+      "note": "Material for physical form; Data Object or Artifact for digital form."
+    }
+  ],
+  "summary": {
+    "element-inventory": {
+      "unresolved": 0,
+      "provisional": 42,
+      "reviewed": 0
+    },
+    "relationship-inventory": {
+      "unresolved": 1,
+      "provisional": 10,
+      "reviewed": 0
+    },
+    "junction": {
+      "unresolved": 1,
+      "provisional": 0,
+      "reviewed": 0
+    },
+    "semantic-rules": {
+      "unresolved": 2,
+      "provisional": 56,
+      "reviewed": 0
+    },
+    "element-notation": {
+      "unresolved": 43,
+      "provisional": 0,
+      "reviewed": 0
+    },
+    "relationship-notation": {
+      "unresolved": 11,
+      "provisional": 0,
+      "reviewed": 0
+    },
+    "edition-mapping": {
+      "unresolved": 0,
+      "provisional": 60,
+      "reviewed": 0
+    }
+  },
+  "totals": {
+    "unresolved": 58,
+    "provisional": 168,
+    "reviewed": 0
+  },
+  "releaseGate": {
+    "open": false,
+    "blockers": 226,
+    "reasons": [
+      "58 records are unresolved (no usable source, or sources conflict).",
+      "168 records are provisional (public secondary evidence only; not reviewed against the licensed C260 text).",
+      "Standards reviewer sign-off of the source-to-implementation trace is outstanding (PLAN.md 4.4 item 2).",
+      "Distribution owner sign-off of rights and notices is outstanding (PLAN.md 4.4 item 3)."
+    ]
+  },
+  "incompleteScope": [
+    "Edition ArchiMate 4: 0 of 226 coverage records are reviewed against the authorized specification.",
+    "Element and relationship inventory: derived from the publisher’s public change list and secondary sources (42 element types).",
+    "Semantic rules: EnterArch-authored provisional patterns (rules-4.0.0-provisional.1); not C260 Appendix B.",
+    "Notation: application-drawn symbols (notation-4.0.0-unresolved.1); not compared with official figures.",
+    "Common Domain symbols and junction rules are unresolved in public sources.",
+    "Exchange XML: import of ArchiMate 3.x files with a provisional 3.x → 4 migration, and export as ArchiMate 3.2 for Archi, as an Archi model file or exchange XML; tested with original fixtures and the schemas, not yet opened in Archi by a test. Archi .archimate files (model version 4 and later) are read and written; older Archi files are refused.",
+    "Not yet available: the ArchiMate 4 viewpoint catalogue (needs the licensed text); challenges filter views with EnterArch-generated views instead.",
+    "Published files replay the impact, behaviour and migration runs the publisher includes; scenarios cannot be run inside the offline viewer."
+  ],
+  "capabilities": [
+    {
+      "id": "inventory-4",
+      "module": "Core",
+      "title": "ArchiMate 4 provisional inventory (42 element types, 11 relationships) with per-record status and sources",
+      "status": "partial",
+      "evidence": [
+        "packages/archimate-core/test/core.test.ts",
+        "packages/conformance/test/conformance.test.ts"
+      ],
+      "note": "Provisional: not reviewed against the licensed C260 text."
+    },
+    {
+      "id": "history",
+      "module": "Core",
+      "title": "Transactional edit history: one undo reverts a combined graph and view change",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-core/test/core.test.ts"
+      ]
+    },
+    {
+      "id": "remove-vs-delete",
+      "module": "Core",
+      "title": "Remove from view keeps the concept; delete from model cascades with an impact preview",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-core/test/core.test.ts"
+      ]
+    },
+    {
+      "id": "rules",
+      "module": "Validator",
+      "title": "One rule engine for palette, connect menus, validation, import and publish",
+      "status": "partial",
+      "evidence": [
+        "packages/archimate-rules/test/rules.test.ts"
+      ],
+      "note": "EnterArch-authored provisional patterns, not Appendix B."
+    },
+    {
+      "id": "validator",
+      "module": "Validator",
+      "title": "Errors, warnings, recommendations and info with repairs; commits refused on new Errors",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-rules/test/rules.test.ts"
+      ]
+    },
+    {
+      "id": "notation",
+      "module": "Renderer",
+      "title": "Single notation registry and pure SVG scene shared by editor, viewer and export",
+      "status": "partial",
+      "evidence": [
+        "packages/archimate-renderer/test/renderer.test.ts"
+      ],
+      "note": "Symbols unresolved until compared with official figures."
+    },
+    {
+      "id": "modeler",
+      "module": "Modeler",
+      "title": "React Flow modeler: palette drop, rule-filtered keyboard connection, undo/redo, autosave and reopen after reload",
+      "status": "available",
+      "evidence": [
+        "tests/e2e/studio-slice.spec.ts"
+      ]
+    },
+    {
+      "id": "slice",
+      "module": "Studio",
+      "title": "Rendering-to-publishing slice: example → modeler → worker simulation → results → offline HTML opened with networking blocked",
+      "status": "available",
+      "evidence": [
+        "tests/e2e/studio-slice.spec.ts",
+        "tests/e2e/offline-publish.spec.ts"
+      ]
+    },
+    {
+      "id": "repository",
+      "module": "Repository",
+      "title": "Local IndexedDB storage with revisions, optimistic concurrency and last-valid recovery",
+      "status": "available",
+      "evidence": [
+        "packages/repository/test/repository.test.ts"
+      ]
+    },
+    {
+      "id": "backup",
+      "module": "Repository",
+      "title": "Native project backup and staged restore",
+      "status": "available",
+      "evidence": [
+        "packages/repository/test/repository.test.ts"
+      ]
+    },
+    {
+      "id": "views-projection",
+      "module": "MultiView",
+      "title": "Domain × aspect matrix, domain view, relationship matrix with CSV, and view filters that explain hidden items",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-views/test/views.test.ts",
+        "packages/archimate-views/test/filter.test.ts",
+        "packages/archimate-views/test/matrix.test.ts",
+        "tests/e2e/explorer.spec.ts"
+      ]
+    },
+    {
+      "id": "views-generated",
+      "module": "MultiView",
+      "title": "Generated views: catalogue of saved queries and layouts, resolved live, explained per element, saved or turned into editable views",
+      "status": "partial",
+      "evidence": [
+        "packages/archimate-views/test/query.test.ts",
+        "packages/archimate-views/test/catalogue.test.ts",
+        "tests/e2e/explorer.spec.ts"
+      ],
+      "note": "EnterArch-generated catalogue only; the C260 example viewpoints need the licensed text."
+    },
+    {
+      "id": "layout",
+      "module": "MultiView",
+      "title": "Deterministic domain-band, layered, tree and grid layout; arrange as one undoable command",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-views/test/layout.test.ts",
+        "tests/e2e/explorer.spec.ts"
+      ]
+    },
+    {
+      "id": "connection-routing",
+      "module": "MultiView",
+      "title": "Connections that would run through an element are routed around it with right-angled bends (arrange, generated views, on request); connections are drawn above elements",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-views/test/route.test.ts",
+        "apps/studio/src/examples/examples.test.ts",
+        "tests/e2e/routing.spec.ts"
+      ],
+      "note": "Views with more than 1,500 elements are not routed, and very large views may leave some connections unrouted (a fixed work limit); the Modeler says how many."
+    },
+    {
+      "id": "analysis",
+      "module": "Analysis",
+      "title": "Directional reachability with explicit traversal policy, paths, cycles and bottleneck candidates",
+      "status": "available",
+      "evidence": [
+        "packages/analysis/test/reach.test.ts",
+        "packages/analysis/test/metrics.test.ts"
+      ]
+    },
+    {
+      "id": "analysis-states-metrics",
+      "module": "Analysis",
+      "title": "Property metrics and heatmap with method, thresholds, units and unknown values; architecture-state comparison",
+      "status": "available",
+      "evidence": [
+        "packages/analysis/test/properties.test.ts",
+        "packages/analysis/test/states.test.ts",
+        "tests/e2e/explorer.spec.ts"
+      ],
+      "note": "State membership is an EnterArch convention (plateau composes or aggregates the element), shown next to results."
+    },
+    {
+      "id": "drill-through",
+      "module": "Results",
+      "title": "Drill-through from matrices, bands, results and analysis to the elements, propagation paths and the Modeler",
+      "status": "available",
+      "evidence": [
+        "tests/e2e/explorer.spec.ts",
+        "tests/e2e/studio-slice.spec.ts"
+      ]
+    },
+    {
+      "id": "sim-impact",
+      "module": "Simulation",
+      "title": "Deterministic discrete-event impact propagation with seed, trace and run provenance",
+      "status": "available",
+      "evidence": [
+        "packages/simulation/test/engine.test.ts",
+        "packages/simulation/test/params-csv.test.ts"
+      ]
+    },
+    {
+      "id": "sim-behaviour",
+      "module": "Simulation",
+      "title": "Behaviour mode: ordered event trace over triggering and flow with explicit split, join and tie-break rules",
+      "status": "available",
+      "evidence": [
+        "packages/simulation/test/behaviour.test.ts",
+        "apps/studio/src/examples/examples.test.ts"
+      ],
+      "note": "Token semantics are EnterArch conventions stated with each run, not normative ArchiMate semantics."
+    },
+    {
+      "id": "sim-migration",
+      "module": "Simulation",
+      "title": "Migration mode: plateau order, work-package schedule, critical path, transition rules and conflicts",
+      "status": "available",
+      "evidence": [
+        "packages/simulation/test/migration.test.ts",
+        "apps/studio/src/examples/examples.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ],
+      "note": "Plateau membership and the default transition rule are EnterArch conventions stated with each run."
+    },
+    {
+      "id": "sim-risk",
+      "module": "Simulation",
+      "title": "Monte Carlo risk mode: seeded sampling, quantiles, exceedance, convergence and per-element shares, checked against analytic baselines",
+      "status": "available",
+      "evidence": [
+        "packages/simulation/test/risk.test.ts",
+        "apps/studio/src/examples/examples.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ]
+    },
+    {
+      "id": "sim-capacity",
+      "module": "Simulation",
+      "title": "Capacity mode: discrete-event queueing with utilization, backlog, latency and a conservation check, checked against queueing formulas",
+      "status": "available",
+      "evidence": [
+        "packages/simulation/test/capacity.test.ts",
+        "apps/studio/src/examples/examples.test.ts"
+      ]
+    },
+    {
+      "id": "sim-workbench",
+      "module": "Results",
+      "title": "Scenario editor and result views for all five modes, run in a worker with progress, cancel, conventions, charts with tables and CSV",
+      "status": "available",
+      "evidence": [
+        "tests/e2e/phase5.spec.ts",
+        "tests/e2e/studio-slice.spec.ts"
+      ]
+    },
+    {
+      "id": "revision-compare",
+      "module": "Results",
+      "title": "Revision comparison: field-level model differences in project history and between runs on different snapshots",
+      "status": "available",
+      "evidence": [
+        "packages/archimate-core/test/diff.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ]
+    },
+    {
+      "id": "publish-html",
+      "module": "Publisher",
+      "title": "Single-file offline HTML with safe embedding, redaction and validation gate",
+      "status": "available",
+      "evidence": [
+        "packages/publisher/test/publisher.test.ts",
+        "packages/publisher/test/read.test.ts",
+        "tests/e2e/offline-publish.spec.ts"
+      ]
+    },
+    {
+      "id": "publish-replay",
+      "module": "Publisher",
+      "title": "Opt-in run records in published files, scoped to the published content, replayed on the views in the offline viewer with the same replay code as Studio",
+      "status": "partial",
+      "note": "Impact, behaviour and migration runs replay; risk and capacity runs show their results only. Running scenarios inside the viewer is not included.",
+      "evidence": [
+        "packages/simulation/test/replay.test.ts",
+        "packages/publisher/test/publisher.test.ts",
+        "tests/e2e/offline-publish.spec.ts",
+        "tests/e2e/phase7-publish.spec.ts"
+      ]
+    },
+    {
+      "id": "publish-presets",
+      "module": "Publisher",
+      "title": "Sharing presets (full model, stakeholder views, names only, analysis handover); custom settings named as such and remembered per project",
+      "status": "available",
+      "evidence": [
+        "packages/publisher/test/publisher.test.ts",
+        "tests/e2e/phase7-publish.spec.ts"
+      ]
+    },
+    {
+      "id": "example-campus",
+      "module": "Examples",
+      "title": "Guided example: campus service outage (starter and completed, with scenario)",
+      "status": "available",
+      "evidence": [
+        "apps/studio/src/examples/examples.test.ts"
+      ]
+    },
+    {
+      "id": "examples-modes",
+      "module": "Examples",
+      "title": "Four further guided examples, one per simulation mode, each with a checked expected outcome",
+      "status": "available",
+      "evidence": [
+        "apps/studio/src/examples/examples.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ]
+    },
+    {
+      "id": "exchange-xml",
+      "module": "Interchange",
+      "title": "Open Group exchange format (3.1 schemas): hardened parse, preview, original file kept; export of ArchiMate 4 projects as 3.2 content for Archi with every type change listed",
+      "status": "partial",
+      "evidence": [
+        "packages/io/test/exchange.test.ts",
+        "packages/io/test/xsd.test.ts",
+        "packages/io/test/dom-parser.test.ts",
+        "packages/io/test/export3.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ],
+      "note": "Export writes ArchiMate 3.2 types (no ArchiMate 4 exchange schema exists to target) and follows the structure Archi 5 reads; it has not yet been imported into Archi by a test. XSDs are fetched locally by npm run fetch:xsd and pinned by SHA-256. Tested with original fixtures only."
+    },
+    {
+      "id": "fixture-profiles",
+      "module": "Conformance",
+      "title": "Seeded fixture profiles S, M, L and XL (up to 10,000 elements, 20,000 relationships and a 1,021-node view) built only from relationships the rules permit; npm run perf times 17 core operations on them",
+      "status": "available",
+      "evidence": [
+        "packages/fixtures/test/fixtures.test.ts",
+        "tests/e2e/large-model.spec.ts",
+        "conformance/perf-report.md"
+      ],
+      "note": "S, M and L are unit-tested for zero Error diagnostics and identical output per seed; XL is used by the perf harness only. Timings are informative and not asserted in npm test."
+    },
+    {
+      "id": "archi-model-import",
+      "module": "Interchange",
+      "title": "Import of Archi model files (.archimate, model version 4.0.0 and later, plain XML or zip archive) through the same reviewed 3.x → 4 migration as exchange XML",
+      "status": "partial",
+      "evidence": [
+        "packages/io/test/archi.test.ts",
+        "packages/io/test/archi-write.test.ts",
+        "tests/e2e/archi-import.spec.ts"
+      ],
+      "note": "Nested bounds, default sizes (-1) and centre-offset bendpoints are converted as Archi’s exchange exporter does. Sketch and canvas views, images, colours and fonts are left out with a listed issue. Tested with original fixtures; Archi’s format is not a published standard."
+    },
+    {
+      "id": "archi-model-export",
+      "module": "Interchange",
+      "title": "Export as an Archi model file (.archimate, Archi 5 model version 5.0.0) that opens with File → Open…, written from the same 3.2 mapping as the exchange export",
+      "status": "partial",
+      "evidence": [
+        "packages/io/test/archi-write.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ],
+      "note": "Archi’s format is not a published standard. Folder types, access-type values, junction types, profiles and the model version were read from Archi 5.12’s own model package; no test opens the file in Archi yet (scripts/archi-import-check.sh does, with a local Archi)."
+    },
+    {
+      "id": "migration-32",
+      "module": "Interchange",
+      "title": "ArchiMate 3.x → 4 migration: per-item preview and decisions, live destination validation, recorded origin and losses",
+      "status": "partial",
+      "evidence": [
+        "packages/io/test/migrate.test.ts",
+        "tests/e2e/phase5.spec.ts"
+      ],
+      "note": "Mappings follow the provisional 3.2 → 4 table, not the licensed C260 migration guidance."
+    },
+    {
+      "id": "challenges",
+      "module": "Challenges",
+      "title": "Six formative challenge types (selection, connect from/to, model repair, view filtering, impact interpretation, scenario comparison): legality first, then the task, equivalent valid answers accepted, retry without changing any project",
+      "status": "available",
+      "evidence": [
+        "apps/studio/src/challenges/challenges.test.ts",
+        "tests/e2e/phase6-challenges.spec.ts",
+        "tests/e2e/studio-slice.spec.ts"
+      ],
+      "note": "Checked against EnterArch’s provisional rules. View filtering uses EnterArch-generated views, not the C260 viewpoints."
+    },
+    {
+      "id": "learn",
+      "module": "Learn",
+      "title": "Six lesson units: explanation with sources, validated canvas example (opens as a copy), activity with engine-computed answers, debrief and Archi (3.2) notes",
+      "status": "partial",
+      "evidence": [
+        "apps/studio/src/learn/lessons.test.ts",
+        "tests/e2e/phase6-learn.spec.ts"
+      ],
+      "note": "Explanations are EnterArch wording on the provisional inventory; not reviewed against the licensed specification."
+    },
+    {
+      "id": "reference-archi",
+      "module": "Reference",
+      "title": "Reference element types list their ArchiMate 3.2 (Archi) names and the lessons that use them",
+      "status": "available",
+      "evidence": [
+        "packages/io/test/export3.test.ts",
+        "apps/studio/src/learn/lessons.test.ts"
+      ]
+    }
+  ],
+  "capabilityProblems": []
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original negative fixture: well-formed and fully referenced, but not schema-valid:
+     relationships before elements, an element without a name, an unknown access type,
+     a negative and a fractional coordinate, and an element that is not part of the format. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       identifier="model-structure">
+  <name xml:lang="en">Schema structure problems</name>
+  <relationships>
+    <relationship identifier="s-access" source="s-process" target="s-object" xsi:type="Access" accessType="Sometimes"/>
+  </relationships>
+  <elements>
+    <element identifier="s-process" xsi:type="BusinessProcess"/>
+    <element identifier="s-object" xsi:type="BusinessObject">
+      <name xml:lang="en">Manifest</name>
+      <colour>blue</colour>
+    </element>
+  </elements>
+  <views>
+    <diagrams>
+      <view identifier="s-view" xsi:type="Diagram">
+        <name xml:lang="en">Manifests</name>
+        <node identifier="s-n1" elementRef="s-process" xsi:type="Element" x="-5" y="10" w="120" h="55"/>
+        <node identifier="s-n2" elementRef="s-object" xsi:type="Element" x="200.5" y="10" w="120" h="55"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

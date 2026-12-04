@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:canvas="http://www.archimatetool.com/archimate/canvas" name="Riverside Bike Share" id="id-model" version="5.0.0">
+  <folder name="Strategy" id="id-f-strategy" type="strategy">
+    <element xsi:type="archimate:Capability" name="Shared mobility" id="id-mobility"/>
+  </folder>
+  <folder name="Business" id="id-f-business" type="business">
+    <folder name="Customers" id="id-f-customers">
+      <documentation>People who rent bikes.</documentation>
+      <property key="Owner" value="Planning team"/>
+      <element xsi:type="archimate:BusinessActor" name="Rider" id="id-rider" profiles="id-p-member">
+        <documentation>Anyone with the app and a payment card.</documentation>
+        <property key="Segment" value="Commuter"/>
+      </element>
+      <element xsi:type="archimate:BusinessRole" name="Subscriber" id="id-subscriber"/>
+    </folder>
+    <element xsi:type="archimate:BusinessProcess" name="Rent a bike" id="id-rent"/>
+    <element xsi:type="archimate:BusinessService" name="Bike rental" id="id-rental-service"/>
+    <element xsi:type="archimate:BusinessObject" name="Trip record" id="id-trip"/>
+    <element xsi:type="archimate:Contract" name="Rental terms" id="id-terms"/>
+    <element xsi:type="archimate:BusinessEvent" name="Bike returned" id="id-returned"/>
+    <element xsi:type="archimate:BusinessProcess" name="Pay for trip" id="id-pay"/>
+  </folder>
+  <folder name="Application" id="id-f-application" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="Rider app" id="4f1e2d3c"/>
+    <element xsi:type="archimate:ApplicationService" name="Unlock bike" id="id-unlock"/>
+    <element xsi:type="archimate:DataObject" name="Trip data" id="id-trip-data"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-f-technology" type="technology">
+    <element xsi:type="archimate:Node" name="Cloud platform" id="id-cloud"/>
+    <element xsi:type="archimate:Device" name="Smart lock" id="id-lock"/>
+    <element xsi:type="archimate:Device" name="E-lock" id="id-elock"/>
+    <element xsi:type="archimate:Equipment" name="Bike" id="id-bike"/>
+  </folder>
+  <folder name="Motivation" id="id-f-motivation" type="motivation">
+    <element xsi:type="archimate:Goal" name="Fewer car trips" id="id-goal">
+      <property value="no key"/>
+    </element>
+    <element xsi:type="archimate:Driver" name="Congestion" id="id-congestion"/>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-f-impl" type="implementation_migration"/>
+  <folder name="Other" id="id-f-other" type="other">
+    <element xsi:type="archimate:Junction" name="Junction" id="id-and"/>
+    <element xsi:type="archimate:Junction" name="Junction" id="id-or" type="or"/>
+    <element xsi:type="archimate:Grouping" name="Station network" id="id-stations"/>
+    <element xsi:type="archimate:Location" name="Quay" id="id-quay" profiles="id-p-dock"/>
+  </folder>
+  <folder name="Relations" id="id-f-relations" type="relations">
+    <element xsi:type="archimate:AssignmentRelationship" id="id-r-assign-rider" source="id-rider" target="id-subscriber"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-r-assign-sub" source="id-subscriber" target="id-rent"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-r-realize" source="id-rent" target="id-rental-service"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-r-realize-mobility" source="id-rent" target="id-mobility"/>
+    <element xsi:type="archimate:ServingRelationship" name="offered to" id="id-r-serve-and" source="id-rental-service" target="id-and">
+      <documentation>Riders and subscribers both use the rental service.</documentation>
+      <property key="Channel" value="App"/>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="id-r-and-rider" source="id-and" target="id-rider"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-r-and-sub" source="id-and" target="id-subscriber"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-r-access-rent-trip" source="id-rent" target="id-trip"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-r-access-unlock" source="id-unlock" target="id-trip-data" accessType="1"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-r-access-app" source="4f1e2d3c" target="id-trip-data" accessType="3"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-r-access-pay" source="id-pay" target="id-terms" accessType="2"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="id-r-influence" source="id-congestion" target="id-goal" strength="+"/>
+    <element xsi:type="archimate:AssociationRelationship" name="rides" id="id-r-assoc-directed" source="id-rider" target="id-bike" directed="true"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-r-assoc-plain" source="id-congestion" target="id-quay"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-r-goal-serving" source="id-goal" target="id-r-serve-and"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-r-or-in" source="id-returned" target="id-or"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-r-or-pay" source="id-or" target="id-pay"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="id-r-or-rent" source="id-or" target="id-rent"/>
+    <element xsi:type="archimate:FlowRelationship" id="id-r-flow" source="id-rent" target="id-pay"/>
+    <element xsi:type="archimate:SpecializationRelationship" id="id-r-spec" source="id-elock" target="id-lock"/>
+    <element xsi:type="archimate:AggregationRelationship" id="id-r-agg" source="id-stations" target="id-quay"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-r-serve-cloud" source="id-cloud" target="4f1e2d3c"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-r-realize-app" source="4f1e2d3c" target="id-unlock"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-r-serve-unlock" source="id-unlock" target="id-rent"/>
+  </folder>
+  <folder name="Views" id="id-f-views" type="diagrams">
+    <folder name="Overview" id="id-f-overview">
+      <element xsi:type="archimate:ArchimateDiagramModel" name="Rental overview" id="id-view-rental" viewpoint="layered">
+        <documentation>How a rider rents a bike.</documentation>
+        <child xsi:type="archimate:Group" id="id-n-group" name="Customer side">
+          <bounds x="24" y="24" width="432" height="264"/>
+          <child xsi:type="archimate:DiagramObject" id="id-n-rider" targetConnections="id-c-and-rider" archimateElement="id-rider">
+            <bounds x="12" y="36" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c-rider-sub" source="id-n-rider" target="id-n-sub" archimateRelationship="id-r-assign-rider"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-n-sub" targetConnections="id-c-rider-sub" archimateElement="id-subscriber">
+            <bounds x="264" y="36"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c-sub-rent" source="id-n-sub" target="id-n-rent" archimateRelationship="id-r-assign-sub">
+              <bendpoint startY="122" endX="162"/>
+            </sourceConnection>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-n-rent" targetConnections="id-c-sub-rent" archimateElement="id-rent">
+            <bounds x="12" y="120" width="300" height="130"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-c-rent-trip" source="id-n-rent" target="id-n-trip" archimateRelationship="id-r-access-rent-trip"/>
+            <child xsi:type="archimate:DiagramObject" id="id-n-trip" targetConnections="id-c-rent-trip" archimateElement="id-trip">
+              <bounds x="160" y="50" width="120" height="55"/>
+            </child>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-n-service" targetConnections="id-c-note-line" fillColor="#ffff99" archimateElement="id-rental-service">
+          <bounds x="528" y="60" width="144" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c-serve" lineColor="#5c5c5c" source="id-n-service" target="id-n-and" archimateRelationship="id-r-serve-and">
+            <bendpoint startX="40" endY="-60"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-n-and" targetConnections="id-c-serve" archimateElement="id-and">
+          <bounds x="588" y="180"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c-and-rider" source="id-n-and" target="id-n-rider" archimateRelationship="id-r-and-rider">
+            <bendpoint startY="53" endX="499" endY="153"/>
+            <bendpoint startX="-295" startY="53" endX="204" endY="153"/>
+            <bendpoint startX="-499" startY="53" endY="153"/>
+          </sourceConnection>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-n-goal" archimateElement="id-goal">
+          <bounds x="780" y="60" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-c-goal-assoc" source="id-n-goal" target="id-c-serve" archimateRelationship="id-r-goal-serving"/>
+        </child>
+        <child xsi:type="archimate:Note" id="id-n-note" textAlignment="1">
+          <bounds x="528" y="300"/>
+          <sourceConnection id="id-c-note-line" source="id-n-note" target="id-n-service"/>
+          <content>Bikes are docked at stations.
+Payment happens after the trip.</content>
+        </child>
+        <child xsi:type="archimate:DiagramModelReference" id="id-n-ref" model="id-view-tech">
+          <bounds x="780" y="300" width="120" height="55"/>
+        </child>
+      </element>
+    </folder>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Technology" id="id-view-tech">
+      <child xsi:type="archimate:DiagramObject" id="id-n-cloud" archimateElement="id-cloud">
+        <bounds x="-40" y="24" width="160" height="80"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-c-cloud-app" source="id-n-cloud" target="id-n-app" archimateRelationship="id-r-serve-cloud"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-lock" targetConnections="id-c-image-line" archimateElement="id-lock">
+        <bounds x="200" y="-12"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-app" targetConnections="id-c-cloud-app" archimateElement="4f1e2d3c">
+        <bounds y="160" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramModelImage" id="id-n-image" imagePath="images/bike.png">
+        <bounds x="360" y="24" width="100" height="80"/>
+        <sourceConnection id="id-c-image-line" source="id-n-image" target="id-n-lock"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-n-bike" archimateElement="id-bike">
+        <feature name="labelExpression" value="${name} (${type})"/>
+        <bounds x="360" y="160" width="120" height="55"/>
+      </child>
+    </element>
+    <element xsi:type="archimate:SketchModel" name="Station ideas" id="id-sketch">
+      <child xsi:type="archimate:SketchModelSticky" id="id-sticky" name="More stations near the ferry">
+        <bounds x="12" y="12" width="75" height="63"/>
+      </child>
+    </element>
+    <element xsi:type="canvas:CanvasModel" name="Rider journey canvas" id="id-canvas"/>
+  </folder>
+  <purpose>Bike sharing for the riverside district.</purpose>
+  <property key="Course" value="Enterprise architecture"/>
+  <profile name="Member" id="id-p-member" conceptType="BusinessActor"/>
+  <profile name="Docking station" id="id-p-dock" conceptType="Location" imagePath="images/dock.png"/>
+</archimate:model>

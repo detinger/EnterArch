@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original synthetic fixture: extension elements and attributes from another
+     namespace, kept inert and written back in place. Validated together with
+     ext/enterarch-test-extension.xsd. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:ext="urn:x-enterarch:test-extension"
+       identifier="model-ext" ext:owner="Modelling guild">
+  <name xml:lang="en">Extension round trip</name>
+  <ext:note kind="model">Model-level extension.</ext:note>
+  <ext:audit>
+    <ext:entry by="R. Okafor" on="2026-11-30">Created</ext:entry>
+    <ext:entry by="L. Brandt" on="2026-12-01">Reviewed</ext:entry>
+  </ext:audit>
+  <elements>
+    <element identifier="x-actor" xsi:type="BusinessActor" ext:reviewed="true">
+      <name xml:lang="en">Harbour Master</name>
+      <ext:note kind="element">Owns berth allocation.</ext:note>
+    </element>
+    <element identifier="x-service" xsi:type="BusinessService">
+      <name xml:lang="en">Berth Allocation</name>
+      <note xmlns="urn:x-enterarch:test-extension" kind="default-namespace">Declared with a default namespace.</note>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="x-serves" source="x-service" target="x-actor" xsi:type="Serving" ext:reviewed="false">
+      <ext:note kind="relationship">Weekly.</ext:note>
+    </relationship>
+  </relationships>
+  <organizations>
+    <item identifier="x-folder">
+      <label xml:lang="en">Harbour</label>
+      <item identifierRef="x-actor"/>
+      <ext:note kind="folder">Folder note.</ext:note>
+    </item>
+  </organizations>
+  <views>
+    <diagrams>
+      <view identifier="x-view" xsi:type="Diagram" ext:owner="Harbour team">
+        <name xml:lang="en">Berths</name>
+        <ext:note kind="view">View note.</ext:note>
+        <node identifier="x-n1" elementRef="x-actor" xsi:type="Element" x="10" y="10" w="120" h="55" ext:reviewed="true"/>
+        <node identifier="x-n2" elementRef="x-service" xsi:type="Element" x="200" y="10" w="120" h="55"/>
+        <connection identifier="x-c1" relationshipRef="x-serves" xsi:type="Relationship" source="x-n2" target="x-n1"/>
+      </view>
+    </diagrams>
+  </views>
+</model>

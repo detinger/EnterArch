@@ -1,0 +1,14 @@
+{
+  "name": "@enterarch/conformance",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Coverage manifest, release gate and capability evidence (PLAN.md 4.4).",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@enterarch/archimate-core": "*",
+    "@enterarch/archimate-notation": "*",
+    "@enterarch/archimate-rules": "*"
+  }
+}

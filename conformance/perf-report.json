@@ -1,0 +1,661 @@
+{
+  "harness": "enterarch-perf/1",
+  "generatedAt": "2026-12-04T18:48:32.601Z",
+  "seed": 20261204,
+  "runs": 5,
+  "machine": {
+    "cpu": "Apple M1",
+    "cores": 8,
+    "memoryGb": 8,
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.2.0"
+  },
+  "node": "v26.14.0",
+  "v8": "14.6.202.34-node.58",
+  "template": "viewer-template",
+  "xmlParser": "jsdom 31.0.0 DOMParser (much slower than the native parser in browsers)",
+  "profiles": [
+    {
+      "profile": "S",
+      "stats": {
+        "elements": 50,
+        "relationships": 90,
+        "junctions": 1,
+        "views": 3,
+        "nodes": 88,
+        "connections": 129,
+        "largestView": {
+          "id": "view-001",
+          "name": "Billing — overview",
+          "nodes": 50,
+          "connections": 86
+        },
+        "reusedAcrossViews": 29,
+        "jsonBytes": 65568,
+        "exchangeXmlBytes": 64925
+      },
+      "ops": [
+        {
+          "op": "generateFixture",
+          "runs": 5,
+          "medianMs": 1.04,
+          "minMs": 0.9,
+          "maxMs": 2.26
+        },
+        {
+          "op": "parseProject",
+          "runs": 5,
+          "medianMs": 1.24,
+          "minMs": 0.67,
+          "maxMs": 2.2
+        },
+        {
+          "op": "validateProject",
+          "runs": 5,
+          "medianMs": 0.45,
+          "minMs": 0.33,
+          "maxMs": 0.67
+        },
+        {
+          "op": "snapshotHash",
+          "runs": 5,
+          "medianMs": 1.06,
+          "minMs": 0.72,
+          "maxMs": 2
+        },
+        {
+          "op": "buildScene (largest view)",
+          "runs": 5,
+          "medianMs": 0.37,
+          "minMs": 0.25,
+          "maxMs": 0.74
+        },
+        {
+          "op": "applyViewFilter (criteria)",
+          "runs": 5,
+          "medianMs": 0.16,
+          "minMs": 0.13,
+          "maxMs": 0.33
+        },
+        {
+          "op": "applyViewFilter (focus, depth 3)",
+          "runs": 5,
+          "medianMs": 0.3,
+          "minMs": 0.27,
+          "maxMs": 0.81
+        },
+        {
+          "op": "layoutView layered (largest view)",
+          "runs": 5,
+          "medianMs": 0.97,
+          "minMs": 0.73,
+          "maxMs": 3.04
+        },
+        {
+          "op": "layoutView domain-bands (largest view)",
+          "runs": 5,
+          "medianMs": 1.57,
+          "minMs": 1.12,
+          "maxMs": 2.54
+        },
+        {
+          "op": "route connections after arrange (largest view)",
+          "runs": 5,
+          "medianMs": 56.7,
+          "minMs": 44.58,
+          "maxMs": 92.2
+        },
+        {
+          "op": "route blocked connections (largest view)",
+          "runs": 5,
+          "medianMs": 88.95,
+          "minMs": 51.1,
+          "maxMs": 93.12
+        },
+        {
+          "op": "materializeView domain overview (all elements)",
+          "runs": 5,
+          "medianMs": 76.71,
+          "minMs": 41.76,
+          "maxMs": 82.57
+        },
+        {
+          "op": "impact run (createRun → runToEnd)",
+          "runs": 5,
+          "medianMs": 0.42,
+          "minMs": 0.37,
+          "maxMs": 0.63
+        },
+        {
+          "op": "buildBundle",
+          "runs": 5,
+          "medianMs": 3.02,
+          "minMs": 2.47,
+          "maxMs": 3.77
+        },
+        {
+          "op": "assembleHtml",
+          "runs": 5,
+          "medianMs": 0.72,
+          "minMs": 0.66,
+          "maxMs": 0.91
+        },
+        {
+          "op": "exportArchimate3",
+          "runs": 5,
+          "medianMs": 2.65,
+          "minMs": 2.53,
+          "maxMs": 4.03
+        },
+        {
+          "op": "parseExchangeXml",
+          "runs": 5,
+          "medianMs": 14.25,
+          "minMs": 13.36,
+          "maxMs": 15.39
+        },
+        {
+          "op": "planMigration",
+          "runs": 5,
+          "medianMs": 0.55,
+          "minMs": 0.5,
+          "maxMs": 1.07
+        },
+        {
+          "op": "applyMigration",
+          "runs": 5,
+          "medianMs": 3.25,
+          "minMs": 1.85,
+          "maxMs": 3.85
+        },
+        {
+          "op": "candidateBottlenecks (Analysis page)",
+          "runs": 5,
+          "medianMs": 0.37,
+          "minMs": 0.24,
+          "maxMs": 0.58
+        }
+      ]
+    },
+    {
+      "profile": "M",
+      "stats": {
+        "elements": 500,
+        "relationships": 1000,
+        "junctions": 11,
+        "views": 10,
+        "nodes": 530,
+        "connections": 784,
+        "largestView": {
+          "id": "view-001",
+          "name": "Billing — overview",
+          "nodes": 53,
+          "connections": 81
+        },
+        "reusedAcrossViews": 58,
+        "jsonBytes": 536804,
+        "exchangeXmlBytes": 493788
+      },
+      "ops": [
+        {
+          "op": "generateFixture",
+          "runs": 5,
+          "medianMs": 10.12,
+          "minMs": 7.77,
+          "maxMs": 10.82
+        },
+        {
+          "op": "parseProject",
+          "runs": 5,
+          "medianMs": 7.16,
+          "minMs": 5.39,
+          "maxMs": 11.43
+        },
+        {
+          "op": "validateProject",
+          "runs": 5,
+          "medianMs": 3.65,
+          "minMs": 1.76,
+          "maxMs": 4.43
+        },
+        {
+          "op": "snapshotHash",
+          "runs": 5,
+          "medianMs": 7.14,
+          "minMs": 4.99,
+          "maxMs": 9.4
+        },
+        {
+          "op": "buildScene (largest view)",
+          "runs": 5,
+          "medianMs": 0.42,
+          "minMs": 0.14,
+          "maxMs": 0.58
+        },
+        {
+          "op": "applyViewFilter (criteria)",
+          "runs": 5,
+          "medianMs": 0.18,
+          "minMs": 0.1,
+          "maxMs": 0.64
+        },
+        {
+          "op": "applyViewFilter (focus, depth 3)",
+          "runs": 5,
+          "medianMs": 1.29,
+          "minMs": 1.03,
+          "maxMs": 1.39
+        },
+        {
+          "op": "layoutView layered (largest view)",
+          "runs": 5,
+          "medianMs": 1.52,
+          "minMs": 0.78,
+          "maxMs": 2.04
+        },
+        {
+          "op": "layoutView domain-bands (largest view)",
+          "runs": 5,
+          "medianMs": 0.97,
+          "minMs": 0.94,
+          "maxMs": 2
+        },
+        {
+          "op": "route connections after arrange (largest view)",
+          "runs": 5,
+          "medianMs": 45.61,
+          "minMs": 42.52,
+          "maxMs": 79.89
+        },
+        {
+          "op": "route blocked connections (largest view)",
+          "runs": 5,
+          "medianMs": 81.7,
+          "minMs": 46.53,
+          "maxMs": 89.07
+        },
+        {
+          "op": "materializeView domain overview (all elements)",
+          "runs": 5,
+          "medianMs": 273.77,
+          "minMs": 267.33,
+          "maxMs": 283.27
+        },
+        {
+          "op": "impact run (createRun → runToEnd)",
+          "runs": 5,
+          "medianMs": 0.66,
+          "minMs": 0.59,
+          "maxMs": 0.71
+        },
+        {
+          "op": "buildBundle",
+          "runs": 5,
+          "medianMs": 17.79,
+          "minMs": 16.67,
+          "maxMs": 18.58
+        },
+        {
+          "op": "assembleHtml",
+          "runs": 5,
+          "medianMs": 3.7,
+          "minMs": 2.74,
+          "maxMs": 3.99
+        },
+        {
+          "op": "exportArchimate3",
+          "runs": 5,
+          "medianMs": 18.36,
+          "minMs": 15.53,
+          "maxMs": 19.51
+        },
+        {
+          "op": "parseExchangeXml",
+          "runs": 5,
+          "medianMs": 88.74,
+          "minMs": 85.81,
+          "maxMs": 101.51
+        },
+        {
+          "op": "planMigration",
+          "runs": 5,
+          "medianMs": 4.74,
+          "minMs": 3.75,
+          "maxMs": 7.71
+        },
+        {
+          "op": "applyMigration",
+          "runs": 5,
+          "medianMs": 14.86,
+          "minMs": 14.34,
+          "maxMs": 16.31
+        },
+        {
+          "op": "candidateBottlenecks (Analysis page)",
+          "runs": 5,
+          "medianMs": 5.38,
+          "minMs": 4.66,
+          "maxMs": 8.7
+        }
+      ]
+    },
+    {
+      "profile": "L",
+      "stats": {
+        "elements": 2000,
+        "relationships": 4000,
+        "junctions": 45,
+        "views": 30,
+        "nodes": 1854,
+        "connections": 2846,
+        "largestView": {
+          "id": "view-001",
+          "name": "Landscape — 7 areas",
+          "nodes": 317,
+          "connections": 559
+        },
+        "reusedAcrossViews": 154,
+        "jsonBytes": 2075797,
+        "exchangeXmlBytes": 1889502
+      },
+      "ops": [
+        {
+          "op": "generateFixture",
+          "runs": 5,
+          "medianMs": 38.37,
+          "minMs": 32.95,
+          "maxMs": 44.08
+        },
+        {
+          "op": "parseProject",
+          "runs": 5,
+          "medianMs": 12.23,
+          "minMs": 10.82,
+          "maxMs": 16.81
+        },
+        {
+          "op": "validateProject",
+          "runs": 5,
+          "medianMs": 11.42,
+          "minMs": 11,
+          "maxMs": 13.24
+        },
+        {
+          "op": "snapshotHash",
+          "runs": 5,
+          "medianMs": 15.49,
+          "minMs": 14.92,
+          "maxMs": 16.88
+        },
+        {
+          "op": "buildScene (largest view)",
+          "runs": 5,
+          "medianMs": 0.46,
+          "minMs": 0.43,
+          "maxMs": 0.62
+        },
+        {
+          "op": "applyViewFilter (criteria)",
+          "runs": 5,
+          "medianMs": 0.36,
+          "minMs": 0.27,
+          "maxMs": 0.5
+        },
+        {
+          "op": "applyViewFilter (focus, depth 3)",
+          "runs": 5,
+          "medianMs": 5.26,
+          "minMs": 4.8,
+          "maxMs": 5.63
+        },
+        {
+          "op": "layoutView layered (largest view)",
+          "runs": 5,
+          "medianMs": 4.73,
+          "minMs": 3.91,
+          "maxMs": 5.79
+        },
+        {
+          "op": "layoutView domain-bands (largest view)",
+          "runs": 5,
+          "medianMs": 5.72,
+          "minMs": 5.4,
+          "maxMs": 8.13
+        },
+        {
+          "op": "route connections after arrange (largest view)",
+          "runs": 5,
+          "medianMs": 273.57,
+          "minMs": 262.37,
+          "maxMs": 287.16
+        },
+        {
+          "op": "route blocked connections (largest view)",
+          "runs": 5,
+          "medianMs": 265.64,
+          "minMs": 246.77,
+          "maxMs": 280.52
+        },
+        {
+          "op": "materializeView domain overview (all elements)",
+          "runs": 5,
+          "medianMs": 49.24,
+          "minMs": 48.06,
+          "maxMs": 49.89
+        },
+        {
+          "op": "impact run (createRun → runToEnd)",
+          "runs": 5,
+          "medianMs": 3.75,
+          "minMs": 3.7,
+          "maxMs": 4.2
+        },
+        {
+          "op": "buildBundle",
+          "runs": 5,
+          "medianMs": 58.23,
+          "minMs": 57.53,
+          "maxMs": 65.02
+        },
+        {
+          "op": "assembleHtml",
+          "runs": 5,
+          "medianMs": 8.48,
+          "minMs": 8.09,
+          "maxMs": 9.27
+        },
+        {
+          "op": "exportArchimate3",
+          "runs": 5,
+          "medianMs": 56.71,
+          "minMs": 54.1,
+          "maxMs": 57.13
+        },
+        {
+          "op": "parseExchangeXml",
+          "runs": 5,
+          "medianMs": 311.68,
+          "minMs": 302.06,
+          "maxMs": 321.82
+        },
+        {
+          "op": "planMigration",
+          "runs": 5,
+          "medianMs": 22.19,
+          "minMs": 19.8,
+          "maxMs": 24.38
+        },
+        {
+          "op": "applyMigration",
+          "runs": 5,
+          "medianMs": 55.22,
+          "minMs": 52.21,
+          "maxMs": 59.41
+        },
+        {
+          "op": "candidateBottlenecks (Analysis page)",
+          "runs": 5,
+          "medianMs": 28.65,
+          "minMs": 27.29,
+          "maxMs": 32.54
+        }
+      ]
+    },
+    {
+      "profile": "XL",
+      "stats": {
+        "elements": 10000,
+        "relationships": 20000,
+        "junctions": 226,
+        "views": 80,
+        "nodes": 5208,
+        "connections": 8007,
+        "largestView": {
+          "id": "view-001",
+          "name": "Landscape — 23 areas",
+          "nodes": 1021,
+          "connections": 1868
+        },
+        "reusedAcrossViews": 393,
+        "jsonBytes": 9086012,
+        "exchangeXmlBytes": 8015638
+      },
+      "ops": [
+        {
+          "op": "generateFixture",
+          "runs": 5,
+          "medianMs": 178.72,
+          "minMs": 177.68,
+          "maxMs": 193.02
+        },
+        {
+          "op": "parseProject",
+          "runs": 5,
+          "medianMs": 49.47,
+          "minMs": 45.38,
+          "maxMs": 117.33
+        },
+        {
+          "op": "validateProject",
+          "runs": 5,
+          "medianMs": 53.27,
+          "minMs": 49.02,
+          "maxMs": 55.21
+        },
+        {
+          "op": "snapshotHash",
+          "runs": 5,
+          "medianMs": 69.26,
+          "minMs": 67.21,
+          "maxMs": 70.63
+        },
+        {
+          "op": "buildScene (largest view)",
+          "runs": 5,
+          "medianMs": 1.21,
+          "minMs": 1.17,
+          "maxMs": 1.25
+        },
+        {
+          "op": "applyViewFilter (criteria)",
+          "runs": 5,
+          "medianMs": 0.7,
+          "minMs": 0.66,
+          "maxMs": 0.84
+        },
+        {
+          "op": "applyViewFilter (focus, depth 3)",
+          "runs": 5,
+          "medianMs": 18.76,
+          "minMs": 17.87,
+          "maxMs": 21.5
+        },
+        {
+          "op": "layoutView layered (largest view)",
+          "runs": 5,
+          "medianMs": 14.37,
+          "minMs": 14.03,
+          "maxMs": 16.67
+        },
+        {
+          "op": "layoutView domain-bands (largest view)",
+          "runs": 5,
+          "medianMs": 17.03,
+          "minMs": 15.61,
+          "maxMs": 17.82
+        },
+        {
+          "op": "route connections after arrange (largest view)",
+          "runs": 5,
+          "medianMs": 478.38,
+          "minMs": 351.69,
+          "maxMs": 600.33
+        },
+        {
+          "op": "route blocked connections (largest view)",
+          "runs": 5,
+          "medianMs": 381.67,
+          "minMs": 261.12,
+          "maxMs": 586.55
+        },
+        {
+          "op": "materializeView domain overview (all elements)",
+          "runs": 5,
+          "medianMs": 376.64,
+          "minMs": 259.24,
+          "maxMs": 457.08
+        },
+        {
+          "op": "impact run (createRun → runToEnd)",
+          "runs": 5,
+          "medianMs": 21.89,
+          "minMs": 18.58,
+          "maxMs": 26.22
+        },
+        {
+          "op": "buildBundle",
+          "runs": 5,
+          "medianMs": 264.52,
+          "minMs": 249.63,
+          "maxMs": 300.93
+        },
+        {
+          "op": "assembleHtml",
+          "runs": 5,
+          "medianMs": 37.79,
+          "minMs": 36.57,
+          "maxMs": 40.82
+        },
+        {
+          "op": "exportArchimate3",
+          "runs": 5,
+          "medianMs": 222.19,
+          "minMs": 216.88,
+          "maxMs": 337.27
+        },
+        {
+          "op": "parseExchangeXml",
+          "runs": 5,
+          "medianMs": 1459.47,
+          "minMs": 1217.98,
+          "maxMs": 1561.67
+        },
+        {
+          "op": "planMigration",
+          "runs": 5,
+          "medianMs": 156.5,
+          "minMs": 136.95,
+          "maxMs": 164.16
+        },
+        {
+          "op": "applyMigration",
+          "runs": 5,
+          "medianMs": 398.18,
+          "minMs": 366.29,
+          "maxMs": 527.79
+        }
+      ]
+    }
+  ]
+}

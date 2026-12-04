@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original negative fixture: a model in the ArchiMate 2.x exchange namespace. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       identifier="model-v2">
+  <name xml:lang="en">Old namespace</name>
+  <elements>
+    <element identifier="w-actor" xsi:type="BusinessActor">
+      <label xml:lang="en">Ferry Agent</label>
+    </element>
+  </elements>
+</model>

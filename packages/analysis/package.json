@@ -1,0 +1,14 @@
+{
+  "name": "@enterarch/analysis",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Directional reachability, impact, coverage, orphan and bottleneck analysis over immutable snapshots.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*"
+  }
+}

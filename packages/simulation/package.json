@@ -1,0 +1,16 @@
+{
+  "name": "@enterarch/simulation",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Deterministic scenario engine (impact propagation) with seeded sampling, stepping and run provenance.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./replay": "./src/replay.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*",
+    "@enterarch/analysis": "*"
+  }
+}

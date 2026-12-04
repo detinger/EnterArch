@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE archimate:model [
+  <!ENTITY name "Expanded name">
+]>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="&name;" id="id-model" version="5.0.0">
+  <folder name="Business" id="id-f-business" type="business">
+    <element xsi:type="archimate:BusinessActor" name="&name;" id="id-actor"/>
+  </folder>
+</archimate:model>

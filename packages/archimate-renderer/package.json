@@ -1,0 +1,18 @@
+{
+  "name": "@enterarch/archimate-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Pure SVG primitive builder plus React and string adapters. Used by every surface.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@enterarch/archimate-core": "*",
+    "@enterarch/archimate-notation": "*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

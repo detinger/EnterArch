@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EnterArch original synthetic fixture: Unicode, long names, multi-language text, escaping and
+     whitespace edge cases. Not derived from any third-party file. -->
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd"
+       identifier="model-unicode" xml:lang="en">
+  <name xml:lang="ja">多言語テストモデル</name>
+  <name xml:lang="en-GB">Multilingual test model</name>
+  <documentation>  Leading and trailing spaces are kept.
+Second line with a tab:	end.
+Carriage return here:&#13;done.  </documentation>
+  <elements>
+    <element identifier="el-long" xsi:type="BusinessActor">
+      <name xml:lang="en">Very long element name for layout and truncation tests — Fährhafen Nord, ferry ⛴ departures, 渡船 schedule; Very long element name for layout and truncation tests — Fährhafen Nord, ferry ⛴ departures, 渡船 schedule; Very long element name for layout and truncation tests — Fährhafen Nord, ferry ⛴ departures, 渡船 schedule; Very long element name for layout and truncation tests — Fährhafen Nord, ferry ⛴ departures, 渡船 schedule; Very long element name for layout and truncation tests — Fährhafen Nord, ferry ⛴ departures, 渡船 schedule; Very long element name for layout and truncation tests — Fährhafen Nord, ferry ⛴ departures, 渡船 schedule;</name>
+    </element>
+    <element identifier="el-emoji" xsi:type="ApplicationComponent" xml:lang="ja">
+      <name xml:lang="ja">予約システム 🚢✨</name>
+      <name xml:lang="ar">نظام الحجز</name>
+      <documentation xml:lang="ja">絵文字と右から左の文字を含む。</documentation>
+    </element>
+    <element identifier="el-escape" xsi:type="BusinessObject">
+      <name xml:lang="en">Tickets &amp; "passes" &lt;draft&gt; 'v2' ]]&gt;</name>
+      <documentation xml:lang="en"><![CDATA[Raw <markup> & ampersands inside CDATA]]></documentation>
+      <properties>
+        <property propertyDefinitionRef="pd-note">
+          <value xml:lang="en">Quotes " and apostrophes ' and &lt;tags&gt;</value>
+          <value xml:lang="de">Anführungszeichen „so“ und Umlaute äöü ß</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="el-combining" xsi:type="BusinessRole">
+      <name xml:lang="de">Ŝkipper mit kombinierten Zeichen: e&#x301; a&#x308; 𝔘𝔫𝔦𝔠𝔬𝔡𝔢</name>
+      <name xml:lang="fr">Capitaine</name>
+    </element>
+    <element identifier="el-empty-name" xsi:type="Grouping"/>
+  </elements>
+  <relationships>
+    <relationship identifier="rel-assign" source="el-long" target="el-combining" xsi:type="Assignment">
+      <name xml:lang="en">fills · füllt · 担当</name>
+    </relationship>
+    <relationship identifier="rel-influence" source="el-emoji" target="el-escape" xsi:type="Association" isDirected="true"/>
+  </relationships>
+  <propertyDefinitions>
+    <propertyDefinition identifier="pd-note" type="string">
+      <name xml:lang="de">Notiz</name>
+      <name xml:lang="en">Note</name>
+    </propertyDefinition>
+  </propertyDefinitions>
+  <views>
+    <diagrams>
+      <view identifier="view-unicode" xsi:type="Diagram" viewpoint="Custom &amp; &quot;quoted&quot; &lt;viewpoint&gt;">
+        <name xml:lang="ja">ビュー 🌊</name>
+        <node identifier="n-long" elementRef="el-long" xsi:type="Element" x="0" y="0" w="600" h="120">
+          <label xml:lang="en">Label override with tab	and newline&#10;inside</label>
+        </node>
+        <node identifier="n-emoji" elementRef="el-emoji" xsi:type="Element" x="700" y="0" w="200" h="80"/>
+        <node identifier="n-escape" elementRef="el-escape" xsi:type="Element" x="700" y="200" w="200" h="80"/>
+        <node identifier="n-combining" elementRef="el-combining" xsi:type="Element" x="0" y="200" w="200" h="80"/>
+        <connection identifier="c-assign" relationshipRef="rel-assign" xsi:type="Relationship" source="n-long" target="n-combining"/>
+        <connection identifier="c-influence" relationshipRef="rel-influence" xsi:type="Relationship" source="n-emoji" target="n-escape"/>
+      </view>
+    </diagrams>
+  </views>
+</model>
