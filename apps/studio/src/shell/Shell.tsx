@@ -1,8 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  Activity,
-  BarChart3,
   BookMarked,
   BookOpen,
   CircleAlert,
@@ -37,9 +35,7 @@ const NAV: { group?: string; items: { to: string; label: string; icon: typeof Sh
     items: [
       { to: '/modeler', label: 'Modeler', icon: Shapes, needsProject: true },
       { to: '/views', label: 'Views', icon: LayoutGrid, needsProject: true },
-      { to: '/analysis', label: 'Analysis', icon: Network, needsProject: true },
-      { to: '/simulation', label: 'Simulation', icon: Activity, needsProject: true },
-      { to: '/results', label: 'Results', icon: BarChart3, needsProject: true },
+      { to: '/analyze', label: 'Analyze', icon: Network, needsProject: true },
       { to: '/publish', label: 'Publish', icon: FileOutput, needsProject: true },
     ],
   },

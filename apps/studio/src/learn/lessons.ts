@@ -478,7 +478,7 @@ const unit4 = define<AnalysisFacts>({
     'Archi has no reachability analysis built in. Its Navigator shows an element’s incoming and outgoing relationships one step at a time; scripts (jArchi) can walk further.',
   ],
   sources: [SRC_ENTERARCH_CONVENTION],
-  practise: [{ label: 'Analysis workspace', to: '/analysis' }],
+  practise: [{ label: 'Analysis workspace', to: '/analyze?tab=analysis' }],
 });
 
 /* ── Unit 5: simulation assumptions ─────────────────────────────────────── */
@@ -601,7 +601,7 @@ const unit5 = define<SimFacts>({
   archi: ['Archi does not simulate. Scenarios and runs stay in EnterArch; Export for Archi leaves them out and says so.'],
   sources: [SRC_ENTERARCH_CONVENTION],
   practise: [
-    { label: 'Simulation workspace', to: '/simulation' },
+    { label: 'Simulation workspace', to: '/analyze?tab=simulation' },
     { label: 'Example: campus service outage', to: '/examples' },
   ],
 });

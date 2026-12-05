@@ -87,7 +87,7 @@ export function ChallengesPage() {
   };
 
   return (
-    <div className="page ch-page">
+    <div className="page page--wide ch-page">
       <PageHeader
         title="Challenges"
         description="Formative practice in six kinds of task. Answers are checked for legality first, then against the task. Trying again resets only that task, and no project is changed."

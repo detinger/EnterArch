@@ -22,9 +22,9 @@ function watchErrors(page: Page): string[] {
 async function runCampusOutage(page: Page) {
   await page.goto(`${STUDIO}#/examples`);
   await page.getByRole('article', { name: 'Campus service outage' }).getByRole('button', { name: 'Run scenario' }).click();
-  await expect(page).toHaveURL(/#\/simulation$/);
+  await expect(page).toHaveURL(/#\/analyze\?tab=simulation/);
   await page.getByRole('button', { name: 'Run simulation' }).click();
-  await expect(page.getByRole('button', { name: 'Open result' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
 }
 
 test('sharing presets set the switches, custom settings are named and remembered', async ({ page }) => {

@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Download, Info } from 'lucide-react';
-import { JUNCTION_TYPE, getEdition, typeLabel, type Project, type RelationshipTypeId } from '@enterarch/archimate-core';
+import { JUNCTION_TYPE, getEdition, type Project, type RelationshipTypeId } from '@enterarch/archimate-core';
 import { DOMAIN_BAND_ORDER, classify, matrixToCsv, relationshipMatrixFull } from '@enterarch/archimate-views';
+import { LetterMatrix, RelChip } from '@enterarch/archimate-renderer';
 import { useStudio } from '../../state/store.ts';
 import { downloadText } from '../../lib/util.ts';
 import { Evidence } from './Evidence.tsx';
 
-const LETTERS: Record<string, string> = { composition: 'c', aggregation: 'g', assignment: 'i', realization: 'r', serving: 'v', access: 'a', influence: 'n', triggering: 't', flow: 'f', specialization: 's', association: 'o' };
 const CAP = 80;
 
 /** Relationship matrix (PLAN.md 2.4): direct relationships between two element sets, filterable by domain and type. */
@@ -90,7 +90,7 @@ export function RelationshipMatrixTab({ project }: { project: Project }) {
             <legend className="hint">Relationship types {types.length === 0 && '(all)'}</legend>
             {usedTypes.map((t) => (
               <button key={t.id} type="button" className="chip" aria-pressed={types.includes(t.id)} onClick={() => toggleType(t.id)}>
-                <span className="mono">{LETTERS[t.id] ?? t.id[0]}</span> {t.name}
+                <RelChip type={t.id} /> {t.name}
               </button>
             ))}
             {types.length > 0 && (
@@ -124,55 +124,20 @@ export function RelationshipMatrixTab({ project }: { project: Project }) {
         {m.rows.length === 0 || m.columns.length === 0 ? (
           <p className="muted">No relationships match these filters.</p>
         ) : (
-          <div className="table-wrap" style={{ maxHeight: '68vh' }}>
-            <table className="letter-matrix">
-              <caption className="visually-hidden">Relationship matrix, sources in rows and targets in columns</caption>
-              <thead>
-                <tr>
-                  <th />
-                  {m.columns.map((id) => (
-                    <th key={id} scope="col" title={typeLabel(project.edition, project.elements[id].type)}>
-                      <button type="button" className="link-btn" onClick={() => select([id], 'explorer')}>
-                        {name(id)}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {m.rows.map((s) => (
-                  <tr key={s}>
-                    <th scope="row" title={typeLabel(project.edition, project.elements[s].type)}>
-                      <button type="button" className="link-btn" onClick={() => select([s], 'explorer')} aria-pressed={selection.includes(s)}>
-                        {name(s)}
-                      </button>
-                    </th>
-                    {m.columns.map((t) => {
-                      const rels = m.cells.get(`${s}|${t}`) ?? [];
-                      if (!rels.length) return <td key={t} className="is-empty" aria-hidden="true">·</td>;
-                      const active = cell?.row === s && cell.col === t;
-                      return (
-                        <td key={t} className={active ? 'is-active' : undefined}>
-                          <button
-                            type="button"
-                            className="link-btn"
-                            aria-pressed={active}
-                            aria-label={`${name(s)} to ${name(t)}: ${rels.map((r) => typeLabel(project.edition, r.type)).join(', ')}`}
-                            title={rels.map((r) => typeLabel(project.edition, r.type)).join(', ')}
-                            onClick={() => {
-                              setCell({ row: s, col: t });
-                              select(rels.map((r) => r.id), 'explorer');
-                            }}
-                          >
-                            {rels.map((r) => LETTERS[r.type] ?? '?').join('')}
-                          </button>
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="table-wrap">
+            <LetterMatrix
+              project={project}
+              rows={m.rows}
+              columns={m.columns}
+              getCell={(s, t) => m.cells.get(`${s}|${t}`) ?? []}
+              selected={new Set(selection)}
+              activeCell={cell}
+              onHeaderSelect={(id) => select([id], 'explorer')}
+              onCellSelect={(c, rels) => {
+                setCell(c);
+                select(rels.map((r) => r.id), 'explorer');
+              }}
+            />
           </div>
         )}
       </div>

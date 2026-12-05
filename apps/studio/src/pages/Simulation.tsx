@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { CircleAlert, Play, Save, Square } from 'lucide-react';
 import { createId, snapshotHash, type Project, type Scenario, type SimulationMode } from '@enterarch/archimate-core';
 import { ENGINE_VERSIONS, MODE_LABELS, defaultScenario, validateScenario, type RunRecord, type ScenarioSpec } from '@enterarch/simulation';
 import { useStudio } from '../state/store.ts';
-import { NeedsProject, PageHeader } from './common.tsx';
 import type { WorkerDone, WorkerFailed, WorkerProgress } from '../workers/simulation.worker.ts';
 import { runHeadline } from './results/summary.ts';
+import { RunsPanel } from './Results.tsx';
 import { ImpactForm } from './simulation/ImpactForm.tsx';
 import { BehaviourForm } from './simulation/BehaviourForm.tsx';
 import { MigrationForm } from './simulation/MigrationForm.tsx';
@@ -23,10 +22,6 @@ const MODE_DESCRIPTIONS: Record<SimulationMode, string> = {
   capacity: 'Queues requests through a chain of stations and reports utilisation, backlog and latency.',
 };
 
-export function SimulationPage() {
-  return <NeedsProject>{(p) => <Simulation project={p} />}</NeedsProject>;
-}
-
 type Built = { spec: ScenarioSpec } | { error: string };
 
 function build(mode: SimulationMode, project: Project, selection: string[]): Built {
@@ -39,12 +34,12 @@ function build(mode: SimulationMode, project: Project, selection: string[]): Bui
 
 const fromScenario = (s: Scenario): Built => ({ spec: { mode: s.type, params: s.parameters } as unknown as ScenarioSpec });
 
-function Simulation({ project }: { project: Project }) {
+/** Simulation workspace: configure + run on top, run history and the selected result below (no page chrome). */
+export function SimulationView({ project, openRunId }: { project: Project; openRunId?: string }) {
   const commit = useStudio((s) => s.commit);
   const addRun = useStudio((s) => s.addRun);
   const toast = useStudio((s) => s.toast);
   const selection = useStudio((s) => s.selection.conceptIds);
-  const navigate = useNavigate();
   const [scenarioId, setScenarioId] = useState<string>(project.scenarios[0]?.id ?? '');
   const existing = project.scenarios.find((s) => s.id === scenarioId);
   const [name, setName] = useState(existing?.name ?? 'New scenario');
@@ -128,16 +123,8 @@ function Simulation({ project }: { project: Project }) {
   const unitWord = mode === 'monte-carlo-risk' ? 'samples' : 'events';
 
   return (
-    <div className="page page--wide">
-      <PageHeader
-        title="Simulation"
-        description="Every run uses an immutable snapshot of the model. All assumptions below are stored in the run record."
-        actions={
-          <Link className="btn" to="/results">
-            View results
-          </Link>
-        }
-      />
+    <>
+      <p className="hint" style={{ marginTop: 0 }}>Every run uses an immutable snapshot of the model. All assumptions below are stored in the run record.</p>
       <div className="card run-header" style={{ marginBottom: 16 }}>
         <div className="provenance">
           <div>
@@ -175,12 +162,7 @@ function Simulation({ project }: { project: Project }) {
         )}
         {status.state !== 'idle' && status.state !== 'running' && (
           <div className="cluster" style={{ marginTop: 10 }} role="status">
-            <span>{status.state === 'failed' ? `Run failed: ${status.message ?? 'unknown error'}` : `Run ${status.state}: ${status.message ?? ''}.`}</span>
-            {status.runId && (
-              <button type="button" className="btn btn--sm btn--primary" onClick={() => navigate(`/results/${status.runId}`)}>
-                Open result
-              </button>
-            )}
+            <span>{status.state === 'failed' ? `Run failed: ${status.message ?? 'unknown error'}` : `Run ${status.state}: ${status.message ?? ''}.`}{status.runId ? ' Shown below.' : ''}</span>
           </div>
         )}
       </div>
@@ -250,6 +232,8 @@ function Simulation({ project }: { project: Project }) {
           {spec?.mode === 'capacity' && <CapacityForm project={project} params={spec.params} onChange={setParams} />}
         </div>
       </div>
-    </div>
+
+      <RunsPanel project={project} openRunId={status.runId ?? openRunId} />
+    </>
   );
 }

@@ -125,7 +125,7 @@ function ExampleCard({ ex }: { ex: ExampleDef }) {
               <BookOpen size={14} /> View completed
             </button>
             {ex.scenarios.length > 0 && (
-              <button type="button" className="btn btn--sm" onClick={() => void open('completed', '/simulation')}>
+              <button type="button" className="btn btn--sm" onClick={() => void open('completed', '/analyze?tab=simulation')}>
                 <Play size={14} /> {ex.scenarios.length > 1 ? 'Run scenarios' : 'Run scenario'}
               </button>
             )}

@@ -25,10 +25,10 @@ function watchErrors(page: Page): string[] {
 async function runExampleScenario(page: Page, title: string) {
   await page.goto(`${STUDIO}#/examples`);
   await page.getByRole('article', { name: title }).getByRole('button', { name: 'Run scenario' }).click();
-  await expect(page).toHaveURL(/#\/simulation$/);
+  await expect(page).toHaveURL(/#\/analyze\?tab=simulation/);
   await page.getByRole('button', { name: 'Run simulation' }).click();
-  await page.getByRole('button', { name: 'Open result' }).click();
-  await expect(page).toHaveURL(/#\/results\/.+/);
+  // The result appears inline under the Runs table once the worker finishes.
+  await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
 }
 
 test('Monte Carlo risk example: worker run, charts with tables, conventions and CSV provenance', async ({ page }) => {
@@ -85,9 +85,9 @@ test('revision comparison: project history and runs on different model revisions
   await expect(diff).toContainText('Submit coursework online');
 
   // A second run on the new revision; Compare runs loads both snapshots and shows the difference.
-  await page.goto(`${STUDIO}#/simulation`);
+  await page.goto(`${STUDIO}#/analyze?tab=simulation`);
   await page.getByRole('button', { name: 'Run simulation' }).click();
-  await page.getByRole('button', { name: 'Open result' }).click();
+  await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
   await page.getByRole('tab', { name: 'Compare runs' }).click();
   await expect(page.getByRole('tabpanel')).toContainText('different model snapshots');
   await page.getByRole('button', { name: 'Show model differences' }).click();

@@ -156,7 +156,7 @@ function Publish({ project }: { project: Project }) {
               <legend className="field__label">Run records to include</legend>
               {runs.length === 0 ? (
                 <p className="hint" style={{ margin: 0 }}>
-                  This project has no stored runs. <Link to="/simulation">Run a scenario</Link> first to include its replay.
+                  This project has no stored runs. <Link to="/analyze?tab=simulation">Run a scenario</Link> first to include its replay.
                 </p>
               ) : (
                 <>

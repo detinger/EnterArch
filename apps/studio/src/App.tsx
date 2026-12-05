@@ -1,14 +1,18 @@
 import { lazy, Suspense } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { Shell } from './shell/Shell.tsx';
 import { OverviewPage } from './pages/Overview.tsx';
 import { ProjectsPage } from './pages/Projects.tsx';
 import { ModelerPage } from './modeler/Modeler.tsx';
-import { AnalysisPage } from './pages/Analysis.tsx';
-import { SimulationPage } from './pages/Simulation.tsx';
-import { ResultsPage } from './pages/Results.tsx';
+import { AnalyzePage } from './pages/Analyze.tsx';
 import { LearnPage } from './pages/Learn.tsx';
 import { ChallengesPage } from './pages/Challenges.tsx';
+
+/** Old /results/:runId deep links open the run under the Simulation tab. */
+function ResultsRunRedirect() {
+  const { runId } = useParams();
+  return <Navigate to={`/analyze?tab=simulation${runId ? `&run=${runId}` : ''}`} replace />;
+}
 
 // Publish carries the offline viewer template (~430 KB), Reference the full rule matrix and Examples the
 // industry case studies: load on demand.
@@ -35,10 +39,11 @@ export function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/modeler" element={<ModelerPage />} />
           <Route path="/views" element={<ExplorerPage />} />
-          <Route path="/analysis" element={<AnalysisPage />} />
-          <Route path="/simulation" element={<SimulationPage />} />
-          <Route path="/results" element={<ResultsPage />} />
-          <Route path="/results/:runId" element={<ResultsPage />} />
+          <Route path="/analyze" element={<AnalyzePage />} />
+          <Route path="/analysis" element={<Navigate to="/analyze?tab=analysis" replace />} />
+          <Route path="/simulation" element={<Navigate to="/analyze?tab=simulation" replace />} />
+          <Route path="/results" element={<Navigate to="/analyze?tab=simulation" replace />} />
+          <Route path="/results/:runId" element={<ResultsRunRedirect />} />
           <Route path="/publish" element={<PublishPage />} />
           <Route path="/learn" element={<LearnPage />} />
           <Route path="/learn/:lessonId" element={<LearnPage />} />

@@ -40,13 +40,11 @@ test('example → modeler → simulation → results → offline HTML', async ({
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Submit coursework');
 
   // Simulation runs in a worker on the saved scenario overlay.
-  await page.goto(`${STUDIO}#/simulation`);
+  await page.goto(`${STUDIO}#/analyze?tab=simulation`);
   await expect(page.getByLabel('Scenario', { exact: true })).toHaveValue('scn-campus-outage');
   await page.getByRole('button', { name: 'Run simulation' }).click();
-  await page.getByRole('button', { name: 'Open result' }).click();
 
-  // The run record carries provenance and the expected affected elements.
-  await expect(page).toHaveURL(/#\/results\/.+/);
+  // The run record carries provenance and the expected affected elements, shown inline.
   await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
   await expect(page.locator('.provenance')).toContainText('enterarch-impact-engine/');
   const affected = page.getByRole('tabpanel');
@@ -90,7 +88,7 @@ test('every workspace page renders without errors', async ({ page }) => {
   await page.goto(`${STUDIO}#/examples`);
   await page.getByRole('article', { name: 'Campus service outage' }).getByRole('button', { name: 'View completed' }).click();
   await expect(page.locator('.react-flow__node').first()).toBeVisible();
-  for (const route of ['/', '/projects', '/views', '/analysis', '/simulation', '/results', '/publish', '/learn', '/examples', '/challenges', '/reference']) {
+  for (const route of ['/', '/projects', '/views', '/analyze?tab=analysis', '/analyze?tab=simulation', '/publish', '/learn', '/examples', '/challenges', '/reference']) {
     await page.goto(`${STUDIO}#${route}`);
     await expect(page.locator('h1').first()).toBeVisible();
   }

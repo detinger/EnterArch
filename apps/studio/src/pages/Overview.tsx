@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Activity, FileOutput, LayoutGrid, Network, Shapes, Upload } from 'lucide-react';
+import { FileOutput, LayoutGrid, Network, Shapes, Upload } from 'lucide-react';
 import { AboutNotice, PrereleaseNotice } from '../shell/Shell.tsx';
 import { useStudio } from '../state/store.ts';
 import { openExample } from './common.tsx';
@@ -8,8 +8,7 @@ const STEPS = [
   { to: '/projects', icon: Upload, title: 'Create or import', text: 'Start a project or stage an EnterArch file. Imports are validated before they are committed.' },
   { to: '/modeler', icon: Shapes, title: 'Model with guidance', text: 'Add elements and connect them. Only permitted relationships are offered, each with its rule.' },
   { to: '/views', icon: LayoutGrid, title: 'Explore across views', text: 'Domain × aspect, relationship matrix and coverage, with selection synchronized everywhere.' },
-  { to: '/analysis', icon: Network, title: 'Analyse', text: 'Directional reachability and impact with explicit traversal conventions and supporting paths.' },
-  { to: '/simulation', icon: Activity, title: 'Simulate', text: 'Deterministic impact propagation with seeds, delays, limits and a full event trace.' },
+  { to: '/analyze', icon: Network, title: 'Analyse and simulate', text: 'Directional reachability and impact with explicit traversal conventions, plus deterministic simulation runs with a full event trace.' },
   { to: '/publish', icon: FileOutput, title: 'Publish', text: 'One offline HTML file with the full model, views and an interactive viewer.' },
 ];
 

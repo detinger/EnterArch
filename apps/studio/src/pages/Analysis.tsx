@@ -1,58 +1,67 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Info, Play } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { JUNCTION_TYPE, typeLabel, type Project, type RelationshipType } from '@enterarch/archimate-core';
 import { POLICIES, candidateBottlenecks, getPolicy, orphans, reach, type Reached, type ReachResult } from '@enterarch/analysis';
 import { ViewDiagram } from '@enterarch/archimate-renderer';
 import { useStudio } from '../state/store.ts';
 import { downloadText, toCsv, useNotationTheme } from '../lib/util.ts';
-import { NeedsProject, PageHeader, useRevealInModeler } from './common.tsx';
+import { useRevealInModeler } from './common.tsx';
 import { DataTable } from '../components/DataTable.tsx';
 
 const REL_TYPES: RelationshipType[] = ['composition', 'aggregation', 'assignment', 'realization', 'serving', 'access', 'influence', 'triggering', 'flow', 'specialization', 'association'];
 
-export function AnalysisPage() {
-  return <NeedsProject>{(p) => <Analysis project={p} />}</NeedsProject>;
-}
 
+const PICKER_CAP = 50;
+
+/** Add elements by typing to filter and clicking a result; chips show (and remove) the current picks. */
 export function ElementPicker({ project, value, onChange, label, id, types, hint }: { project: Project; value: string[]; onChange: (ids: string[]) => void; label: string; id: string; /** Only offer these element types. */ types?: readonly string[]; hint?: string }) {
   const [q, setQ] = useState('');
-  const options = Object.values(project.elements)
-    .filter((e) => e.type !== JUNCTION_TYPE && (!types || types.includes(e.type)))
+  const picked = new Set(value);
+  const matches = Object.values(project.elements)
+    .filter((e) => e.type !== JUNCTION_TYPE && (!types || types.includes(e.type)) && !picked.has(e.id))
     .filter((e) => !q || `${e.name} ${e.id}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => a.name.localeCompare(b.name));
+  const shown = matches.slice(0, PICKER_CAP);
+  const add = (elId: string) => onChange([...value, elId]);
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <div className="cluster" style={{ gap: 4 }}>
-        {value.map((v) => (
-          <button key={v} type="button" className="chip" aria-pressed="true" onClick={() => onChange(value.filter((x) => x !== v))} title="Remove">
-            {project.elements[v]?.name ?? v} ×
-          </button>
-        ))}
-      </div>
-      <input id={id} className="input input--sm" placeholder="Filter elements…" value={q} onChange={(e) => setQ(e.target.value)} />
+      {value.length > 0 && (
+        <div className="cluster" style={{ gap: 4, marginBottom: 6 }}>
+          {value.map((v) => (
+            <button key={v} type="button" className="chip" aria-pressed="true" onClick={() => onChange(value.filter((x) => x !== v))} title="Remove">
+              {project.elements[v]?.name || v} ×
+            </button>
+          ))}
+        </div>
+      )}
+      <input
+        id={id}
+        className="input input--sm"
+        placeholder={value.length ? 'Add another — type to filter…' : 'Type to find an element, then click to add…'}
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
       {hint && <span className="hint">{hint}</span>}
-      <select
-        className="select"
-        size={6}
-        aria-label={`${label}: choose to add`}
-        value=""
-        onChange={(e) => {
-          if (e.target.value && !value.includes(e.target.value)) onChange([...value, e.target.value]);
-        }}
-      >
-        {options.map((e) => (
-          <option key={e.id} value={e.id}>
-            {e.name || '(unnamed)'} — {typeLabel(project.edition, e.type)}
-          </option>
-        ))}
-      </select>
+      <div className="picker-list" role="listbox" aria-label={`${label}: results`}>
+        {shown.length === 0 ? (
+          <div className="picker-list__empty hint">{q ? 'No matching elements.' : 'No more elements to add.'}</div>
+        ) : (
+          shown.map((e) => (
+            <button key={e.id} type="button" role="option" aria-selected="false" className="picker-list__row" onClick={() => add(e.id)}>
+              <span className="picker-list__name">{e.name || '(unnamed)'}</span>
+              <span className="badge">{typeLabel(project.edition, e.type)}</span>
+            </button>
+          ))
+        )}
+        {matches.length > PICKER_CAP && <div className="picker-list__more hint">+{matches.length - PICKER_CAP} more — keep typing to narrow.</div>}
+      </div>
     </div>
   );
 }
 
-function Analysis({ project }: { project: Project }) {
+export function AnalysisView({ project }: { project: Project }) {
   const selection = useStudio((s) => s.selection.conceptIds);
   const select = useStudio((s) => s.select);
   const theme = useNotationTheme();
@@ -63,18 +72,25 @@ function Analysis({ project }: { project: Project }) {
   const [policyId, setPolicyId] = useState(POLICIES[0].id);
   const [maxDepth, setMaxDepth] = useState<string>('');
   const [types, setTypes] = useState<RelationshipType[]>([]);
-  const [result, setResult] = useState<ReachResult | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const policy = getPolicy(policyId)!;
   const bottlenecks = useMemo(() => candidateBottlenecks(project, 5), [project]);
   const orphanIds = useMemo(() => orphans(project), [project]);
   const view = project.views.find((v) => v.id === project.workspace.lastViewId) ?? project.views[0];
 
-  const run = () => {
-    setResult(reach(project, { seeds, policy, direction, maxDepth: maxDepth ? Number(maxDepth) : null, relationshipTypes: types.length ? types : undefined }));
-    setFocus(null);
-  };
+  // Live results: reach is a cheap BFS, so recompute whenever any input changes — no Run button needed.
+  const result = useMemo<ReachResult | null>(
+    () => (seeds.length ? reach(project, { seeds, policy, direction, maxDepth: maxDepth ? Number(maxDepth) : null, relationshipTypes: types.length ? types : undefined }) : null),
+    [project, seeds, policy, direction, maxDepth, types],
+  );
+  // A focused path only makes sense against the current result.
+  useEffect(() => setFocus(null), [seeds, direction, policyId, maxDepth, types]);
   const nm = (id: string) => project.elements[id]?.name || id;
+  // Clicking a bottleneck or orphan makes it the seed, so the live result appears right away.
+  const useAsSeed = (id: string) => {
+    setSeeds([id]);
+    select([id], 'analysis');
+  };
   const focused = result?.reached.find((r) => r.elementId === focus);
   const overlay = useMemo(() => {
     const m = new Map<string, { color: string; label?: string }>();
@@ -86,16 +102,8 @@ function Analysis({ project }: { project: Project }) {
   }, [result, focused]);
 
   return (
-    <div className="page page--wide">
-      <PageHeader title="Analysis" description="Directional reachability and impact. Traversal conventions are explicit; analysis never adds relationships to the model." />
-      <div className="split">
-        <form
-          className="card"
-          onSubmit={(e) => {
-            e.preventDefault();
-            run();
-          }}
-        >
+    <div className="split">
+        <div className="card">
           <h3>Impact and dependency</h3>
           <ElementPicker project={project} value={seeds} onChange={setSeeds} label="Start from (seeds)" id="an-seeds" />
           <div className="field">
@@ -147,16 +155,14 @@ function Analysis({ project }: { project: Project }) {
               ))}
             </div>
           </div>
-          <button type="submit" className="btn btn--primary" disabled={seeds.length === 0}>
-            <Play size={16} /> Run analysis
-          </button>
-        </form>
+          <p className="hint">Results update live as you change the seeds or options.</p>
+        </div>
 
         <div className="stack">
           {!result ? (
             <div className="card empty">
-              <h3>No analysis yet</h3>
-              <p>Choose one or more seeds and run the analysis. Selected elements in other views are used as seeds by default.</p>
+              <h3>Choose a seed to begin</h3>
+              <p>Pick one or more seed elements on the left and the analysis appears here instantly. Elements selected in other views are used as seeds by default.</p>
             </div>
           ) : (
             <>
@@ -287,7 +293,7 @@ function Analysis({ project }: { project: Project }) {
               <ol className="compact-list">
                 {bottlenecks.map((b) => (
                   <li key={b.elementId}>
-                    <button type="button" className="link-btn" onClick={() => select([b.elementId], 'analysis')}>
+                    <button type="button" className="link-btn" onClick={() => useAsSeed(b.elementId)} title="Use as seed and show its impact">
                       {nm(b.elementId)}
                     </button>{' '}
                     <span className="hint">{b.reason}</span>
@@ -302,7 +308,7 @@ function Analysis({ project }: { project: Project }) {
               <ul className="compact-list">
                 {orphanIds.slice(0, 20).map((id) => (
                   <li key={id}>
-                    <button type="button" className="link-btn" onClick={() => select([id], 'analysis')}>
+                    <button type="button" className="link-btn" onClick={() => useAsSeed(id)} title="Use as seed">
                       {nm(id)}
                     </button>
                   </li>
@@ -312,6 +318,5 @@ function Analysis({ project }: { project: Project }) {
           </div>
         </div>
       </div>
-    </div>
   );
 }

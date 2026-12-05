@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CircleAlert, Download, Trash2, TriangleAlert } from 'lucide-react';
 import { snapshotHash, type Project } from '@enterarch/archimate-core';
 import { MODE_LABELS, runToCsv, type RunRecord } from '@enterarch/simulation';
 import { useStudio } from '../state/store.ts';
 import { downloadText, formatNumber, slug } from '../lib/util.ts';
-import { NeedsProject, PageHeader } from './common.tsx';
 import { runHeadline } from './results/summary.ts';
 import { Conventions } from './results/parts.tsx';
 import { Compare } from './results/Compare.tsx';
@@ -14,10 +12,6 @@ import { BehaviourResult } from './results/BehaviourResult.tsx';
 import { MigrationResult } from './results/MigrationResult.tsx';
 import { RiskResult } from './results/RiskResult.tsx';
 import { CapacityResult } from './results/CapacityResult.tsx';
-
-export function ResultsPage() {
-  return <NeedsProject>{(p) => <Results project={p} />}</NeedsProject>;
-}
 
 function useModelHash(project: Project): string | null {
   const [hash, setHash] = useState<string | null>(null);
@@ -31,9 +25,8 @@ function useModelHash(project: Project): string | null {
   return hash;
 }
 
-function Results({ project }: { project: Project }) {
-  const { runId } = useParams();
-  const navigate = useNavigate();
+/** Run history + the selected run's detail. Embedded under the Simulation tab (no page chrome of its own). */
+export function RunsPanel({ project, openRunId }: { project: Project; openRunId?: string }) {
   const allRuns = useStudio((s) => s.runs);
   const deleteRun = useStudio((s) => s.deleteRun);
   const toast = useStudio((s) => s.toast);
@@ -42,35 +35,25 @@ function Results({ project }: { project: Project }) {
     [allRuns, project.id],
   );
   const hash = useModelHash(project);
-  const run = runs.find((r) => r.id === runId) ?? (runId ? undefined : runs[0]);
+  const [selectedId, setSelectedId] = useState<string | undefined>(openRunId);
+  // A freshly finished run (or a /results/:id deep link) selects itself.
+  useEffect(() => {
+    if (openRunId) setSelectedId(openRunId);
+  }, [openRunId]);
+  const run = runs.find((r) => r.id === selectedId) ?? runs[0];
 
   if (runs.length === 0) {
     return (
-      <div className="page">
-        <PageHeader title="Results" />
-        <div className="empty">
-          <h3>No runs yet</h3>
-          <p>Configure a scenario and run it. Each run is stored with its snapshot hash, parameters and engine version.</p>
-          <Link className="btn btn--primary" to="/simulation">
-            Go to Simulation
-          </Link>
-        </div>
-      </div>
+      <section className="card empty" style={{ marginTop: 16 }}>
+        <h3>No runs yet</h3>
+        <p>Configure a scenario above and run it. Each run is stored with its snapshot hash, parameters and engine version.</p>
+      </section>
     );
   }
 
   return (
-    <div className="page page--wide">
-      <PageHeader
-        title="Results"
-        description="Run records are immutable. They describe the snapshot they ran on, not the current model."
-        actions={
-          <Link className="btn" to="/simulation">
-            New run
-          </Link>
-        }
-      />
-      <section className="card" style={{ marginBottom: 16 }}>
+    <>
+      <section className="card" style={{ margin: '16px 0' }}>
         <h3>Runs</h3>
         <div className="table-wrap">
           <table className="table table--compact">
@@ -91,7 +74,9 @@ function Results({ project }: { project: Project }) {
                 return (
                   <tr key={r.id} aria-current={r.id === run?.id ? 'true' : undefined} style={r.id === run?.id ? { background: 'var(--primary-soft)' } : undefined}>
                     <td>
-                      <Link to={`/results/${r.id}`}>{r.scenarioName}</Link>
+                      <button type="button" className="link-btn" onClick={() => setSelectedId(r.id)}>
+                        {r.scenarioName}
+                      </button>
                     </td>
                     <td>{MODE_LABELS[r.mode] ?? r.mode}</td>
                     <td className="num">{new Date(r.startedAt).toLocaleString()}</td>
@@ -117,7 +102,7 @@ function Results({ project }: { project: Project }) {
                         onClick={() => {
                           void deleteRun(r.id);
                           toast('Run deleted.');
-                          if (r.id === run?.id) navigate('/results');
+                          if (r.id === selectedId) setSelectedId(undefined);
                         }}
                       >
                         <Trash2 size={14} />
@@ -130,8 +115,8 @@ function Results({ project }: { project: Project }) {
           </table>
         </div>
       </section>
-      {run ? <RunDetail project={project} run={run} runs={runs} hash={hash} /> : <div className="callout callout--warning">Run “{runId}” was not found for this project.</div>}
-    </div>
+      {run && <RunDetail project={project} run={run} runs={runs} hash={hash} />}
+    </>
   );
 }
 

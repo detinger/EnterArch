@@ -276,6 +276,31 @@ a.card:hover, .card--link:hover { border-color: var(--primary); box-shadow: var(
 .table tr[aria-selected='true'] { background: var(--primary-soft); }
 .table--compact td, .table--compact th { padding: 4px 8px; }
 
+/* ---- Relationship (letter) matrix: shared by the Studio Explorer and the published viewer ---- */
+.letter-matrix { font-family: var(--font-mono); font-size: 13px; border-collapse: separate; border-spacing: 0; }
+.letter-matrix th, .letter-matrix td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4px 7px; white-space: nowrap; position: relative; }
+/* Column headers grow to fit the full name (no letter cuts). */
+.letter-matrix thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-subtle); writing-mode: vertical-rl; transform: rotate(180deg); height: var(--mx-head, 150px); padding: 8px 6px; text-align: left; }
+.letter-matrix tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg-subtle); text-align: left; font-weight: 600; }
+/* Sticky top-left corner stays put when scrolling either axis. */
+.letter-matrix thead th:first-child { left: 0; z-index: 3; writing-mode: horizontal-tb; transform: none; min-height: 0; }
+.letter-matrix td { text-align: center; }
+.letter-matrix td .link-btn { display: block; width: 100%; }
+.letter-matrix td.is-empty { color: var(--text-subtle); opacity: 0.4; }
+/* Relationship chips, coloured by ArchiMate category (legend chips use the same colours). */
+.relk { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin: 1px; padding: 0 5px; border-radius: 5px; font-weight: 700; font-size: 12px; line-height: 1; }
+.relk--structural { background: var(--primary-soft); color: var(--primary); }
+.relk--dependency { background: var(--accent-soft); color: var(--accent); }
+.relk--dynamic { background: var(--success-soft); color: var(--success); }
+.relk--other { background: var(--info-soft); color: var(--info); }
+/* Crosshair: hovering a cell highlights its whole row and column so source/target are easy to trace. */
+.letter-matrix tbody tr:hover > th, .letter-matrix tbody tr:hover > td { background: var(--bg-hover); }
+.letter-matrix tbody td:hover::after { content: ''; position: absolute; left: 0; top: -9999px; width: 100%; height: 19999px; background: var(--bg-hover); z-index: -1; pointer-events: none; }
+.letter-matrix td.is-active { background: var(--primary-soft); outline: 2px solid var(--primary); outline-offset: -2px; z-index: 1; }
+/* Row header of the currently selected element. */
+.letter-matrix tbody th:has(.link-btn[aria-pressed='true']) { background: var(--primary-soft); color: var(--primary); }
+.letter-matrix thead th .link-btn { writing-mode: inherit; }
+
 /* ---- KPI ---- */
 .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .kpi { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); }

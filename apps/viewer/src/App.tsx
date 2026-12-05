@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Activity, Grid3x3, Network } from 'lucide-react';
+import { Activity, Grid3x3, Network, Table2 } from 'lucide-react';
 import { NOTATION_THEMES } from '@enterarch/archimate-notation';
 import { applyTheme, type ThemePreference } from '@enterarch/ui';
 import type { LicenseNotice, PublishBundle } from '@enterarch/publisher/read';
@@ -9,16 +9,18 @@ import { DetailsPanel } from './components/DetailsPanel.tsx';
 import { Header, ProductMark } from './components/Header.tsx';
 import { IndexPanel } from './components/IndexPanel.tsx';
 import { MatrixPanel } from './components/MatrixPanel.tsx';
+import { RelationshipMatrixPanel } from './components/RelationshipMatrixPanel.tsx';
 import { NoticesDialog } from './components/NoticesDialog.tsx';
 import { PrereleaseNotice } from './components/PrereleaseNotice.tsx';
 import { RunsPanel } from './components/RunsPanel.tsx';
 import { buildIndex } from './model-index.ts';
 import { saveThemePreference } from './storage.ts';
 
-type Tab = 'diagram' | 'matrix' | 'runs';
+type Tab = 'diagram' | 'matrix' | 'relationships' | 'runs';
 const BASE_TABS: { id: Tab; label: string; Icon: typeof Network }[] = [
   { id: 'diagram', label: 'Diagram', Icon: Network },
   { id: 'matrix', label: 'Domain × aspect', Icon: Grid3x3 },
+  { id: 'relationships', label: 'Relationships', Icon: Table2 },
 ];
 const RUNS_TAB = { id: 'runs' as const, label: 'Runs', Icon: Activity };
 
@@ -58,7 +60,7 @@ export function App({ bundle, notices, initialTheme }: { bundle: PublishBundle; 
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const [noticesOpen, setNoticesOpen] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ diagram: null, matrix: null, runs: null });
+  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ diagram: null, matrix: null, relationships: null, runs: null });
 
   useEffect(() => {
     document.title = bundle.snapshot.projectName;
@@ -167,6 +169,8 @@ export function App({ bundle, notices, initialTheme }: { bundle: PublishBundle; 
               )
             ) : tab === 'matrix' ? (
               <MatrixPanel project={project} theme={notation} selectedId={selectedId} onSelectElement={setSelectedId} />
+            ) : tab === 'relationships' ? (
+              <RelationshipMatrixPanel project={project} selectedId={selectedId} onSelectElement={setSelectedId} />
             ) : (
               <RunsPanel
                 bundle={bundle}
