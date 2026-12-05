@@ -34,6 +34,10 @@
 .modeler__flow { position: relative; flex: 1; min-height: 0; }
 .modeler__flow:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
 .modeler__flow .react-flow { background: var(--canvas-bg); }
+/* Prevent Safari from text-selecting the whole canvas during connect/drag */
+.modeler__flow .react-flow,
+.modeler__flow .react-flow__pane,
+.modeler__flow .react-flow__node { -webkit-user-select: none; user-select: none; }
 .canvas-empty {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   pointer-events: none; color: var(--text-muted); text-align: center; z-index: var(--z-canvas-overlay);
@@ -115,8 +119,12 @@
   background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 650; pointer-events: none;
 }
 .react-flow__handle.am-handle {
-  width: 10px; height: 10px; right: -14px; border: 2px solid var(--bg-elevated); background: var(--primary); opacity: 0; transition: opacity 120ms;
+  width: 10px; height: 10px; border: 2px solid var(--bg-elevated); background: var(--primary); opacity: 0; transition: opacity 120ms;
 }
+.react-flow__handle.am-handle--right { right: -14px; }
+.react-flow__handle.am-handle--left { left: -14px; }
+.react-flow__handle.am-handle--top { top: -14px; }
+.react-flow__handle.am-handle--bottom { bottom: -14px; }
 .react-flow__node:hover .am-handle, .react-flow__node.selected .am-handle, .am-rf-node.is-selected .am-handle { opacity: 1; }
 /* Connections are drawn above elements (z-index 1). The element under the pointer, or selected,
    comes above them so its connect handle and resize handles stay reachable. Not groupings: they

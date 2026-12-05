@@ -131,7 +131,11 @@ export const ArchimateNodeView = memo(function ArchimateNodeView({ id, data, sel
           {cue === 'compatible' ? 'Compatible' : 'Incompatible'}
         </span>
       )}
-      <Handle type="source" position={Position.Right} className="am-handle" title="Drag to connect" />
+      {/* Source handles on all four sides — connections are floating, so the side chosen only sets the drag start. */}
+      <Handle id="src-right" type="source" position={Position.Right} className="am-handle am-handle--right" title="Drag to connect" />
+      <Handle id="src-left" type="source" position={Position.Left} className="am-handle am-handle--left" title="Drag to connect" />
+      <Handle id="src-top" type="source" position={Position.Top} className="am-handle am-handle--top" title="Drag to connect" />
+      <Handle id="src-bottom" type="source" position={Position.Bottom} className="am-handle am-handle--bottom" title="Drag to connect" />
       {/* Edges are floating (clipped at the node box); React Flow still needs a target handle to mount them. */}
       <Handle type="target" position={Position.Left} className="am-handle-target" isConnectable={false} aria-hidden="true" />
       {data.onPad && (
