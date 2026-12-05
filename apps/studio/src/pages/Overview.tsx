@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FileOutput, LayoutGrid, Network, Shapes, Upload } from 'lucide-react';
+import { FileOutput, LayoutGrid, Network, Shapes, Trash2, Upload } from 'lucide-react';
 import { AboutNotice, PrereleaseNotice } from '../shell/Shell.tsx';
 import { useStudio } from '../state/store.ts';
+import { Dialog } from '../components/Overlay.tsx';
 import { openExample } from './common.tsx';
 
 const STEPS = [
@@ -15,7 +17,9 @@ const STEPS = [
 export function OverviewPage() {
   const projects = useStudio((s) => s.projects);
   const open = useStudio((s) => s.openProject);
+  const resetAll = useStudio((s) => s.resetAll);
   const navigate = useNavigate();
+  const [confirmReset, setConfirmReset] = useState(false);
   return (
     <div className="page">
       <section className="hero">
@@ -83,7 +87,52 @@ export function OverviewPage() {
           ))}
         </ul>
       )}
+      <h2>Start clean</h2>
+      <div className="card">
+        <div className="card__title">
+          <div>
+            <h3 style={{ margin: 0 }}>Reset this browser</h3>
+            <p className="muted" style={{ margin: '4px 0 0' }}>
+              Remove every project, revision history, simulation run and saved lesson progress stored here. Appearance settings are kept.
+            </p>
+          </div>
+          <button type="button" className="btn btn--danger" onClick={() => setConfirmReset(true)}>
+            <Trash2 size={16} /> Delete everything
+          </button>
+        </div>
+      </div>
+
       <AboutNotice />
+
+      {confirmReset && (
+        <Dialog
+          title="Delete everything?"
+          size="sm"
+          onClose={() => setConfirmReset(false)}
+          footer={
+            <>
+              <button type="button" className="btn" onClick={() => setConfirmReset(false)} data-autofocus>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn--danger"
+                onClick={async () => {
+                  await resetAll();
+                  setConfirmReset(false);
+                  location.reload();
+                }}
+              >
+                Delete everything
+              </button>
+            </>
+          }
+        >
+          <p>
+            This permanently deletes {projects.length === 0 ? 'all' : `all ${projects.length}`} project{projects.length === 1 ? '' : 's'} (with revision history and simulation runs) and your saved lesson progress from this browser. This cannot be undone — export a backup first if you may need anything.
+          </p>
+        </Dialog>
+      )}
     </div>
   );
 }

@@ -54,6 +54,8 @@ interface StudioState {
   createProject(name: string, description?: string): Promise<string>;
   adoptProject(project: Project, runs?: StoredRun[], opts?: { asCopy?: boolean }): Promise<string>;
   deleteProject(id: string): Promise<void>;
+  /** Factory reset: delete every project, revision and run, and clear saved progress and settings. */
+  resetAll(): Promise<void>;
   closeProject(): void;
   commit(label: string, tx: (p: Project) => Project, opts?: { silent?: boolean }): boolean;
   undo(): void;
@@ -212,6 +214,22 @@ export const useStudio = create<StudioState>((set, get) => {
       await repo.delete(id);
       if (get().history?.present.id === id) get().closeProject();
       await get().refreshProjects();
+    },
+
+    async resetAll() {
+      const repo = get().repo;
+      get().closeProject();
+      if (repo) for (const p of await repo.list()) await repo.delete(p.id);
+      // Clear saved progress and per-project settings (lessons, publish presets, last project);
+      // appearance preferences (theme, sidebar, modeler widths) are left alone.
+      try {
+        for (const k of Object.keys(localStorage)) {
+          if (k === LAST_PROJECT_KEY || k === 'enterarch.learn.completed' || k.startsWith('enterarch.publish.')) localStorage.removeItem(k);
+        }
+      } catch {
+        /* storage may be unavailable */
+      }
+      set({ projects: [] });
     },
 
     closeProject() {
