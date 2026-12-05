@@ -19,6 +19,7 @@ import '@xyflow/react/dist/style.css';
 import {
   CircleAlert,
   CircleCheck,
+  CircleHelp,
   Download,
   Grid3x3,
   Grip,
@@ -86,10 +87,18 @@ import './modeler.css';
 
 const ARRANGE_LABELS: Record<LayoutOptions['kind'], string> = { 'domain-bands': 'Domain bands', layered: 'Layered', tree: 'Tree', grid: 'Grid' };
 
+/**
+ * Relationships a nested (box-in-box) layout can represent in ArchiMate, in the order nesting
+ * prefers them: the four structural relationships then access (ArchiMate 3.x §5, nested notation).
+ * Dropping one construct in another creates the first of these the pair allows.
+ */
+const NESTING_RELATIONSHIPS: RelationshipType[] = ['composition', 'aggregation', 'assignment', 'realization', 'access'];
+
 type MenuState =
   | { kind: 'connect'; x: number; y: number; sourceOcc: string; targetOcc: string }
   | { kind: 'add'; x: number; y: number; anchorOcc: string; at: Pt; direction: 'from' | 'to' }
   | { kind: 'export'; x: number; y: number }
+  | { kind: 'gestures'; x: number; y: number }
   | { kind: 'arrange'; x: number; y: number };
 
 export function ModelerPage() {
@@ -153,6 +162,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const [grid, setGrid] = useState<'full' | 'light' | 'off'>('full');
   const [overrides, setOverrides] = useState<Record<string, { x?: number; y?: number; w?: number; h?: number }>>({});
   const [menu, setMenu] = useState<MenuState | null>(null);
+  const [edgeLabelEdit, setEdgeLabelEdit] = useState<{ relId: string; x: number; y: number; value: string } | null>(null);
   const [deleteIds, setDeleteIds] = useState<string[] | null>(null);
   const [connectDialog, setConnectDialog] = useState<{ anchorId: string; direction: 'from' | 'to' } | null>(null);
   const guidance = project.workspace.guidanceMode;
@@ -308,6 +318,21 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const onResized = useCallback(
     (occId: string, b: { x: number; y: number; w: number; h: number }) => {
       const node = view.nodes.find((n) => n.id === occId);
+      if (view.nodes.some((n) => n.parentId === occId)) {
+        // A container keeps the dragged size (no magnet to the default element size) so you can
+        // enlarge it for more room, then grows back to enclose its children so nothing clips.
+        const x = snapOn ? snapValue(b.x) : Math.round(b.x);
+        const y = snapOn ? snapValue(b.y) : Math.round(b.y);
+        const w = snapOn ? snapValue(b.w) : Math.round(b.w);
+        const h = snapOn ? snapValue(b.h) : Math.round(b.h);
+        commit('Resize container', (p) => fitContainersToChildren(updateNode(p, view.id, occId, { x, y, w, h }), view.id, [occId]));
+        setOverrides((o) => {
+          const { [occId]: _drop, ...rest } = o; // eslint-disable-line @typescript-eslint/no-unused-vars
+          return rest;
+        });
+        updateNodeInternals(occId);
+        return;
+      }
       const isJunction = node && project.elements[node.conceptId]?.type === JUNCTION_TYPE;
       const def = isJunction ? JUNCTION_NODE_SIZE : DEFAULT_NODE_SIZE;
       const min = isJunction ? { w: 10, h: 10 } : { w: 40, h: 28 };
@@ -567,19 +592,24 @@ function Modeler({ project, view }: { project: Project; view: View }) {
             .filter((n) => inBox(centreOf(grab.id), boxOf(n.id)!))
             .sort((a, b) => boxOf(a.id)!.w * boxOf(a.id)!.h - boxOf(b.id)!.w * boxOf(b.id)!.h)[0]
         : undefined;
-      const composition = (parent: View['nodes'][number], child: View['nodes'][number]): RelationshipType | undefined => {
+      // ArchiMate allows a nested (box-in-box) layout to stand for a structural relationship —
+      // composition, aggregation, assignment or realization — or access, picked by what the pair
+      // permits. So nesting a component in a component is a composition, a function in a component
+      // is an assignment, and so on. Same-type always composes; groupings aggregate.
+      const nestingRelation = (parent: View['nodes'][number], child: View['nodes'][number]): RelationshipType | undefined => {
         const parentType = project.elements[parent.conceptId]?.type;
         const childType = project.elements[child.conceptId]?.type;
         if (!parentType || !childType || parent.conceptId === child.conceptId) return undefined;
         const allowed = allowedRelationships(edition, parentType, childType);
-        return (parentType === 'grouping' && allowed.includes('aggregation') ? 'aggregation' : allowed.includes('composition') ? 'composition' : allowed.includes('aggregation') ? 'aggregation' : undefined) as RelationshipType | undefined;
+        if (parentType === 'grouping' && allowed.includes('aggregation')) return 'aggregation';
+        return (NESTING_RELATIONSHIPS.find((r) => allowed.includes(r)) ?? undefined) as RelationshipType | undefined;
       };
       type Plan = { child: View['nodes'][number]; parent?: View['nodes'][number]; relType?: RelationshipType };
       const plans: Plan[] = [];
       for (const root of roots) {
         const subtree = new Set<string>([root.id, ...descendantNodeIds(view, root.id)]);
         if (target && !subtree.has(target.id) && target.id !== root.parentId) {
-          const relType = composition(target, root);
+          const relType = nestingRelation(target, root);
           if (relType) {
             plans.push({ child: root, parent: target, relType });
             continue;
@@ -621,7 +651,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
             const oldParent = oldParentId ? nodeById.get(oldParentId) : undefined;
             if (oldParentId) seeds.add(oldParentId);
             // Keep the relationship, but draw it as a connection now that nesting no longer shows it.
-            const rel = oldParent ? Object.values(q.relationships).find((r) => (r.type === 'composition' || r.type === 'aggregation') && r.source === oldParent.conceptId && r.target === child.conceptId) : undefined;
+            const rel = oldParent ? Object.values(q.relationships).find((r) => NESTING_RELATIONSHIPS.includes(r.type) && r.source === oldParent.conceptId && r.target === child.conceptId) : undefined;
             if (rel && oldParent && !getView(q, view.id).connections.some((con) => con.relationshipId === rel.id)) {
               q = addConnectionToView(q, view.id, { relationshipId: rel.id, sourceNodeId: oldParent.id, targetNodeId: child.id }).project;
               drewLine = true;
@@ -640,7 +670,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
           }
           return rest;
         });
-        if (drewLine) toast('Un-nested; its composition is now drawn as a connection.', 'info', { label: 'Undo', run: undo });
+        if (drewLine) toast('Un-nested; the relationship is now drawn as a connection.', 'info', { label: 'Undo', run: undo });
       }
     },
     [boxOf, commit, edition, nodeById, project.elements, toast, undo, view],
@@ -686,6 +716,12 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       const s = boxOf(edge.source);
       const t = boxOf(edge.target);
       if (!c || !s || !t) return;
+      // Plain double-click edits the connection's label; Alt/Option+double-click adds a bendpoint.
+      if (!event.altKey) {
+        const rel = project.relationships[c.relationshipId];
+        if (rel) setEdgeLabelEdit({ relId: rel.id, x: event.clientX, y: event.clientY, value: rel.name });
+        return;
+      }
       const p = rf.screenToFlowPosition({ x: event.clientX, y: event.clientY });
       const pt = { x: Math.round(p.x), y: Math.round(p.y) };
       const center = (b: { x: number; y: number; w: number; h: number }) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
@@ -699,8 +735,24 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       }
       commit('Add bendpoint', (q) => setBendpoints(q, view.id, c.id, [...c.bendpoints.slice(0, best), pt, ...c.bendpoints.slice(best)]));
     },
-    [boxOf, commit, rf, view.connections, view.id],
+    [boxOf, commit, project.relationships, rf, view.connections, view.id],
   );
+
+  // Blur is the single commit point for the inline label editor. Enter blurs to commit; Escape
+  // sets this flag then blurs, so the same blur handler discards the edit instead of saving it.
+  const edgeLabelCancel = useRef(false);
+  const commitEdgeLabel = () => {
+    if (edgeLabelCancel.current) {
+      edgeLabelCancel.current = false;
+      setEdgeLabelEdit(null);
+      return;
+    }
+    if (!edgeLabelEdit) return;
+    const current = project.relationships[edgeLabelEdit.relId]?.name ?? '';
+    const name = edgeLabelEdit.value.trim();
+    if (name !== current) commit('Rename relationship', (p) => updateRelationship(p, edgeLabelEdit.relId, { name }));
+    setEdgeLabelEdit(null);
+  };
 
   // ── Drag and drop from palette ────────────────────────────────────────────
   const onDrop = (e: DragEvent) => {
@@ -955,6 +1007,9 @@ function Modeler({ project, view }: { project: Project; view: View }) {
         <button type="button" className="btn btn--sm btn--icon" aria-label="Export" aria-haspopup="menu" aria-expanded={menu?.kind === 'export'} title="Export the view (SVG, PNG) or the model for Archi" onClick={(e) => setMenu({ kind: 'export', x: e.clientX, y: e.clientY + 12 })}>
           <Download size={16} />
         </button>
+        <button type="button" className="btn btn--sm btn--icon" aria-label="Canvas gestures" aria-haspopup="menu" aria-expanded={menu?.kind === 'gestures'} title="Canvas gestures: connect, nest, label, resize" onClick={(e) => setMenu({ kind: 'gestures', x: e.clientX, y: e.clientY + 12 })}>
+          <CircleHelp size={16} />
+        </button>
         <span className="toolbar-spacer" />
         <label className="visually-hidden" htmlFor="guidance">
           Guidance mode
@@ -1089,11 +1144,39 @@ function Modeler({ project, view }: { project: Project; view: View }) {
               )}
               <Controls showInteractive={false} />
             </ReactFlow>
+            {edgeLabelEdit && (
+              <input
+                autoFocus
+                className="am-edge-label-input nodrag nopan"
+                style={{ left: edgeLabelEdit.x, top: edgeLabelEdit.y }}
+                value={edgeLabelEdit.value}
+                placeholder="Label…"
+                aria-label="Connection label"
+                onChange={(e) => setEdgeLabelEdit((s) => (s ? { ...s, value: e.target.value } : s))}
+                onBlur={commitEdgeLabel}
+                onKeyDown={(e) => {
+                  e.stopPropagation();
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.currentTarget.blur();
+                  } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    edgeLabelCancel.current = true;
+                    e.currentTarget.blur();
+                  }
+                }}
+              />
+            )}
             {view.nodes.length === 0 && (
               <div className="canvas-empty">
                 <h3>This view is empty</h3>
                 <p>Drag a construct from the palette, or reuse an element from the Model tab.</p>
-                {guided && <p className="hint">Tip: after adding an element, use its Add or Connect from buttons for valid next steps.</p>}
+                {guided && (
+                  <p className="hint">
+                    Tip: after adding an element, use its Add or Connect from buttons for valid next steps. Drag one construct
+                    onto another to nest it, and double-click a connection to label it. The <strong>?</strong> button lists every gesture.
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -1134,6 +1217,28 @@ function Modeler({ project, view }: { project: Project; view: View }) {
           }}
           onClose={() => setMenu(null)}
         />
+      )}
+      {menu?.kind === 'gestures' && (
+        <PopoverMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} label="Canvas gestures" width={360}>
+          <dl className="gesture-list">
+            {(
+              [
+                ['Connect', 'Drag from a blue handle on an element to another element, or to empty canvas to add a related one.'],
+                ['Nest', 'Drag a construct onto another to place it inside. This records the structural relationship the pair allows — composition, aggregation, assignment or realization.'],
+                ['Un-nest', 'Drag a nested construct out. The relationship stays and is drawn as a connection line.'],
+                ['Label a connection', 'Double-click the connection and type; Enter saves, Esc cancels.'],
+                ['Bendpoint', '⌥/Alt+double-click a connection to add one; drag it to move, double-click it to remove.'],
+                ['Rename element', 'Double-click the element and type.'],
+                ['Resize', 'Drag an element’s edge. A container grows to fit its children and can be enlarged for more room.'],
+              ] as const
+            ).map(([term, desc]) => (
+              <div key={term} className="gesture-list__row">
+                <dt>{term}</dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+        </PopoverMenu>
       )}
       {menu?.kind === 'arrange' && (
         <PopoverMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} label="Arrange view" width={320}>

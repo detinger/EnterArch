@@ -34,11 +34,12 @@ const PINNED: Record<string, Record<string, string[]>> = {
     resilient: ['cap-assess', 'fn-uploads', 'goal-feedback', 'proc-grade', 'proc-submit', 'req-upload', 'svc-upload'],
   },
   'publication-interchange': { contract: ['bo-terms'], assumed: ['proc-check'], scanner: ['BusinessRole'], 'left-out': ['scenarios'], 'publish-errors': ['refuses'] },
+  'nesting-containment': { 'nest-component': ['composition'], 'nest-function': ['assignment'], 'un-nest': ['kept-line'] },
 };
 
 describe('lessons', () => {
-  it('six units in order, each with sections, an example, questions, a debrief, Archi notes and sources', () => {
-    expect(LESSONS.map((l) => l.unit)).toEqual([1, 2, 3, 4, 5, 6]);
+  it('seven units in order, each with sections, an example, questions, a debrief, Archi notes and sources', () => {
+    expect(LESSONS.map((l) => l.unit)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     for (const l of LESSONS) {
       expect(l.sections.length, l.id).toBeGreaterThan(0);
       expect(l.questions.length, l.id).toBeGreaterThanOrEqual(3);

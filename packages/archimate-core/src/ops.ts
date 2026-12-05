@@ -297,10 +297,13 @@ export const CONTAINER_PAD = 12;
 export const CONTAINER_HEADER = 30;
 
 /**
- * Resize every container among `seedNodeIds` (and their ancestors) to wrap its direct children
- * with {@link CONTAINER_PAD} around them and {@link CONTAINER_HEADER} on top. Deepest containers
- * fit first, so a parent wraps its children at their already-fitted sizes. Children keep their
- * absolute positions; only the container boxes move. Nodes with no children are left alone.
+ * Grow every container among `seedNodeIds` (and their ancestors) so it encloses its direct
+ * children, with {@link CONTAINER_PAD} around them and {@link CONTAINER_HEADER} on top. This only
+ * ever grows a container (it unions the current box with the children's), so a size the user set
+ * by hand is kept and leaves room to drop more constructs in — it just can never end up too small
+ * to hold its children. Deepest containers fit first, so a parent wraps its children at their
+ * already-fitted sizes. Children keep their absolute positions; nodes with no children are left
+ * alone.
  */
 export function fitContainersToChildren(project: Project, viewId: string, seedNodeIds: string[]): Project {
   return replaceView(project, viewId, (v) => {
@@ -331,13 +334,16 @@ export function fitContainersToChildren(project: Project, viewId: string, seedNo
     if (!targets.length) return v;
     let nodes = v.nodes;
     for (const id of targets) {
+      const self = nodes.find((n) => n.id === id)!;
       const kids = nodes.filter((n) => n.parentId === id);
       if (!kids.length) continue;
-      const minX = Math.min(...kids.map((k) => k.x)) - CONTAINER_PAD;
-      const minY = Math.min(...kids.map((k) => k.y)) - CONTAINER_HEADER;
-      const maxX = Math.max(...kids.map((k) => k.x + k.w)) + CONTAINER_PAD;
-      const maxY = Math.max(...kids.map((k) => k.y + k.h)) + CONTAINER_PAD;
-      nodes = nodes.map((n) => (n.id === id ? { ...n, x: minX, y: minY, w: maxX - minX, h: maxY - minY } : n));
+      // Union the current box with the children's bounding box (plus padding and header), so the
+      // container only ever grows — never below the room its children need.
+      const x = Math.min(self.x, Math.min(...kids.map((k) => k.x)) - CONTAINER_PAD);
+      const y = Math.min(self.y, Math.min(...kids.map((k) => k.y)) - CONTAINER_HEADER);
+      const right = Math.max(self.x + self.w, Math.max(...kids.map((k) => k.x + k.w)) + CONTAINER_PAD);
+      const bottom = Math.max(self.y + self.h, Math.max(...kids.map((k) => k.y + k.h)) + CONTAINER_PAD);
+      nodes = nodes.map((n) => (n.id === id ? { ...n, x, y, w: right - x, h: bottom - y } : n));
     }
     return { ...v, nodes };
   });

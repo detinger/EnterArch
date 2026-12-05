@@ -58,6 +58,26 @@ test('nest creates a composition; un-nest keeps it but draws it as a connection'
   expect(await edges.count()).toBe(edgesBefore + 1);
 });
 
+test('nesting a process into a component creates an assignment, not a composition', async ({ page }) => {
+  await openCampusView(page);
+  const lms = nodeNamed(page, 'Learning management system'); // application component
+  const submit = nodeNamed(page, 'Submit coursework'); // process
+
+  // The old rules only nested composition/aggregation, so a process could not nest into a
+  // component at all. Standard ArchiMate nests it as an assignment, so a container should form.
+  await dragTo(page, submit, await centre(lms));
+  await expect(page.getByRole('status').filter({ hasText: 'Saved' })).toBeVisible();
+  await expect(lms.locator('.am-rf-node--container')).toHaveCount(1);
+
+  // The component now carries an Assignment to the process (and no Composition).
+  const palette = page.getByRole('complementary', { name: 'Construct palette' });
+  await palette.getByRole('tab', { name: /Model/ }).click();
+  await palette.getByRole('button', { name: /Learning management system/ }).click();
+  await page.getByRole('tab', { name: 'Relationships' }).click();
+  await expect(page.getByText('Assignment', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Composition', { exact: true })).toHaveCount(0);
+});
+
 test('multi-select drop nests the whole group and the container wraps them', async ({ page }) => {
   // The admissions view has many processes, and composition is allowed process → process.
   await page.goto(`${STUDIO}#/examples`);
@@ -81,9 +101,11 @@ test('multi-select drop nests the whole group and the container wraps them', asy
   await expect(assess.locator('.am-rf-node--container')).toHaveCount(1);
   expect(await edges.count()).toBe(before);
 
-  // The container carries a composition to each of the two dropped processes. Click its header
-  // band (top strip), which sits above the nested children, to select the container itself.
-  await assess.click({ position: { x: 30, y: 6 } });
+  // The container carries a composition to each of the two dropped processes. Select it from the
+  // Model list (robust against canvas overlap), then read its relationships.
+  const palette = page.getByRole('complementary', { name: 'Construct palette' });
+  await palette.getByRole('tab', { name: /Model/ }).click();
+  await palette.getByRole('button', { name: /Assess application/ }).click();
   await page.getByRole('tab', { name: 'Relationships' }).click();
   await expect(page.getByText('Composition', { exact: true })).toHaveCount(2);
 });

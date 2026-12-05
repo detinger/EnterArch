@@ -17,13 +17,13 @@ import {
   descendantNodeIds,
   fitContainersToChildren,
   initHistory,
-  moveNodes,
   parseProject,
   redo,
   removeFromView,
   setNodeParent,
   snapshotHash,
   undo,
+  updateNode,
   type Project,
 } from '../src/index.ts';
 
@@ -100,17 +100,19 @@ describe('model operations', () => {
     expect(Object.hasOwn(flat.views[0].nodes.find((n) => n.id === 'n2')!, 'parentId')).toBe(false);
   });
 
-  it('fits a container to wrap its children with padding and a header band', () => {
-    const { p, viewId } = sample();
-    // n1 at (0,0,120,55); place n2 at (200,120,120,55) and nest it under n1.
-    let next = moveNodes(p, viewId, { n2: { x: 200, y: 120 } });
-    next = setNodeParent(next, viewId, 'n2', 'n1');
-    const fitted = fitContainersToChildren(next, viewId, ['n2']);
-    const parent = fitted.views[0].nodes.find((n) => n.id === 'n1')!;
-    // Wraps the single child (200,120)-(320,175) with pad around and a header on top.
-    expect(parent).toMatchObject({ x: 200 - CONTAINER_PAD, y: 120 - CONTAINER_HEADER, w: 120 + CONTAINER_PAD * 2, h: 55 + CONTAINER_HEADER + CONTAINER_PAD });
-    // Nodes without children are untouched.
-    expect(fitted.views[0].nodes.find((n) => n.id === 'n2')).toMatchObject({ x: 200, y: 120, w: 120, h: 55 });
+  it('grows a container to enclose its children but never shrinks it below a set size', () => {
+    const { p, viewId } = sample(); // n1 at (0,0,120,55), n2 at (200,0,120,55)
+    let next = setNodeParent(p, viewId, 'n2', 'n1');
+    next = fitContainersToChildren(next, viewId, ['n2']);
+    // Grows to the union of n1's own box and n2 + padding/header; never smaller than either.
+    expect(next.views[0].nodes.find((n) => n.id === 'n1')).toMatchObject({ x: 0, y: -CONTAINER_HEADER, w: 200 + 120 + CONTAINER_PAD, h: 55 + CONTAINER_HEADER + CONTAINER_PAD });
+    // Children keep their absolute positions.
+    expect(next.views[0].nodes.find((n) => n.id === 'n2')).toMatchObject({ x: 200, y: 0, w: 120, h: 55 });
+
+    // A hand-set larger size (room to drop more in) is kept: fitting only grows, never shrinks.
+    let big = updateNode(next, viewId, 'n1', { x: -50, y: -50, w: 600, h: 400 });
+    big = fitContainersToChildren(big, viewId, ['n2']);
+    expect(big.views[0].nodes.find((n) => n.id === 'n1')).toMatchObject({ x: -50, y: -50, w: 600, h: 400 });
   });
 });
 

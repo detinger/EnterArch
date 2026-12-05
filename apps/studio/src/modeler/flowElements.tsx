@@ -111,8 +111,7 @@ export const ArchimateNodeView = memo(function ArchimateNodeView({ id, data, sel
           }}
         />
       )}
-      {/* Containers size themselves to their nested children, so manual resize is turned off for them. */}
-      <NodeResizer isVisible={selected && data.single && !data.locked && !data.isContainer} minWidth={isJunction ? 10 : 40} minHeight={isJunction ? 10 : 28} keepAspectRatio={isJunction}
+      <NodeResizer isVisible={selected && data.single && !data.locked} minWidth={isJunction ? 10 : 40} minHeight={isJunction ? 10 : 28} keepAspectRatio={isJunction}
         onResizeEnd={(_, p) => data.onResized?.(id, { x: p.x, y: p.y, w: p.width, h: p.height })} lineClassName="am-resize-line" handleClassName="am-resize-handle" />
       <ElementSymbol typeId={data.typeId} label={data.label} w={w} h={h} theme={theme} variant={data.variant} domainContext={data.domainContext} junctionType={data.junctionType} nested={data.isContainer} />
       {selected && !editing && (() => {
@@ -220,6 +219,7 @@ export const ArchimateEdgeView = memo(function ArchimateEdgeView({ id, source, t
 
   return (
     <g className={`am-rf-edge${selected ? ' is-selected' : ''}`} data-relationship={data.relationshipId}>
+      <title>Double-click to label · ⌥/Alt+double-click to add a bendpoint</title>
       <path d={d} fill="none" stroke="transparent" strokeWidth={14} className="react-flow__edge-interaction" />
       {selected && <path d={d} fill="none" stroke="var(--canvas-selection)" strokeOpacity={0.3} strokeWidth={6} />}
       {toReact(prim)}

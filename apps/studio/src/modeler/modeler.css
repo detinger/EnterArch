@@ -142,6 +142,18 @@
   padding: 2px 4px; border: 1px solid var(--canvas-selection); border-radius: 2px;
   background: var(--bg-elevated); color: var(--text); font: inherit; font-size: 12px; text-align: center;
 }
+/* Inline editor for a connection's label (double-click a connection). Positioned at the click. */
+.am-edge-label-input {
+  position: fixed; z-index: var(--z-canvas-overlay, 20); transform: translate(-50%, -50%);
+  min-width: 90px; max-width: 220px; padding: 2px 6px; border: 1px solid var(--canvas-selection);
+  border-radius: 3px; background: var(--bg-elevated); color: var(--text); font: inherit; font-size: 12px; text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+/* Canvas-gestures help popover: a term/description list of the modeler's direct interactions. */
+.gesture-list { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.gesture-list__row { display: grid; grid-template-columns: 1fr; gap: 1px; }
+.gesture-list dt { font-weight: 650; font-size: 12px; color: var(--text); }
+.gesture-list dd { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.35; }
 .am-bendpoint { fill: var(--bg-elevated); stroke: var(--canvas-selection); stroke-width: 2; cursor: move; }
 /* No visible resize indicators: grab the outline itself. Corner controls give diagonal resize,
    the edge controls horizontal/vertical; both are invisible with a widened hit area for the cursor. */

@@ -748,7 +748,86 @@ const unit6 = define<ExchangeFacts>({
   ],
 });
 
-export const LESSONS: LessonDef<unknown>[] = [unit1, unit2, unit3, unit4, unit5, unit6];
+/* ── Unit 7: nesting and containment ────────────────────────────────────── */
+
+export function nestingModel(): Project {
+  const els: El[] = [
+    { id: 'app-portal', type: 'application-component', name: 'Customer portal' },
+    { id: 'app-auth', type: 'application-component', name: 'Authentication module' },
+    { id: 'fn-verify', type: 'function', name: 'Verify credentials', ctx: 'application' },
+    { id: 'do-session', type: 'data-object', name: 'Session token' },
+  ];
+  const rels: Rel[] = [
+    { id: 'r-portal-auth', type: 'composition', s: 'app-portal', t: 'app-auth' },
+    { id: 'r-auth-verify', type: 'assignment', s: 'app-auth', t: 'fn-verify' },
+    { id: 'r-verify-session', type: 'access', s: 'fn-verify', t: 'do-session', accessMode: 'write' },
+  ];
+  return assemble('Lesson: nesting', 'Lesson 7 example: structural relationships that a nested layout can show.', 'Portal structure', els, rels);
+}
+
+const unit7 = define<null>({
+  id: 'nesting-containment',
+  unit: 7,
+  title: 'Nesting and containment',
+  summary: 'Showing a relationship by placing one construct inside another, which relationship that stands for, and how the modeler creates it.',
+  objectives: ['Read a nested (box-in-box) layout as a relationship', 'Pick the relationship a nesting stands for', 'Nest, un-nest and label in the modeler'],
+  sections: [
+    {
+      heading: 'Nesting is a relationship, not a new element',
+      paragraphs: [
+        'Placing one element inside another — a box in a box — is not a new kind of element. It is a shorthand for a relationship between the two, exactly the same model as drawing a line between them. ArchiMate lets a nested layout stand for any of the four structural relationships (composition, aggregation, assignment, realization) and for access.',
+        'Because the nesting and the line mean the same thing, you can switch between them freely: in EnterArch, dragging a construct out of its container keeps the relationship and draws it as a line instead.',
+      ],
+    },
+    {
+      heading: 'Which relationship a nesting means',
+      paragraphs: [
+        'The pair of element types decides the relationship. Two elements of the same type, or structure inside structure, nest as a composition (a part that belongs to one whole) or an aggregation (a looser grouping; a Grouping element aggregates anything). Behaviour inside active structure — a function inside a component, a process inside an actor — nests as an assignment: the structure performs the behaviour.',
+        'Composition and aggregation stay within one layer and one aspect; assignment, realization and access cross between active structure, behaviour and passive structure. So a component nested in a component is a composition, but a function nested in that component is an assignment, never a composition.',
+      ],
+    },
+    {
+      heading: 'Nesting in the modeler',
+      paragraphs: [
+        'Drag a construct onto another and drop it inside: the modeler records the relationship the pair allows and draws the container around it. Drag it back out to un-nest; the relationship stays as a line. A container sizes itself to its children and can be enlarged to leave room for more.',
+        'Double-click a connection to label it, and Alt/Option+double-click a connection to add a bendpoint. The ? button on the toolbar lists every canvas gesture.',
+      ],
+    },
+  ],
+  example: { build: nestingModel, caption: 'Authentication module is part of the Customer portal (composition); it performs Verify credentials (assignment), which writes a Session token (access). Each line could instead be shown by nesting.' },
+  prepare: () => null,
+  questions: [
+    relationshipQuestion('nest-component', 'You drag Authentication module onto Customer portal and drop it inside. Which relationship does the nesting record?', 'app-portal', 'app-auth', ['composition']),
+    relationshipQuestion('nest-function', 'You drag Verify credentials (a function) onto Authentication module (a component). Which relationship does the nesting record?', 'app-auth', 'fn-verify', ['assignment']),
+    {
+      id: 'un-nest',
+      prompt: 'You drag a nested construct back out of its container. What happens to the relationship it stood for?',
+      options: () => [
+        { id: 'kept-line', label: 'It is kept and drawn as a connection line' },
+        { id: 'deleted', label: 'It is deleted from the model' },
+        { id: 'association', label: 'It is changed to an association' },
+      ],
+      correct: () => ['kept-line'],
+      explain: () => 'Nesting and a drawn line are two ways to show the same relationship. Un-nesting keeps the relationship and draws it as a line, so nothing is lost.',
+    },
+  ],
+  debrief: [
+    'A nested layout is a relationship in disguise — the same model as a line, read whole-to-part from outside in.',
+    'Same-type or structure-in-structure nests as composition or aggregation; behaviour in active structure nests as assignment.',
+    'Drag in to nest, drag out to un-nest (the line comes back), double-click a connection to label it.',
+  ],
+  archi: [
+    'Archi (ArchiMate 3.2) supports the same nested notation and the same relationship rules; it draws composition and aggregation with a diamond, assignment with a ball-and-line.',
+    'In Archi you nest by dragging one element onto another on a view; the underlying relationship is created in the model, exactly as here.',
+  ],
+  sources: [SRC_C260_SUMMARY, SRC_LINKED_ARCHI, SRC_ENTERARCH_MEANING],
+  practise: [
+    { label: 'Open the modeler', to: '/modeler' },
+    { label: 'Reference: relationships', to: '/reference' },
+  ],
+});
+
+export const LESSONS: LessonDef<unknown>[] = [unit1, unit2, unit3, unit4, unit5, unit6, unit7];
 
 /** True when the selection is exactly the correct set. */
 export function isCorrect(selected: string[], correct: string[]): boolean {
