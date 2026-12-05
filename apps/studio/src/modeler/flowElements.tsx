@@ -17,6 +17,8 @@ export type ArchimateNodeData = {
   occurrences: number;
   single: boolean;
   locked: boolean;
+  /** This node contains nested children in the current view; draw it as a container. */
+  isContainer: boolean;
   onPad?: (action: 'add' | 'connect-from' | 'connect-to' | 'explain', occurrenceId: string) => void;
   onResized?: (occurrenceId: string, box: { x: number; y: number; w: number; h: number }) => void;
   onRename?: (conceptId: string, name: string) => void;
@@ -77,7 +79,7 @@ export const ArchimateNodeView = memo(function ArchimateNodeView({ id, data, sel
 
   return (
     <div
-      className={`am-rf-node${selected ? ' is-selected' : ''}${cue ? ` am-cue-${cue}` : ''}`}
+      className={`am-rf-node${selected ? ' is-selected' : ''}${cue ? ` am-cue-${cue}` : ''}${data.isContainer ? ' am-rf-node--container' : ''}`}
       style={{ width: w, height: h }}
       aria-label={label}
       title={label}
@@ -111,7 +113,7 @@ export const ArchimateNodeView = memo(function ArchimateNodeView({ id, data, sel
       )}
       <NodeResizer isVisible={selected && data.single && !data.locked} minWidth={isJunction ? 10 : 40} minHeight={isJunction ? 10 : 28} keepAspectRatio={isJunction}
         onResizeEnd={(_, p) => data.onResized?.(id, { x: p.x, y: p.y, w: p.width, h: p.height })} lineClassName="am-resize-line" handleClassName="am-resize-handle" />
-      <ElementSymbol typeId={data.typeId} label={data.label} w={w} h={h} theme={theme} variant={data.variant} domainContext={data.domainContext} junctionType={data.junctionType} />
+      <ElementSymbol typeId={data.typeId} label={data.label} w={w} h={h} theme={theme} variant={data.variant} domainContext={data.domainContext} junctionType={data.junctionType} nested={data.isContainer} />
       {selected && !editing && (() => {
         const sil = elementSilhouette(data.typeId, w, h, { variant: data.variant, pad: 0 });
         // Same viewBox as ElementSymbol so the outline maps 1:1 onto the drawn shape.
@@ -217,6 +219,7 @@ export const ArchimateEdgeView = memo(function ArchimateEdgeView({ id, source, t
 
   return (
     <g className={`am-rf-edge${selected ? ' is-selected' : ''}`} data-relationship={data.relationshipId}>
+      <title>Double-click to label · ⌥/Alt+double-click to add a bendpoint</title>
       <path d={d} fill="none" stroke="transparent" strokeWidth={14} className="react-flow__edge-interaction" />
       {selected && <path d={d} fill="none" stroke="var(--canvas-selection)" strokeOpacity={0.3} strokeWidth={6} />}
       {toReact(prim)}

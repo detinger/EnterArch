@@ -267,8 +267,101 @@ export function moveNodes(project: Project, viewId: string, positions: Record<st
 export function updateNode(project: Project, viewId: string, nodeId: string, patch: Partial<Omit<ViewNode, 'id' | 'conceptId'>>): Project {
   return replaceView(project, viewId, (v) => ({
     ...v,
-    nodes: v.nodes.map((n) => (n.id === nodeId ? { ...n, ...patch } : n)),
+    nodes: v.nodes.map((n) => {
+      if (n.id !== nodeId) return n;
+      const next = { ...n, ...patch } as ViewNode;
+      for (const key of Object.keys(next) as (keyof ViewNode)[]) if (next[key] === undefined) delete next[key];
+      return next;
+    }),
   }));
+}
+
+/** Occurrence ids nested under `nodeId` in `view`, at any depth (excludes `nodeId` itself). */
+export function descendantNodeIds(view: View, nodeId: string): string[] {
+  const out: string[] = [];
+  const stack = [nodeId];
+  while (stack.length) {
+    const parent = stack.pop()!;
+    for (const n of view.nodes) {
+      if (n.parentId === parent && !out.includes(n.id)) {
+        out.push(n.id);
+        stack.push(n.id);
+      }
+    }
+  }
+  return out;
+}
+
+/** Space a container keeps around its children; the top inset leaves room for the label header. */
+export const CONTAINER_PAD = 12;
+export const CONTAINER_HEADER = 30;
+
+/**
+ * Grow every container among `seedNodeIds` (and their ancestors) so it encloses its direct
+ * children, with {@link CONTAINER_PAD} around them and {@link CONTAINER_HEADER} on top. This only
+ * ever grows a container (it unions the current box with the children's), so a size the user set
+ * by hand is kept and leaves room to drop more constructs in — it just can never end up too small
+ * to hold its children. Deepest containers fit first, so a parent wraps its children at their
+ * already-fitted sizes. Children keep their absolute positions; nodes with no children are left
+ * alone.
+ */
+export function fitContainersToChildren(project: Project, viewId: string, seedNodeIds: string[]): Project {
+  return replaceView(project, viewId, (v) => {
+    const byId = new Map(v.nodes.map((n) => [n.id, n]));
+    const depth = (id: string) => {
+      let d = 0;
+      let cur = byId.get(id);
+      const seen = new Set<string>();
+      while (cur?.parentId && !seen.has(cur.id)) {
+        seen.add(cur.id);
+        cur = byId.get(cur.parentId);
+        d += 1;
+      }
+      return d;
+    };
+    // Seeds plus every ancestor, since re-fitting a child shifts what its parent must wrap.
+    const affected = new Set<string>();
+    for (const id of seedNodeIds) {
+      let cur = byId.get(id);
+      const seen = new Set<string>();
+      while (cur && !seen.has(cur.id)) {
+        seen.add(cur.id);
+        affected.add(cur.id);
+        cur = cur.parentId ? byId.get(cur.parentId) : undefined;
+      }
+    }
+    const targets = [...affected].filter((id) => v.nodes.some((n) => n.parentId === id)).sort((a, b) => depth(b) - depth(a));
+    if (!targets.length) return v;
+    let nodes = v.nodes;
+    for (const id of targets) {
+      const self = nodes.find((n) => n.id === id)!;
+      const kids = nodes.filter((n) => n.parentId === id);
+      if (!kids.length) continue;
+      // Union the current box with the children's bounding box (plus padding and header), so the
+      // container only ever grows — never below the room its children need.
+      const x = Math.min(self.x, Math.min(...kids.map((k) => k.x)) - CONTAINER_PAD);
+      const y = Math.min(self.y, Math.min(...kids.map((k) => k.y)) - CONTAINER_HEADER);
+      const right = Math.max(self.x + self.w, Math.max(...kids.map((k) => k.x + k.w)) + CONTAINER_PAD);
+      const bottom = Math.max(self.y + self.h, Math.max(...kids.map((k) => k.y + k.h)) + CONTAINER_PAD);
+      nodes = nodes.map((n) => (n.id === id ? { ...n, x, y, w: right - x, h: bottom - y } : n));
+    }
+    return { ...v, nodes };
+  });
+}
+
+/**
+ * Nest `nodeId` inside `parentId` (visual containment in this view), or un-nest when `parentId`
+ * is null. Rejects nesting a node inside itself or one of its own descendants (that would make a
+ * cycle). The node keeps its absolute position; the caller decides where it lands.
+ */
+export function setNodeParent(project: Project, viewId: string, nodeId: string, parentId: string | null): Project {
+  const view = getView(project, viewId);
+  if (parentId) {
+    if (parentId === nodeId) throw new Error('A node cannot be nested inside itself.');
+    if (!view.nodes.some((n) => n.id === parentId)) throw new Error(`Parent node ${parentId} not found in view.`);
+    if (descendantNodeIds(view, nodeId).includes(parentId)) throw new Error('A node cannot be nested inside its own descendant.');
+  }
+  return updateNode(project, viewId, nodeId, { parentId: parentId ?? undefined });
 }
 
 export function setBendpoints(project: Project, viewId: string, connectionId: string, bendpoints: Point[]): Project {

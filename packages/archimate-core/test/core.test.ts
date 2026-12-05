@@ -9,15 +9,21 @@ import {
   addRelationship,
   canUndo,
   commit,
+  CONTAINER_HEADER,
+  CONTAINER_PAD,
   createProject,
   deleteFromModel,
   deleteImpact,
+  descendantNodeIds,
+  fitContainersToChildren,
   initHistory,
   parseProject,
   redo,
   removeFromView,
+  setNodeParent,
   snapshotHash,
   undo,
+  updateNode,
   type Project,
 } from '../src/index.ts';
 
@@ -77,6 +83,36 @@ describe('model operations', () => {
   it('rejects connections whose endpoints do not show the relationship ends', () => {
     const { p, viewId } = sample();
     expect(() => addConnectionToView(p, viewId, { relationshipId: 'r1', sourceNodeId: 'n2', targetNodeId: 'n1' })).toThrow();
+  });
+
+  it('nests and un-nests view nodes without cycles', () => {
+    const { p, viewId } = sample();
+    const nested = setNodeParent(p, viewId, 'n2', 'n1');
+    expect(nested.views[0].nodes.find((n) => n.id === 'n2')?.parentId).toBe('n1');
+    expect(descendantNodeIds(nested.views[0], 'n1')).toEqual(['n2']);
+
+    // A node cannot be nested inside itself or one of its own descendants.
+    expect(() => setNodeParent(nested, viewId, 'n2', 'n2')).toThrow();
+    expect(() => setNodeParent(nested, viewId, 'n1', 'n2')).toThrow();
+
+    // Un-nesting drops the key entirely rather than leaving it undefined.
+    const flat = setNodeParent(nested, viewId, 'n2', null);
+    expect(Object.hasOwn(flat.views[0].nodes.find((n) => n.id === 'n2')!, 'parentId')).toBe(false);
+  });
+
+  it('grows a container to enclose its children but never shrinks it below a set size', () => {
+    const { p, viewId } = sample(); // n1 at (0,0,120,55), n2 at (200,0,120,55)
+    let next = setNodeParent(p, viewId, 'n2', 'n1');
+    next = fitContainersToChildren(next, viewId, ['n2']);
+    // Grows to the union of n1's own box and n2 + padding/header; never smaller than either.
+    expect(next.views[0].nodes.find((n) => n.id === 'n1')).toMatchObject({ x: 0, y: -CONTAINER_HEADER, w: 200 + 120 + CONTAINER_PAD, h: 55 + CONTAINER_HEADER + CONTAINER_PAD });
+    // Children keep their absolute positions.
+    expect(next.views[0].nodes.find((n) => n.id === 'n2')).toMatchObject({ x: 200, y: 0, w: 120, h: 55 });
+
+    // A hand-set larger size (room to drop more in) is kept: fitting only grows, never shrinks.
+    let big = updateNode(next, viewId, 'n1', { x: -50, y: -50, w: 600, h: 400 });
+    big = fitContainersToChildren(big, viewId, ['n2']);
+    expect(big.views[0].nodes.find((n) => n.id === 'n1')).toMatchObject({ x: -50, y: -50, w: 600, h: 400 });
   });
 });
 

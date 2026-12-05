@@ -19,7 +19,7 @@ export function SvgNodeView({ node }: { node: SvgNode }) {
 /** A single element symbol in its own <svg>, e.g. inside a React Flow node or palette. */
 export function ElementSymbol(props: Omit<ElementPrimitiveInput, 'x' | 'y'> & { title?: string; className?: string }) {
   const { title, className, ...input } = props;
-  const node = useMemo(() => elementPrimitive(input), [input.typeId, input.label, input.w, input.h, input.theme, input.variant, input.domainContext, input.junctionType]); // eslint-disable-line react-hooks/exhaustive-deps
+  const node = useMemo(() => elementPrimitive(input), [input.typeId, input.label, input.w, input.h, input.theme, input.variant, input.domainContext, input.junctionType, input.nested]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <svg
       className={className}

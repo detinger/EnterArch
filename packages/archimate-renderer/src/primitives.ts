@@ -31,6 +31,8 @@ export interface ElementPrimitiveInput {
   /** Draw at (x, y) instead of the origin. */
   x?: number;
   y?: number;
+  /** Container holding nested nodes: keep the label in a top header so children stay visible. */
+  nested?: boolean;
 }
 
 const GLYPH_SIZE = 14;
@@ -156,8 +158,14 @@ export function elementPrimitive(input: ElementPrimitiveInput): SvgNode {
     top = band + 15;
   }
   parts.push(glyph(rec.glyph, x + w - GLYPH_SIZE - 4, y + 4, GLYPH_SIZE, stroke, fill));
-  parts.push(labelLines(label, x, y, w, hh, theme, { align: 'middle', top, margin: rec.glyph === 'none' ? PAD : GLYPH_SIZE + 6 }));
-  return h('g', { className: 'am-element', 'data-type': typeId }, ...parts);
+  if (input.nested) {
+    // Container: label lives in a top header band so nested children show in the body below it.
+    const headerH = Math.min(hh, 24);
+    parts.push(labelLines(label, x, y, w - GLYPH_SIZE - 6, headerH, theme, { align: 'middle', top: 16, margin: PAD }));
+  } else {
+    parts.push(labelLines(label, x, y, w, hh, theme, { align: 'middle', top, margin: rec.glyph === 'none' ? PAD : GLYPH_SIZE + 6 }));
+  }
+  return h('g', { className: `am-element${input.nested ? ' am-element--container' : ''}`, 'data-type': typeId }, ...parts);
 }
 
 // ── Relationship lines and markers ─────────────────────────────────────────

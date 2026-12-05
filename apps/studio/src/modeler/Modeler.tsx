@@ -19,6 +19,7 @@ import '@xyflow/react/dist/style.css';
 import {
   CircleAlert,
   CircleCheck,
+  CircleHelp,
   Download,
   Grid3x3,
   Grip,
@@ -50,12 +51,15 @@ import {
   addView,
   deleteFromModel,
   deleteView,
+  descendantNodeIds,
+  fitContainersToChildren,
   getView,
   moveNodes,
   removeFromView,
   reverseRelationship,
   setBendpoints,
   setConnectionRoutes,
+  setNodeParent,
   typeLabel,
   updateElement,
   updateNode,
@@ -65,7 +69,7 @@ import {
   type View,
 } from '@enterarch/archimate-core';
 import { BandUnderlay, MarkerDefs, useMarkerPrefix, type Pt } from '@enterarch/archimate-renderer';
-import { countBySeverity, validateProject, type Repair } from '@enterarch/archimate-rules';
+import { allowedRelationships, countBySeverity, validateProject, type Repair } from '@enterarch/archimate-rules';
 import { LAYOUT_CONVENTIONS, ROUTE_MAX_NODES, applyViewFilter, blockedViewConnections, layoutView, routeViewConnections, snap as snapValue, type ViewFilter } from '@enterarch/archimate-views';
 import { FilterBar } from './FilterBar.tsx';
 import { PaneResizer, useInspectorWidth } from './PaneResizer.tsx';
@@ -83,10 +87,18 @@ import './modeler.css';
 
 const ARRANGE_LABELS: Record<LayoutOptions['kind'], string> = { 'domain-bands': 'Domain bands', layered: 'Layered', tree: 'Tree', grid: 'Grid' };
 
+/**
+ * Relationships a nested (box-in-box) layout can represent in ArchiMate, in the order nesting
+ * prefers them: the four structural relationships then access (ArchiMate 3.x §5, nested notation).
+ * Dropping one construct in another creates the first of these the pair allows.
+ */
+const NESTING_RELATIONSHIPS: RelationshipType[] = ['composition', 'aggregation', 'assignment', 'realization', 'access'];
+
 type MenuState =
   | { kind: 'connect'; x: number; y: number; sourceOcc: string; targetOcc: string }
   | { kind: 'add'; x: number; y: number; anchorOcc: string; at: Pt; direction: 'from' | 'to' }
   | { kind: 'export'; x: number; y: number }
+  | { kind: 'gestures'; x: number; y: number }
   | { kind: 'arrange'; x: number; y: number };
 
 export function ModelerPage() {
@@ -150,6 +162,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const [grid, setGrid] = useState<'full' | 'light' | 'off'>('full');
   const [overrides, setOverrides] = useState<Record<string, { x?: number; y?: number; w?: number; h?: number }>>({});
   const [menu, setMenu] = useState<MenuState | null>(null);
+  const [edgeLabelEdit, setEdgeLabelEdit] = useState<{ relId: string; x: number; y: number; value: string } | null>(null);
   const [deleteIds, setDeleteIds] = useState<string[] | null>(null);
   const [connectDialog, setConnectDialog] = useState<{ anchorId: string; direction: 'from' | 'to' } | null>(null);
   const guidance = project.workspace.guidanceMode;
@@ -305,6 +318,21 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const onResized = useCallback(
     (occId: string, b: { x: number; y: number; w: number; h: number }) => {
       const node = view.nodes.find((n) => n.id === occId);
+      if (view.nodes.some((n) => n.parentId === occId)) {
+        // A container keeps the dragged size (no magnet to the default element size) so you can
+        // enlarge it for more room, then grows back to enclose its children so nothing clips.
+        const x = snapOn ? snapValue(b.x) : Math.round(b.x);
+        const y = snapOn ? snapValue(b.y) : Math.round(b.y);
+        const w = snapOn ? snapValue(b.w) : Math.round(b.w);
+        const h = snapOn ? snapValue(b.h) : Math.round(b.h);
+        commit('Resize container', (p) => fitContainersToChildren(updateNode(p, view.id, occId, { x, y, w, h }), view.id, [occId]));
+        setOverrides((o) => {
+          const { [occId]: _drop, ...rest } = o; // eslint-disable-line @typescript-eslint/no-unused-vars
+          return rest;
+        });
+        updateNodeInternals(occId);
+        return;
+      }
       const isJunction = node && project.elements[node.conceptId]?.type === JUNCTION_TYPE;
       const def = isJunction ? JUNCTION_NODE_SIZE : DEFAULT_NODE_SIZE;
       const min = isJunction ? { w: 10, h: 10 } : { w: 40, h: 28 };
@@ -339,6 +367,31 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   useEffect(() => setFilter(null), [view.id]);
   const filterResult = useMemo(() => (filter && Object.keys(filter).length ? applyViewFilter(project, view, filter) : null), [project, view, filter]);
 
+  // ── Nesting (visual containment) ─────────────────────────────────────────
+  // A node's x/y stay absolute in the model; React Flow wants a child's position relative to its
+  // parent, so we convert at the projection boundary. Parents must also precede their children in
+  // the node array, and a node that holds children is drawn as a container.
+  const nodeById = useMemo(() => new Map(view.nodes.map((n) => [n.id, n])), [view.nodes]);
+  const containerIds = useMemo(() => {
+    const s = new Set<string>();
+    for (const n of view.nodes) if (n.parentId) s.add(n.parentId);
+    return s;
+  }, [view.nodes]);
+  const orderedNodes = useMemo(() => {
+    const depthOf = (n: View['nodes'][number]) => {
+      let d = 0;
+      let cur: View['nodes'][number] | undefined = n;
+      const seen = new Set<string>();
+      while (cur?.parentId && !seen.has(cur.id)) {
+        seen.add(cur.id);
+        cur = nodeById.get(cur.parentId);
+        d += 1;
+      }
+      return d;
+    };
+    return view.nodes.map((n, i) => ({ n, i, d: depthOf(n) })).sort((a, b) => a.d - b.d || a.i - b.i).map((x) => x.n);
+  }, [view.nodes, nodeById]);
+
   // ── React Flow projection ────────────────────────────────────────────────
   // Node and edge objects keep their identity while their inputs are unchanged, so React Flow
   // re-renders only what a drag frame, selection or filter change affects (large views).
@@ -346,7 +399,11 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const nodes: ArchimateNode[] = useMemo(() => {
     const prev = nodeCache.current;
     const next = new Map<string, Cached<ArchimateNode>>();
-    const out = view.nodes.map((n) => {
+    const absPos = (nd: View['nodes'][number]) => {
+      const ov = overrides[nd.id] ?? {};
+      return { x: ov.x ?? nd.x, y: ov.y ?? nd.y };
+    };
+    const out = orderedNodes.map((n) => {
       const e = project.elements[n.conceptId];
       const override = overrides[n.id];
       const selected = selectedSet.has(n.conceptId);
@@ -354,14 +411,22 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       const single = selected && selection.length === 1;
       const hidden = filterResult ? !filterResult.visibleNodeIds.has(n.id) : false;
       const occurrences = occurrenceCounts.get(n.conceptId) ?? 1;
-      return reuse(prev, next, n.id, [n, e, override, selected, single, hidden, occurrences, onPad, onResized, onRename], () => {
+      const isContainer = containerIds.has(n.id);
+      const parent = n.parentId ? nodeById.get(n.parentId) : undefined;
+      const parentAbs = parent ? absPos(parent) : undefined;
+      return reuse(prev, next, n.id, [n, e, override, selected, single, hidden, occurrences, isContainer, parentAbs?.x, parentAbs?.y, onPad, onResized, onRename], () => {
         const o = override ?? {};
         const width = o.w ?? n.w;
         const height = o.h ?? n.h;
+        const abs = { x: o.x ?? n.x, y: o.y ?? n.y };
+        // Child position is relative to the parent; roots stay absolute.
+        const position = parentAbs ? { x: abs.x - parentAbs.x, y: abs.y - parentAbs.y } : abs;
+        const grouping = e?.type === 'grouping';
         return {
           id: n.id,
           type: 'archimate' as const,
-          position: { x: o.x ?? n.x, y: o.y ?? n.y },
+          position,
+          ...(parent ? { parentId: n.parentId } : {}),
           width,
           height,
           // The size is known, so React Flow is told it. Without `measured`, every new node object
@@ -372,9 +437,10 @@ function Modeler({ project, view }: { project: Project; view: View }) {
           selected,
           hidden,
           draggable: !n.locked,
-          zIndex: e?.type === 'grouping' ? -1 : 0,
-          // Groupings stay below connections even when hovered (modeler.css).
-          className: e?.type === 'grouping' ? 'am-grouping' : undefined,
+          // Groupings sit below connections; containers stay below their own children, which are
+          // drawn after them (orderedNodes) so they layer on top. Both handled in modeler.css.
+          zIndex: grouping ? -1 : 0,
+          className: [grouping ? 'am-grouping' : '', isContainer ? 'am-container' : ''].filter(Boolean).join(' ') || undefined,
           data: {
             conceptId: n.conceptId,
             typeId: e?.type ?? 'missing',
@@ -385,6 +451,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
             occurrences,
             single,
             locked: n.locked,
+            isContainer,
             onPad,
             onResized,
             onRename,
@@ -394,7 +461,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
     });
     nodeCache.current = next;
     return out;
-  }, [view.nodes, project.elements, overrides, selectedSet, occurrenceCounts, selection.length, onPad, onResized, onRename, filterResult]);
+  }, [orderedNodes, nodeById, containerIds, project.elements, overrides, selectedSet, occurrenceCounts, selection.length, onPad, onResized, onRename, filterResult]);
 
   const edgeCache = useRef(new Map<string, Cached<ArchimateEdge>>());
   const edges: ArchimateEdge[] = useMemo(() => {
@@ -463,30 +530,150 @@ function Modeler({ project, view }: { project: Project; view: View }) {
 
   const onNodesChange = useCallback((changes: NodeChange<ArchimateNode>[]) => {
     applySelectChanges(changes as { type: string; id?: string; selected?: boolean }[], 'node');
-    const next: Record<string, { x?: number; y?: number; w?: number; h?: number }> = {};
-    for (const c of changes) {
-      if (c.type === 'position' && c.position) next[c.id] = { ...next[c.id], x: c.position.x, y: c.position.y };
-      if (c.type === 'dimensions' && c.resizing && c.dimensions) next[c.id] = { ...next[c.id], w: c.dimensions.width, h: c.dimensions.height };
-    }
-    if (Object.keys(next).length) setOverrides((o) => {
+    const posChanges = changes.filter((c): c is NodeChange<ArchimateNode> & { type: 'position'; id: string; position: Pt } => c.type === 'position' && !!c.position);
+    const dimChanges = changes.filter((c): c is NodeChange<ArchimateNode> & { type: 'dimensions'; id: string; dimensions: { width: number; height: number } } => c.type === 'dimensions' && !!c.resizing && !!c.dimensions);
+    if (!posChanges.length && !dimChanges.length) return;
+    setOverrides((o) => {
       const merged = { ...o };
-      for (const [k, v] of Object.entries(next)) merged[k] = { ...merged[k], ...v };
+      // Overrides are stored absolute, like the model. React Flow reports a child's new position
+      // relative to its parent, so convert; a moved node drags its whole nested subtree with it.
+      const absOf = (id: string) => {
+        const n = nodeById.get(id);
+        const ov = merged[id] ?? {};
+        return { x: ov.x ?? n?.x ?? 0, y: ov.y ?? n?.y ?? 0 };
+      };
+      for (const c of posChanges) {
+        const n = nodeById.get(c.id);
+        if (!n) continue;
+        const parentAbs = n.parentId ? absOf(n.parentId) : { x: 0, y: 0 };
+        const newAbs = { x: c.position.x + parentAbs.x, y: c.position.y + parentAbs.y };
+        const prev = absOf(c.id);
+        const dx = newAbs.x - prev.x;
+        const dy = newAbs.y - prev.y;
+        merged[c.id] = { ...merged[c.id], x: newAbs.x, y: newAbs.y };
+        if (dx || dy) for (const d of descendantNodeIds(view, c.id)) {
+          const p = absOf(d);
+          merged[d] = { ...merged[d], x: p.x + dx, y: p.y + dy };
+        }
+      }
+      for (const c of dimChanges) merged[c.id] = { ...merged[c.id], w: c.dimensions.width, h: c.dimensions.height };
       return merged;
     });
-  }, [applySelectChanges]);
+  }, [applySelectChanges, nodeById, view]);
 
   const onNodeDragStop = useCallback(
-    (_: unknown, __: unknown, dragged: ArchimateNode[]) => {
+    (_: unknown, grabbed: ArchimateNode | undefined, dragged: ArchimateNode[]) => {
+      // Absolute positions for every dragged node and the nested subtree it carries along.
+      const ids = new Set<string>();
+      for (const n of dragged) {
+        ids.add(n.id);
+        for (const d of descendantNodeIds(view, n.id)) ids.add(d);
+      }
       const positions: Record<string, Pt> = {};
-      for (const n of dragged) positions[n.id] = { x: Math.round(n.position.x), y: Math.round(n.position.y) };
-      commit(dragged.length > 1 ? `Move ${dragged.length} elements` : 'Move element', (p) => moveNodes(p, view.id, positions));
-      setOverrides((o) => {
-        const rest = { ...o };
-        for (const n of dragged) delete rest[n.id];
-        return rest;
+      for (const id of ids) {
+        const b = boxOf(id);
+        if (b) positions[id] = { x: Math.round(b.x), y: Math.round(b.y) };
+      }
+
+      const inBox = (p: Pt, b: { x: number; y: number; w: number; h: number }) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
+      const centreOf = (id: string) => { const b = boxOf(id)!; return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; };
+      // The whole dragged group drops onto one container: the smallest node under the grabbed node,
+      // never one of the dragged nodes themselves. Nested children ride along with their "root"
+      // (a dragged node whose parent is not also dragged), so they never re-parent on their own.
+      const draggedIds = new Set(dragged.map((n) => n.id));
+      const roots = dragged
+        .map((n) => nodeById.get(n.id))
+        .filter((n): n is View['nodes'][number] => !!n)
+        .filter((n) => !n.parentId || !draggedIds.has(n.parentId));
+      const grab = (grabbed && nodeById.get(grabbed.id)) || (roots.length === 1 ? roots[0] : undefined);
+      const target = grab
+        ? view.nodes
+            .filter((n) => !ids.has(n.id))
+            .filter((n) => inBox(centreOf(grab.id), boxOf(n.id)!))
+            .sort((a, b) => boxOf(a.id)!.w * boxOf(a.id)!.h - boxOf(b.id)!.w * boxOf(b.id)!.h)[0]
+        : undefined;
+      // ArchiMate allows a nested (box-in-box) layout to stand for a structural relationship —
+      // composition, aggregation, assignment or realization — or access, picked by what the pair
+      // permits. So nesting a component in a component is a composition, a function in a component
+      // is an assignment, and so on. Same-type always composes; groupings aggregate.
+      const nestingRelation = (parent: View['nodes'][number], child: View['nodes'][number]): RelationshipType | undefined => {
+        const parentType = project.elements[parent.conceptId]?.type;
+        const childType = project.elements[child.conceptId]?.type;
+        if (!parentType || !childType || parent.conceptId === child.conceptId) return undefined;
+        const allowed = allowedRelationships(edition, parentType, childType);
+        if (parentType === 'grouping' && allowed.includes('aggregation')) return 'aggregation';
+        return (NESTING_RELATIONSHIPS.find((r) => allowed.includes(r)) ?? undefined) as RelationshipType | undefined;
+      };
+      type Plan = { child: View['nodes'][number]; parent?: View['nodes'][number]; relType?: RelationshipType };
+      const plans: Plan[] = [];
+      for (const root of roots) {
+        const subtree = new Set<string>([root.id, ...descendantNodeIds(view, root.id)]);
+        if (target && !subtree.has(target.id) && target.id !== root.parentId) {
+          const relType = nestingRelation(target, root);
+          if (relType) {
+            plans.push({ child: root, parent: target, relType });
+            continue;
+          }
+        }
+        if (root.parentId && (!target || target.id !== root.parentId)) {
+          // Dragged clear of its container, onto empty canvas or another element → un-nest.
+          const oldParent = nodeById.get(root.parentId);
+          if (oldParent && !inBox(centreOf(root.id), boxOf(oldParent.id)!)) plans.push({ child: root });
+        }
+      }
+
+      const nests = plans.filter((p) => p.parent).length;
+      const unnests = plans.filter((p) => !p.parent).length;
+      const verb = nests ? (nests > 1 ? `Nest ${nests} elements` : 'Nest element') : unnests ? (unnests > 1 ? `Un-nest ${unnests} elements` : 'Un-nest element') : ids.size > 1 ? `Move ${ids.size} elements` : 'Move element';
+      let drewLine = false;
+      const ok = commit(verb, (p) => {
+        let q = moveNodes(p, view.id, positions);
+        const seeds = new Set<string>(ids);
+        for (const plan of plans) {
+          const child = plan.child;
+          if (plan.parent && plan.relType) {
+            const parent = plan.parent;
+            const relType = plan.relType;
+            let rel = Object.values(q.relationships).find((r) => r.type === relType && r.source === parent.conceptId && r.target === child.conceptId);
+            if (!rel) {
+              const added = addRelationship(q, { type: relType, source: parent.conceptId, target: child.conceptId });
+              q = added.project;
+              rel = added.relationship;
+            }
+            // Nesting now stands in for the relationship: drop any line drawn for it in this view.
+            const drawn = getView(q, view.id).connections.filter((con) => con.relationshipId === rel.id);
+            if (drawn.length) q = removeFromView(q, view.id, drawn.map((con) => con.id));
+            q = setNodeParent(q, view.id, child.id, parent.id);
+            seeds.add(parent.id);
+          } else {
+            const oldParentId = child.parentId;
+            q = setNodeParent(q, view.id, child.id, null);
+            const oldParent = oldParentId ? nodeById.get(oldParentId) : undefined;
+            if (oldParentId) seeds.add(oldParentId);
+            // Keep the relationship, but draw it as a connection now that nesting no longer shows it.
+            const rel = oldParent ? Object.values(q.relationships).find((r) => NESTING_RELATIONSHIPS.includes(r.type) && r.source === oldParent.conceptId && r.target === child.conceptId) : undefined;
+            if (rel && oldParent && !getView(q, view.id).connections.some((con) => con.relationshipId === rel.id)) {
+              q = addConnectionToView(q, view.id, { relationshipId: rel.id, sourceNodeId: oldParent.id, targetNodeId: child.id }).project;
+              drewLine = true;
+            }
+          }
+        }
+        return fitContainersToChildren(q, view.id, [...seeds]);
       });
+      if (ok) {
+        setOverrides((o) => {
+          const rest = { ...o };
+          for (const id of ids) delete rest[id];
+          for (const plan of plans) {
+            if (plan.parent) delete rest[plan.parent.id];
+            if (plan.child.parentId) delete rest[plan.child.parentId];
+          }
+          return rest;
+        });
+        if (drewLine) toast('Un-nested; the relationship is now drawn as a connection.', 'info', { label: 'Undo', run: undo });
+      }
     },
-    [commit, view.id],
+    [boxOf, commit, edition, nodeById, project.elements, toast, undo, view],
   );
 
   const nodeAt = (pt: Pt, exclude?: string) => {
@@ -529,6 +716,12 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       const s = boxOf(edge.source);
       const t = boxOf(edge.target);
       if (!c || !s || !t) return;
+      // Plain double-click edits the connection's label; Alt/Option+double-click adds a bendpoint.
+      if (!event.altKey) {
+        const rel = project.relationships[c.relationshipId];
+        if (rel) setEdgeLabelEdit({ relId: rel.id, x: event.clientX, y: event.clientY, value: rel.name });
+        return;
+      }
       const p = rf.screenToFlowPosition({ x: event.clientX, y: event.clientY });
       const pt = { x: Math.round(p.x), y: Math.round(p.y) };
       const center = (b: { x: number; y: number; w: number; h: number }) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
@@ -542,8 +735,24 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       }
       commit('Add bendpoint', (q) => setBendpoints(q, view.id, c.id, [...c.bendpoints.slice(0, best), pt, ...c.bendpoints.slice(best)]));
     },
-    [boxOf, commit, rf, view.connections, view.id],
+    [boxOf, commit, project.relationships, rf, view.connections, view.id],
   );
+
+  // Blur is the single commit point for the inline label editor. Enter blurs to commit; Escape
+  // sets this flag then blurs, so the same blur handler discards the edit instead of saving it.
+  const edgeLabelCancel = useRef(false);
+  const commitEdgeLabel = () => {
+    if (edgeLabelCancel.current) {
+      edgeLabelCancel.current = false;
+      setEdgeLabelEdit(null);
+      return;
+    }
+    if (!edgeLabelEdit) return;
+    const current = project.relationships[edgeLabelEdit.relId]?.name ?? '';
+    const name = edgeLabelEdit.value.trim();
+    if (name !== current) commit('Rename relationship', (p) => updateRelationship(p, edgeLabelEdit.relId, { name }));
+    setEdgeLabelEdit(null);
+  };
 
   // ── Drag and drop from palette ────────────────────────────────────────────
   const onDrop = (e: DragEvent) => {
@@ -798,6 +1007,9 @@ function Modeler({ project, view }: { project: Project; view: View }) {
         <button type="button" className="btn btn--sm btn--icon" aria-label="Export" aria-haspopup="menu" aria-expanded={menu?.kind === 'export'} title="Export the view (SVG, PNG) or the model for Archi" onClick={(e) => setMenu({ kind: 'export', x: e.clientX, y: e.clientY + 12 })}>
           <Download size={16} />
         </button>
+        <button type="button" className="btn btn--sm btn--icon" aria-label="Canvas gestures" aria-haspopup="menu" aria-expanded={menu?.kind === 'gestures'} title="Canvas gestures: connect, nest, label, resize" onClick={(e) => setMenu({ kind: 'gestures', x: e.clientX, y: e.clientY + 12 })}>
+          <CircleHelp size={16} />
+        </button>
         <span className="toolbar-spacer" />
         <label className="visually-hidden" htmlFor="guidance">
           Guidance mode
@@ -932,11 +1144,39 @@ function Modeler({ project, view }: { project: Project; view: View }) {
               )}
               <Controls showInteractive={false} />
             </ReactFlow>
+            {edgeLabelEdit && (
+              <input
+                autoFocus
+                className="am-edge-label-input nodrag nopan"
+                style={{ left: edgeLabelEdit.x, top: edgeLabelEdit.y }}
+                value={edgeLabelEdit.value}
+                placeholder="Label…"
+                aria-label="Connection label"
+                onChange={(e) => setEdgeLabelEdit((s) => (s ? { ...s, value: e.target.value } : s))}
+                onBlur={commitEdgeLabel}
+                onKeyDown={(e) => {
+                  e.stopPropagation();
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.currentTarget.blur();
+                  } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    edgeLabelCancel.current = true;
+                    e.currentTarget.blur();
+                  }
+                }}
+              />
+            )}
             {view.nodes.length === 0 && (
               <div className="canvas-empty">
                 <h3>This view is empty</h3>
                 <p>Drag a construct from the palette, or reuse an element from the Model tab.</p>
-                {guided && <p className="hint">Tip: after adding an element, use its Add or Connect from buttons for valid next steps.</p>}
+                {guided && (
+                  <p className="hint">
+                    Tip: after adding an element, use its Add or Connect from buttons for valid next steps. Drag one construct
+                    onto another to nest it, and double-click a connection to label it. The <strong>?</strong> button lists every gesture.
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -977,6 +1217,28 @@ function Modeler({ project, view }: { project: Project; view: View }) {
           }}
           onClose={() => setMenu(null)}
         />
+      )}
+      {menu?.kind === 'gestures' && (
+        <PopoverMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} label="Canvas gestures" width={360}>
+          <dl className="gesture-list">
+            {(
+              [
+                ['Connect', 'Drag from a blue handle on an element to another element, or to empty canvas to add a related one.'],
+                ['Nest', 'Drag a construct onto another to place it inside. This records the structural relationship the pair allows — composition, aggregation, assignment or realization.'],
+                ['Un-nest', 'Drag a nested construct out. The relationship stays and is drawn as a connection line.'],
+                ['Label a connection', 'Double-click the connection and type; Enter saves, Esc cancels.'],
+                ['Bendpoint', '⌥/Alt+double-click a connection to add one; drag it to move, double-click it to remove.'],
+                ['Rename element', 'Double-click the element and type.'],
+                ['Resize', 'Drag an element’s edge. A container grows to fit its children and can be enlarged for more room.'],
+              ] as const
+            ).map(([term, desc]) => (
+              <div key={term} className="gesture-list__row">
+                <dt>{term}</dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+        </PopoverMenu>
       )}
       {menu?.kind === 'arrange' && (
         <PopoverMenu x={menu.x} y={menu.y} onClose={() => setMenu(null)} label="Arrange view" width={320}>
