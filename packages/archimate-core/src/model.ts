@@ -97,6 +97,12 @@ export const ViewNodeSchema = z.object({
   /** Representation variant id from the notation registry. */
   variant: z.enum(['box', 'icon']).default('box'),
   locked: z.boolean().default(false),
+  /**
+   * Occurrence id of the node this one is nested inside, in the same view. Visual containment
+   * only; the matching semantic relationship (composition/aggregation) lives in the model. The
+   * node's x/y stay absolute to the view, as for every other node.
+   */
+  parentId: z.string().optional(),
 });
 export type ViewNode = z.infer<typeof ViewNodeSchema>;
 

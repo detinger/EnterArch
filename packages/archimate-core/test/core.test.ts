@@ -9,13 +9,19 @@ import {
   addRelationship,
   canUndo,
   commit,
+  CONTAINER_HEADER,
+  CONTAINER_PAD,
   createProject,
   deleteFromModel,
   deleteImpact,
+  descendantNodeIds,
+  fitContainersToChildren,
   initHistory,
+  moveNodes,
   parseProject,
   redo,
   removeFromView,
+  setNodeParent,
   snapshotHash,
   undo,
   type Project,
@@ -77,6 +83,34 @@ describe('model operations', () => {
   it('rejects connections whose endpoints do not show the relationship ends', () => {
     const { p, viewId } = sample();
     expect(() => addConnectionToView(p, viewId, { relationshipId: 'r1', sourceNodeId: 'n2', targetNodeId: 'n1' })).toThrow();
+  });
+
+  it('nests and un-nests view nodes without cycles', () => {
+    const { p, viewId } = sample();
+    const nested = setNodeParent(p, viewId, 'n2', 'n1');
+    expect(nested.views[0].nodes.find((n) => n.id === 'n2')?.parentId).toBe('n1');
+    expect(descendantNodeIds(nested.views[0], 'n1')).toEqual(['n2']);
+
+    // A node cannot be nested inside itself or one of its own descendants.
+    expect(() => setNodeParent(nested, viewId, 'n2', 'n2')).toThrow();
+    expect(() => setNodeParent(nested, viewId, 'n1', 'n2')).toThrow();
+
+    // Un-nesting drops the key entirely rather than leaving it undefined.
+    const flat = setNodeParent(nested, viewId, 'n2', null);
+    expect(Object.hasOwn(flat.views[0].nodes.find((n) => n.id === 'n2')!, 'parentId')).toBe(false);
+  });
+
+  it('fits a container to wrap its children with padding and a header band', () => {
+    const { p, viewId } = sample();
+    // n1 at (0,0,120,55); place n2 at (200,120,120,55) and nest it under n1.
+    let next = moveNodes(p, viewId, { n2: { x: 200, y: 120 } });
+    next = setNodeParent(next, viewId, 'n2', 'n1');
+    const fitted = fitContainersToChildren(next, viewId, ['n2']);
+    const parent = fitted.views[0].nodes.find((n) => n.id === 'n1')!;
+    // Wraps the single child (200,120)-(320,175) with pad around and a header on top.
+    expect(parent).toMatchObject({ x: 200 - CONTAINER_PAD, y: 120 - CONTAINER_HEADER, w: 120 + CONTAINER_PAD * 2, h: 55 + CONTAINER_HEADER + CONTAINER_PAD });
+    // Nodes without children are untouched.
+    expect(fitted.views[0].nodes.find((n) => n.id === 'n2')).toMatchObject({ x: 200, y: 120, w: 120, h: 55 });
   });
 });
 

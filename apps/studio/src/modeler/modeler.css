@@ -127,9 +127,13 @@
 .react-flow__handle.am-handle--bottom { bottom: -14px; }
 .react-flow__node:hover .am-handle, .react-flow__node.selected .am-handle, .am-rf-node.is-selected .am-handle { opacity: 1; }
 /* Connections are drawn above elements (z-index 1). The element under the pointer, or selected,
-   comes above them so its connect handle and resize handles stay reachable. Not groupings: they
-   would cover the elements inside them. */
-.react-flow__node:not(.am-grouping):hover, .react-flow__node.selected:not(.am-grouping) { z-index: 2 !important; }
+   comes above them so its connect handle and resize handles stay reachable. Not groupings or
+   containers: raising them would cover the elements nested inside them. */
+.react-flow__node:not(.am-grouping):not(.am-container):hover, .react-flow__node.selected:not(.am-grouping):not(.am-container) { z-index: 2 !important; }
+/* A container holds nested children; keep it under them (children follow it in the DOM). Its body
+   stays see-through so the nested elements read clearly, with only the header band and outline. */
+.react-flow__node.am-container { z-index: 0 !important; }
+.am-rf-node--container .am-outline { fill-opacity: 0.35; }
 .react-flow__node:focus-visible { outline: none; }
 .react-flow__node:focus-visible .am-rf-node { outline: 2px solid var(--canvas-focus); outline-offset: 3px; }
 .am-context-pad { display: flex; gap: 4px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
