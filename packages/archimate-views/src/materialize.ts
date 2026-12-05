@@ -38,6 +38,8 @@ export function materializeView(
     nodes,
     connections,
     ...(def.catalogueId ? { viewpoint: def.catalogueId } : {}),
+    // Freeze the domain-band backdrop onto the view so it survives "Create editable view".
+    ...(layout.bands.length ? { bands: layout.bands } : {}),
   };
   const routes = routeViewConnections(project, draft, 'reset');
   const view: View = { ...draft, connections: connections.map((c) => (routes[c.id] ? { ...c, bendpoints: routes[c.id] } : c)) };

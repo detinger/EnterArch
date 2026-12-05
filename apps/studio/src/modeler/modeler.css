@@ -99,7 +99,9 @@
 /* React Flow nodes and edges: interaction adornments stay outside the notation. */
 .am-rf-node { position: relative; }
 .am-rf-node > svg { display: block; overflow: visible; }
-.am-rf-node.is-selected { outline: 2px solid var(--canvas-selection); outline-offset: 3px; border-radius: 2px; }
+/* Selection hugs the construct's real outline (drawn by the node, not a rectangular box outline). */
+.am-selection-outline { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.am-selection-outline > * { fill: none; stroke: var(--canvas-selection); stroke-width: 2; }
 .am-cue-compatible { outline: 2px dashed var(--success); outline-offset: 4px; }
 .am-cue-incompatible { opacity: 0.45; }
 .am-cue {
@@ -123,9 +125,18 @@
 .react-flow__node:focus-visible { outline: none; }
 .react-flow__node:focus-visible .am-rf-node { outline: 2px solid var(--canvas-focus); outline-offset: 3px; }
 .am-context-pad { display: flex; gap: 4px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.am-rename-input {
+  position: absolute; left: 6px; right: 6px; top: 50%; transform: translateY(-50%); z-index: 3;
+  padding: 2px 4px; border: 1px solid var(--canvas-selection); border-radius: 2px;
+  background: var(--bg-elevated); color: var(--text); font: inherit; font-size: 12px; text-align: center;
+}
 .am-bendpoint { fill: var(--bg-elevated); stroke: var(--canvas-selection); stroke-width: 2; cursor: move; }
-.am-resize-handle { width: 8px !important; height: 8px !important; border-radius: 2px; background: var(--bg-elevated) !important; border: 1.5px solid var(--canvas-selection) !important; }
+/* No visible resize indicators: grab the outline itself. Corner controls give diagonal resize,
+   the edge controls horizontal/vertical; both are invisible with a widened hit area for the cursor. */
+.am-resize-handle { width: 14px !important; height: 14px !important; border: none !important; background: transparent !important; }
 .am-resize-line { border-color: transparent !important; }
+.am-resize-line.left, .am-resize-line.right { width: 7px !important; }
+.am-resize-line.top, .am-resize-line.bottom { height: 7px !important; }
 .react-flow__edge.selected .am-rel-label, .react-flow__edge:hover .am-line { stroke-width: 1.5; }
 .react-flow__controls { box-shadow: var(--shadow-sm); }
 .react-flow__controls-button { background: var(--bg-elevated); border-bottom-color: var(--border); color: var(--text); fill: var(--text); }

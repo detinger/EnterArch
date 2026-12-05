@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { Funnel, Maximize, Minus, Plus } from 'lucide-react';
 import { getEdition, isEditionSupported, type DomainId, type Project, type RelationshipTypeId, type View } from '@enterarch/archimate-core';
 import type { NotationTheme } from '@enterarch/archimate-notation';
-import { ViewDiagram, buildScene, type OverlayMark, type Scene } from '@enterarch/archimate-renderer';
+import { BandUnderlay, ViewDiagram, buildScene, type OverlayMark, type Scene } from '@enterarch/archimate-renderer';
 import { applyViewFilter } from '@enterarch/archimate-views';
 import { domainName, elementDomain, safeTypeLabel } from '../model-index.ts';
 
@@ -230,7 +230,6 @@ export function Canvas(props: {
   const hiddenByEndpoint = filterResult.hiddenConnections.length - hiddenByType;
 
   const zoomPercent = Math.round(viewport.zoom * 100);
-  const gridSize = 16 * viewport.zoom;
 
   return (
     <div className="vw-canvas-wrap">
@@ -323,7 +322,6 @@ export function Canvas(props: {
         }}
         onClick={() => props.onSelect(null)}
         onKeyDown={onKeyDown}
-        style={{ backgroundSize: `${gridSize}px ${gridSize}px`, backgroundPosition: `${viewport.x - b.x * viewport.zoom}px ${viewport.y - b.y * viewport.zoom}px` }}
       >
         <div className="vw-stage" style={{ width: b.w * viewport.zoom, height: b.h * viewport.zoom, transform: `translate(${viewport.x}px, ${viewport.y}px)` }}>
           <ViewDiagram
@@ -336,6 +334,8 @@ export function Canvas(props: {
             dimUnhighlighted={props.overlay !== undefined}
             onSelectConcept={(id) => props.onSelect(id)}
             className="vw-diagram"
+            underlay={view.bands && view.bands.length > 0 ? <BandUnderlay bands={view.bands} /> : undefined}
+            extendBounds={view.bands?.map((band) => band.box)}
           />
         </div>
         {view.nodes.length === 0 && <p className="vw-canvas__empty">This view is empty.</p>}

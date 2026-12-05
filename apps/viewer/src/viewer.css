@@ -201,7 +201,6 @@
   min-height: 0;
   overflow: hidden;
   background-color: var(--canvas-bg);
-  background-image: radial-gradient(var(--canvas-grid-dot) 1px, transparent 1.2px);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -373,5 +372,4 @@
   body { overflow: visible; }
   .vw-skip, .vw-index, .vw-tabs, .vw-toolbar__group, .vw-filters, .vw-header__actions { display: none !important; }
   .vw-body { grid-template-columns: minmax(0, 1fr); }
-  .vw-canvas { background-image: none; }
 }

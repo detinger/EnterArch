@@ -55,6 +55,27 @@ function outlinePath(kind: string, x: number, y: number, w: number, hh: number):
   }
 }
 
+/**
+ * Silhouette of an element's outline, expanded outward by `pad` px. Pure geometry for the
+ * surface to draw selection/focus adornments that hug the real shape (STYLE.md 8) — it carries
+ * no stroke or fill. Junctions return a circle; icon-variant and other types return a path.
+ */
+export function elementSilhouette(
+  typeId: string,
+  w: number,
+  hh: number,
+  opts?: { variant?: 'box' | 'icon'; pad?: number },
+): { circle: { cx: number; cy: number; r: number } } | { path: string } {
+  const pad = opts?.pad ?? 3;
+  const rec = ELEMENT_NOTATION_4[typeId];
+  if (rec?.outline === 'junction') {
+    return { circle: { cx: w / 2, cy: hh / 2, r: Math.min(w, hh) / 2 + pad } };
+  }
+  // object/product/grouping/unknown share the plain rectangle; icon variant hugs its bounding box.
+  const kind = opts?.variant === 'icon' ? 'rect' : rec?.outline ?? 'rect';
+  return { path: outlinePath(kind, -pad, -pad, w + pad * 2, hh + pad * 2) };
+}
+
 function labelLines(label: string, x: number, y: number, w: number, hh: number, theme: NotationTheme, opts: { align: 'middle' | 'start'; top: number; margin: number }): SvgNode | null {
   const maxLines = Math.max(1, Math.floor((hh - opts.top - 4) / LABEL_LINE_HEIGHT) + 1);
   const lines = wrapText(label, w - opts.margin * 2, maxLines);

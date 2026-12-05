@@ -109,6 +109,20 @@ export const ViewConnectionSchema = z.object({
 });
 export type ViewConnection = z.infer<typeof ViewConnectionSchema>;
 
+/**
+ * Domain-band backdrop baked into a view when it is created from a domain-bands generated view
+ * (EnterArch projection, not ArchiMate notation). A frozen snapshot: it is not re-laid-out when
+ * the view is edited, and the Modeler can show or hide it.
+ */
+export const ViewBandSchema = z.object({
+  domain: DomainIdSchema,
+  name: z.string().max(300),
+  box: z.object({ x: z.number(), y: z.number(), w: z.number(), h: z.number() }),
+  count: z.number().int().nonnegative().default(0),
+  collapsed: z.boolean().default(false),
+});
+export type ViewBand = z.infer<typeof ViewBandSchema>;
+
 export const ViewSchema = z.object({
   id: z.string().min(1),
   name: z.string().max(300),
@@ -118,6 +132,8 @@ export const ViewSchema = z.object({
   documentation: z.string().max(100_000).default(''),
   nodes: z.array(ViewNodeSchema).default([]),
   connections: z.array(ViewConnectionSchema).default([]),
+  /** Domain-band backdrop (domain-bands generated views only); absent for hand-drawn views. */
+  bands: z.array(ViewBandSchema).optional(),
 });
 export type View = z.infer<typeof ViewSchema>;
 

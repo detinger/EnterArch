@@ -87,5 +87,7 @@ export function buildScene(project: Project, view: View): Scene {
       targetMultiplicity: rel.targetMultiplicity,
     });
   }
-  return { viewId: view.id, nodes: drawOrder(nodes), connections, bounds: boundsOf(nodes.map((n) => n.box)) };
+  // The domain-band backdrop can reach past the elements (header row, padding), so the view box includes it.
+  const boxes = [...nodes.map((n) => n.box), ...(view.bands?.map((band) => band.box) ?? [])];
+  return { viewId: view.id, nodes: drawOrder(nodes), connections, bounds: boundsOf(boxes) };
 }

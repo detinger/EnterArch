@@ -1,9 +1,9 @@
-import { memo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { memo, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Handle, NodeResizer, NodeToolbar, Position, useInternalNode, useReactFlow, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react';
 import { CircleHelp, Link, Plus, Unlink } from 'lucide-react';
 import { JUNCTION_TYPE, typeLabel, type DomainId, type RelationshipType } from '@enterarch/archimate-core';
 import { allowedRelationships } from '@enterarch/archimate-rules';
-import { ElementSymbol, relationshipPrimitive, routeConnection, toReact, type Pt } from '@enterarch/archimate-renderer';
+import { ElementSymbol, elementSilhouette, relationshipPrimitive, routeConnection, toReact, type Pt } from '@enterarch/archimate-renderer';
 import { useStudio } from '../state/store.ts';
 import { useNotationTheme } from '../lib/util.ts';
 
@@ -19,6 +19,7 @@ export type ArchimateNodeData = {
   locked: boolean;
   onPad?: (action: 'add' | 'connect-from' | 'connect-to' | 'explain', occurrenceId: string) => void;
   onResized?: (occurrenceId: string, box: { x: number; y: number; w: number; h: number }) => void;
+  onRename?: (conceptId: string, name: string) => void;
 };
 export type ArchimateNode = Node<ArchimateNodeData, 'archimate'>;
 
@@ -54,11 +55,72 @@ export const ArchimateNodeView = memo(function ArchimateNodeView({ id, data, sel
   }
   const isJunction = data.typeId === JUNCTION_TYPE;
   const label = `${data.label || 'Unnamed'}, ${isJunction ? `${data.junctionType ?? 'and'} junction` : typeLabel(edition, data.typeId)}`;
+
+  // Double-click the element to rename it inline (STYLE.md 8); junctions and missing elements have no name.
+  const canRename = !!data.onRename && !data.locked && !isJunction && data.typeId !== 'missing';
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (editing) inputRef.current?.select();
+  }, [editing]);
+  const startEdit = () => {
+    if (!canRename) return;
+    setDraft(data.label);
+    setEditing(true);
+  };
+  const commitEdit = () => {
+    setEditing(false);
+    const name = draft.trim();
+    if (name && name !== data.label) data.onRename?.(data.conceptId, name);
+  };
+
   return (
-    <div className={`am-rf-node${selected ? ' is-selected' : ''}${cue ? ` am-cue-${cue}` : ''}`} style={{ width: w, height: h }} aria-label={label} title={label}>
+    <div
+      className={`am-rf-node${selected ? ' is-selected' : ''}${cue ? ` am-cue-${cue}` : ''}`}
+      style={{ width: w, height: h }}
+      aria-label={label}
+      title={label}
+      onDoubleClick={(e) => {
+        if (!canRename) return;
+        e.stopPropagation();
+        startEdit();
+      }}
+    >
+      {editing && (
+        <input
+          ref={inputRef}
+          autoFocus
+          className="am-rename-input nodrag nopan"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commitEdit}
+          onPointerDown={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => {
+            e.stopPropagation();
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitEdit();
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              setEditing(false);
+            }
+          }}
+        />
+      )}
       <NodeResizer isVisible={selected && data.single && !data.locked} minWidth={isJunction ? 10 : 40} minHeight={isJunction ? 10 : 28} keepAspectRatio={isJunction}
         onResizeEnd={(_, p) => data.onResized?.(id, { x: p.x, y: p.y, w: p.width, h: p.height })} lineClassName="am-resize-line" handleClassName="am-resize-handle" />
       <ElementSymbol typeId={data.typeId} label={data.label} w={w} h={h} theme={theme} variant={data.variant} domainContext={data.domainContext} junctionType={data.junctionType} />
+      {selected && !editing && (() => {
+        const sil = elementSilhouette(data.typeId, w, h, { variant: data.variant, pad: 0 });
+        // Same viewBox as ElementSymbol so the outline maps 1:1 onto the drawn shape.
+        return (
+          <svg className="am-selection-outline" width={w} height={h} viewBox={`-1 -1 ${w + 2} ${h + 2}`} overflow="visible" aria-hidden="true" focusable="false">
+            {'circle' in sil ? <circle cx={sil.circle.cx} cy={sil.circle.cy} r={sil.circle.r} /> : <path d={sil.path} />}
+          </svg>
+        );
+      })()}
       {data.occurrences > 1 && (
         <span className="am-occ-badge" title={`This element appears ${data.occurrences} times in this view`}>
           ×{data.occurrences}

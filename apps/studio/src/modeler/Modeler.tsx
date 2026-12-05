@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import {
   Background,
   BackgroundVariant,
+  ConnectionLineType,
   ConnectionMode,
   Controls,
   ReactFlow,
   ReactFlowProvider,
+  ViewportPortal,
   useNodesInitialized,
   useReactFlow,
   useStore,
@@ -19,6 +21,7 @@ import {
   CircleCheck,
   Download,
   Grid3x3,
+  Grip,
   LayoutTemplate,
   ChevronDown,
   Funnel,
@@ -29,6 +32,7 @@ import {
   PanelRightOpen,
   Plus,
   Redo2,
+  Rows3,
   Trash2,
   TriangleAlert,
   Undo2,
@@ -36,6 +40,8 @@ import {
 } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import {
+  DEFAULT_NODE_SIZE,
+  JUNCTION_NODE_SIZE,
   JUNCTION_TYPE,
   addConnectionToView,
   addElement,
@@ -51,13 +57,14 @@ import {
   setBendpoints,
   setConnectionRoutes,
   typeLabel,
+  updateElement,
   updateNode,
   updateRelationship,
   type Project,
   type RelationshipType,
   type View,
 } from '@enterarch/archimate-core';
-import { MarkerDefs, useMarkerPrefix, type Pt } from '@enterarch/archimate-renderer';
+import { BandUnderlay, MarkerDefs, useMarkerPrefix, type Pt } from '@enterarch/archimate-renderer';
 import { countBySeverity, validateProject, type Repair } from '@enterarch/archimate-rules';
 import { LAYOUT_CONVENTIONS, ROUTE_MAX_NODES, applyViewFilter, blockedViewConnections, layoutView, routeViewConnections, snap as snapValue, type ViewFilter } from '@enterarch/archimate-views';
 import { FilterBar } from './FilterBar.tsx';
@@ -139,6 +146,8 @@ function Modeler({ project, view }: { project: Project; view: View }) {
     setInspectorOpen(true);
   }, [setInspectorOpen]);
   const [snapOn, setSnapOn] = useState(true);
+  const [bandsOn, setBandsOn] = useState(true);
+  const [grid, setGrid] = useState<'full' | 'light' | 'off'>('full');
   const [overrides, setOverrides] = useState<Record<string, { x?: number; y?: number; w?: number; h?: number }>>({});
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [deleteIds, setDeleteIds] = useState<string[] | null>(null);
@@ -295,7 +304,21 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const updateNodeInternals = useUpdateNodeInternals();
   const onResized = useCallback(
     (occId: string, b: { x: number; y: number; w: number; h: number }) => {
-      commit('Resize', (p) => updateNode(p, view.id, occId, { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }));
+      const node = view.nodes.find((n) => n.id === occId);
+      const isJunction = node && project.elements[node.conceptId]?.type === JUNCTION_TYPE;
+      const def = isJunction ? JUNCTION_NODE_SIZE : DEFAULT_NODE_SIZE;
+      const min = isJunction ? { w: 10, h: 10 } : { w: 40, h: 28 };
+      // Magnetise back to the standard size when released near it OR when crushed down to the minimum
+      // ("shrink it tiny to reset"); otherwise grid-align the size (snap on) so element centres land on
+      // the grid and connections can run perfectly straight.
+      const MAGNET = 12;
+      const fit = (v: number, target: number, lo: number) =>
+        v <= lo + MAGNET || Math.abs(v - target) <= MAGNET ? target : snapOn ? snapValue(v) : Math.round(v);
+      const w = fit(b.w, def.w, min.w);
+      const h = fit(b.h, def.h, min.h);
+      const x = snapOn ? snapValue(b.x) : Math.round(b.x);
+      const y = snapOn ? snapValue(b.y) : Math.round(b.y);
+      commit('Resize', (p) => updateNode(p, view.id, occId, { x, y, w, h }));
       setOverrides((o) => {
         const { [occId]: _drop, ...rest } = o; // eslint-disable-line @typescript-eslint/no-unused-vars
         return rest;
@@ -303,10 +326,12 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       // `measured` already holds the new size, so React Flow would keep the old handle positions.
       updateNodeInternals(occId);
     },
-    [commit, view.id, updateNodeInternals],
+    [commit, view.id, view.nodes, project.elements, snapOn, updateNodeInternals],
   );
 
   const onBendpoints = useCallback((conId: string, pts: Pt[]) => commit('Edit bendpoints', (p) => setBendpoints(p, view.id, conId, pts)), [commit, view.id]);
+
+  const onRename = useCallback((conceptId: string, name: string) => commit('Rename element', (p) => updateElement(p, conceptId, { name })), [commit]);
 
   // ── View filter (canvas only; the view and model are unchanged) ──────────
   const [filter, setFilter] = useState<ViewFilter | null>(null);
@@ -329,7 +354,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       const single = selected && selection.length === 1;
       const hidden = filterResult ? !filterResult.visibleNodeIds.has(n.id) : false;
       const occurrences = occurrenceCounts.get(n.conceptId) ?? 1;
-      return reuse(prev, next, n.id, [n, e, override, selected, single, hidden, occurrences, onPad, onResized], () => {
+      return reuse(prev, next, n.id, [n, e, override, selected, single, hidden, occurrences, onPad, onResized, onRename], () => {
         const o = override ?? {};
         const width = o.w ?? n.w;
         const height = o.h ?? n.h;
@@ -362,13 +387,14 @@ function Modeler({ project, view }: { project: Project; view: View }) {
             locked: n.locked,
             onPad,
             onResized,
+            onRename,
           },
         };
       });
     });
     nodeCache.current = next;
     return out;
-  }, [view.nodes, project.elements, overrides, selectedSet, occurrenceCounts, selection.length, onPad, onResized, filterResult]);
+  }, [view.nodes, project.elements, overrides, selectedSet, occurrenceCounts, selection.length, onPad, onResized, onRename, filterResult]);
 
   const edgeCache = useRef(new Map<string, Cached<ArchimateEdge>>());
   const edges: ArchimateEdge[] = useMemo(() => {
@@ -633,6 +659,10 @@ function Modeler({ project, view }: { project: Project; view: View }) {
       rf.fitView({ padding: 0.15, maxZoom: 1 });
     } else if (!mod && k.toLowerCase() === 'g') {
       setSnapOn((s) => !s);
+    } else if (!mod && k.toLowerCase() === 'b' && view.bands?.length) {
+      setBandsOn((b) => !b);
+    } else if (!mod && k.toLowerCase() === 'd') {
+      setGrid((g) => (g === 'full' ? 'light' : g === 'light' ? 'off' : 'full'));
     } else if (!mod && k.toLowerCase() === 'l') {
       arrange();
     } else if (!mod && k.toLowerCase() === 'p') {
@@ -717,6 +747,22 @@ function Modeler({ project, view }: { project: Project; view: View }) {
         <button type="button" className="btn btn--icon btn--sm" aria-pressed={snapOn} onClick={() => setSnapOn((s) => !s)} aria-label="Snap to grid" title="Snap to 16px grid (G)">
           <Grid3x3 size={16} />
         </button>
+        <button
+          type="button"
+          className="btn btn--icon btn--sm"
+          aria-pressed={grid !== 'off'}
+          onClick={() => setGrid((g) => (g === 'full' ? 'light' : g === 'light' ? 'off' : 'full'))}
+          aria-label={`Canvas dots: ${grid}`}
+          title={`Canvas dots: ${grid} — click for ${grid === 'full' ? 'light' : grid === 'light' ? 'no' : 'full'} dots (D)`}
+          style={grid === 'off' ? { opacity: 0.5 } : undefined}
+        >
+          <Grip size={16} />
+        </button>
+        {view.bands && view.bands.length > 0 && (
+          <button type="button" className="btn btn--icon btn--sm" aria-pressed={bandsOn} onClick={() => setBandsOn((b) => !b)} aria-label={bandsOn ? 'Hide domain bands' : 'Show domain bands'} title={`${bandsOn ? 'Hide' : 'Show'} domain bands (B)`}>
+            <Rows3 size={16} />
+          </button>
+        )}
         <div className="btn-split">
           <button type="button" className="btn btn--sm btn--icon" onClick={() => arrange()} aria-label="Arrange view" title="Arrange view in domain bands (L)">
             <LayoutTemplate size={16} />
@@ -861,6 +907,7 @@ function Modeler({ project, view }: { project: Project; view: View }) {
               onConnectEnd={onConnectEnd}
               onEdgeDoubleClick={onEdgeDoubleClick}
               connectionMode={ConnectionMode.Strict}
+              connectionLineType={ConnectionLineType.Straight}
               elevateNodesOnSelect={false}
               snapToGrid={snapOn}
               snapGrid={[16, 16]}
@@ -875,7 +922,14 @@ function Modeler({ project, view }: { project: Project; view: View }) {
               proOptions={{ hideAttribution: true }}
               colorMode={theme.id === 'dark' ? 'dark' : 'light'}
             >
-              <Background variant={BackgroundVariant.Dots} gap={16} size={1} color="var(--canvas-grid-dot)" />
+              {grid !== 'off' && <Background variant={BackgroundVariant.Dots} gap={16} size={1} color="var(--canvas-grid-dot)" style={grid === 'light' ? { opacity: 0.4 } : undefined} />}
+              {bandsOn && view.bands && view.bands.length > 0 && (
+                <ViewportPortal>
+                  <svg className="am-bands-underlay" style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none', zIndex: -2 }}>
+                    <BandUnderlay bands={view.bands} />
+                  </svg>
+                </ViewportPortal>
+              )}
               <Controls showInteractive={false} />
             </ReactFlow>
             {view.nodes.length === 0 && (
