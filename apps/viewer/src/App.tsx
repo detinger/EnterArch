@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Activity, Grid3x3, Network, Table2 } from 'lucide-react';
+import { Activity, Grid3x3, Network, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Table2 } from 'lucide-react';
 import { NOTATION_THEMES } from '@enterarch/archimate-notation';
 import { applyTheme, type ThemePreference } from '@enterarch/ui';
 import type { LicenseNotice, PublishBundle } from '@enterarch/publisher/read';
@@ -59,6 +59,8 @@ export function App({ bundle, notices, initialTheme }: { bundle: PublishBundle; 
   const [filters, setFilters] = useState<Filters>({ domains: [], relationshipTypes: [] });
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const [noticesOpen, setNoticesOpen] = useState(false);
+  const [leftOpen, setLeftOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(true);
   const searchRef = useRef<HTMLInputElement>(null);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ diagram: null, matrix: null, relationships: null, runs: null });
 
@@ -115,7 +117,7 @@ export function App({ bundle, notices, initialTheme }: { bundle: PublishBundle; 
       </a>
       <Header bundle={bundle} themePreference={theme.preference} onThemeChange={theme.change} onOpenNotices={() => setNoticesOpen(true)} />
       <PrereleaseNotice prerelease={bundle.prerelease} />
-      <div className="vw-body">
+      <div className={`vw-body${leftOpen ? '' : ' is-left-collapsed'}${rightOpen ? '' : ' is-right-collapsed'}`}>
         <IndexPanel
           project={project}
           index={index}
@@ -126,8 +128,19 @@ export function App({ bundle, notices, initialTheme }: { bundle: PublishBundle; 
           onPick={reveal}
         />
         <main id="vw-main" className="vw-main" tabIndex={-1}>
-          <div className="tabs vw-tabs" role="tablist" aria-label="Exploration">
-            {TABS.map(({ id, label, Icon }) => (
+          <div className="vw-toolbar">
+            <button
+              type="button"
+              className="vw-pane-toggle"
+              aria-label={leftOpen ? 'Hide the index panel' : 'Show the index panel'}
+              aria-expanded={leftOpen}
+              title={leftOpen ? 'Hide index' : 'Show index'}
+              onClick={() => setLeftOpen((o) => !o)}
+            >
+              {leftOpen ? <PanelLeftClose size={16} aria-hidden="true" /> : <PanelLeftOpen size={16} aria-hidden="true" />}
+            </button>
+            <div className="tabs vw-tabs" role="tablist" aria-label="Exploration">
+              {TABS.map(({ id, label, Icon }) => (
               <button
                 key={id}
                 ref={(el) => {
@@ -147,6 +160,17 @@ export function App({ bundle, notices, initialTheme }: { bundle: PublishBundle; 
                 {label}
               </button>
             ))}
+            </div>
+            <button
+              type="button"
+              className="vw-pane-toggle vw-pane-toggle--right"
+              aria-label={rightOpen ? 'Hide the details panel' : 'Show the details panel'}
+              aria-expanded={rightOpen}
+              title={rightOpen ? 'Hide details' : 'Show details'}
+              onClick={() => setRightOpen((o) => !o)}
+            >
+              {rightOpen ? <PanelRightClose size={16} aria-hidden="true" /> : <PanelRightOpen size={16} aria-hidden="true" />}
+            </button>
           </div>
           <div id={`vw-panel-${tab}`} role="tabpanel" aria-labelledby={`vw-tab-${tab}`} className="vw-panel">
             {tab === 'diagram' ? (

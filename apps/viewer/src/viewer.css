@@ -105,11 +105,25 @@
 
 /* ---- Body grid ---- */
 .vw-body {
+  --vw-left: 260px;
+  --vw-right: 360px;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 360px;
+  grid-template-columns: var(--vw-left) minmax(0, 1fr) var(--vw-right);
   min-height: 0;
   min-width: 0;
 }
+/* Collapsible side panels (wide layout only; narrow layout stacks and keeps them visible). */
+@media (min-width: 821px) {
+  .vw-body.is-left-collapsed { --vw-left: 0px; }
+  .vw-body.is-right-collapsed { --vw-right: 0px; }
+  .vw-body.is-left-collapsed .vw-index { overflow: hidden; border-right: 0; }
+  .vw-body.is-right-collapsed .vw-details { overflow: hidden; border-left: 0; }
+}
+.vw-toolbar { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); }
+.vw-toolbar .vw-tabs { flex: 1; min-width: 0; overflow-x: auto; border-bottom: 0; }
+.vw-pane-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; flex: none; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
+.vw-pane-toggle:hover { background: var(--bg-hover); color: var(--text); }
+@media (max-width: 820px) { .vw-pane-toggle { display: none; } }
 .vw-index,
 .vw-details {
   min-height: 0;
@@ -355,7 +369,7 @@
 
 /* ---- Responsive (STYLE.md 5) ---- */
 @media (max-width: 1100px) {
-  .vw-body { grid-template-columns: 220px minmax(0, 1fr) 300px; }
+  .vw-body { --vw-left: 220px; --vw-right: 300px; }
 }
 @media (max-width: 820px) {
   .vw-wordmark, .vw-hide-narrow { display: none; }
@@ -372,6 +386,6 @@
 /* ---- Print: diagram and details only ---- */
 @media print {
   body { overflow: visible; }
-  .vw-skip, .vw-index, .vw-tabs, .vw-toolbar__group, .vw-filters, .vw-header__actions { display: none !important; }
+  .vw-skip, .vw-index, .vw-toolbar, .vw-toolbar__group, .vw-filters, .vw-header__actions { display: none !important; }
   .vw-body { grid-template-columns: minmax(0, 1fr); }
 }
