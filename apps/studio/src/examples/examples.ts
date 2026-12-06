@@ -2,6 +2,9 @@ import type { Project } from '@hexarch/archimate-core';
 import { assemble, type El, type Rel } from './build.ts';
 import { BANKING_SCENARIOS, buildBanking } from './banking.ts';
 import { buildRetail, RETAIL_SCENARIOS } from './retail.ts';
+import { buildDevops, DEVOPS_SCENARIOS } from './devops.ts';
+import { buildItValueChain, IT_SCENARIOS } from './itvaluechain.ts';
+import { buildPlatform, PLATFORM_SCENARIOS } from './platform.ts';
 import { buildSecurity, SECURITY_SCENARIOS } from './security.ts';
 import type { ExampleDef } from './types.ts';
 
@@ -392,7 +395,7 @@ export const EXAMPLES: ExampleDef[] = [
     title: 'Online retail platform',
     kind: 'case-study',
     brief:
-      'A fictional outdoor retailer on 13 microservices across three cloud availability zones, with an external payment provider, fraud scoring, email and CDN. Twelve views from goals to containers, two saved generated views and five scenarios.',
+      'A fictional outdoor retailer on 13 microservices across three cloud availability zones, with an external payment provider, fraud scoring, email and CDN. Nineteen views from goals to containers, several with nested elements, two saved generated views and five scenarios.',
     objectives: [
       'Trace a requirement from a stakeholder’s concern down to the cluster that realizes it',
       'Find single points of failure that a multi-zone platform still hides',
@@ -438,5 +441,59 @@ export const EXAMPLES: ExampleDef[] = [
     status: 'available',
     build: buildSecurity,
     scenarios: SECURITY_SCENARIOS,
+  },
+  {
+    id: 'it-value-chain',
+    title: 'Running IT as a value chain',
+    kind: 'case-study',
+    brief:
+      'The 150-person IT department of a fictional freight and logistics group, organised along the four value streams of the IT4IT™ standard: Strategy to Portfolio, Requirement to Deploy, Request to Fulfill and Detect to Correct. Twenty-two views, several with nested elements, five generated views and six scenarios across all five simulation modes.',
+    objectives: [
+      'Read an IT operating model as four value streams and the records they hand on',
+      'See what a configuration database outage stops, and why production keeps running',
+      'Follow an incident through three ways to restore service, with an AND junction and a rework loop',
+      'Measure what a self-service portal does to the service desk queue',
+      'Price failures whose losses reach several value streams, and check the run against the analytic mean',
+      'Find a fixed audit date that comes before its prerequisite',
+    ],
+    status: 'available',
+    build: buildItValueChain,
+    scenarios: IT_SCENARIOS,
+  },
+  {
+    id: 'devops-delivery',
+    title: 'DevOps: from commit to customer',
+    kind: 'case-study',
+    brief:
+      'A fictional booking-software company’s product teams deliver and run their own product: a merge to trunk runs a gated pipeline, one signed image moves through the environments, canaries and feature flags bring it to customers, and SLOs with error budgets decide when to page someone. Fourteen views, most with nested elements, four generated views, a two-year roadmap from a monthly release train to continuous delivery, and six scenarios across all five simulation modes.',
+    objectives: [
+      'Follow a change from merge to production and see the AND junction hold the quality gate until every parallel check is done',
+      'See how a failed gate and a rolled-back canary both return to the author through one OR junction, and count the rework',
+      'Compare the build runners at a release-day peak with and without a build cache',
+      'Find what a feature-flag outage reaches, and how the SDK’s cached rules and a rollback stop it before customers notice',
+      'Weigh a year of downtime against a 99.9% error budget and find which cause spends most of it',
+      'Plan the roadmap from a release train to continuous delivery with a purchase date and a fixed cut-over',
+    ],
+    status: 'available',
+    build: buildDevops,
+    scenarios: DEVOPS_SCENARIOS,
+  },
+  {
+    id: 'platform-engineering',
+    title: 'Platform engineering',
+    kind: 'case-study',
+    brief:
+      'A fictional freight software company runs its internal developer platform as a product for 24 stream-aligned teams: golden paths with self-service provisioning, a multi-tenant cluster with quotas and cost per tenant, and policy, secrets and observability built in. Fourteen views, five generated views and a two-year roadmap away from tickets. Uses all five simulation modes.',
+    objectives: [
+      'Follow a new service down a golden path through an AND split and join, a three-way policy decision, a rework loop and an OR merge',
+      'See how far a control-plane outage reaches, and why the running workloads of every tenant keep serving',
+      'Compare a ticket queue with self-service and a light review, using the same requests',
+      'Price platform incidents whose blast radius reaches several tenant products at once',
+      'Schedule a platform roadmap with earliest starts and a fixed contract date, and read the conflict it reports',
+      'Read team structure, the platform product and the cluster in nested views, and select tenants with property-based generated views',
+    ],
+    status: 'available',
+    build: buildPlatform,
+    scenarios: PLATFORM_SCENARIOS,
   },
 ];

@@ -34,6 +34,8 @@ const SHARED_COST = 3;
  * Lines are aimed at box centres, so a right-angled route can only attach mid-side; two there overlap.
  */
 const ATTACH_COST = 60;
+/** Share of a stretch's length a line saves by running along its own bus (see RouteInput.junctions), so it joins the trunk. */
+const BUS_DISCOUNT = 0.5;
 /** Extra cost per pixel of hugging an element at exactly the clearance, so routes take the middle of a gap. */
 const BORDER_COST = 0.15;
 
@@ -49,6 +51,8 @@ export interface RouteConnection {
   source: string;
   target: string;
   bendpoints: Point[];
+  /** Drawn dashed or dotted: never joins a bus, since overlapping dash patterns read as a solid line. */
+  dashed?: boolean;
 }
 
 export interface RouteInput {
@@ -56,6 +60,11 @@ export interface RouteInput {
   boxes: Record<string, RouteBox>;
   /** Node ids that never block a connection (groupings). */
   passThrough?: ReadonlySet<string>;
+  /**
+   * Junction node ids. The solid lines into one junction may run together, and so may the solid
+   * lines out of it: they join into one trunk, the way a bus is drawn, instead of keeping apart.
+   */
+  junctions?: ReadonlySet<string>;
   connections: RouteConnection[];
 }
 
@@ -64,8 +73,11 @@ export interface RouteInput {
  *   blocked ones are routed, the rest become straight.
  * - `blocked`: only connections whose current line is blocked are rerouted; the others keep
  *   their bendpoints.
+ * - `orthogonal`: as `reset`, but a straight line that is neither horizontal nor vertical is
+ *   routed too, so the whole view reads in right angles. A connection that cannot be routed
+ *   stays straight.
  */
-export type RouteMode = 'reset' | 'blocked';
+export type RouteMode = 'reset' | 'blocked' | 'orthogonal';
 
 type Pt = Point;
 const centre = (b: RouteBox): Pt => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
@@ -182,11 +194,17 @@ class Usage {
   private h = new Map<number, Intervals>();
   private v = new Map<number, Intervals>();
   private sides = new Map<string, number>();
+  private buses = new Map<string, Usage>();
   attached(node: string, side: number): number {
     return this.sides.get(`${node}|${side}`) ?? 0;
   }
+  /** What the lines of one bus use (also counted here). */
+  bus(key: string | null): Usage | undefined {
+    return key === null ? undefined : this.buses.get(key);
+  }
   /** Record a drawn line (centre to centre) and the mid-side attachments it makes. */
-  addLine(source: string, target: string, points: Pt[]) {
+  addLine(source: string, target: string, points: Pt[], bus: string | null = null) {
+    if (bus !== null) (this.buses.get(bus) ?? this.buses.set(bus, new Usage()).get(bus)!).addLine(source, target, points);
     this.add(points);
     const ends: [string, Pt, Pt][] = [
       [source, points[0], points[1]],
@@ -312,7 +330,7 @@ const DY = [0, 1, 0, -1];
  * through and between the grown obstacles. Returns the bendpoints, or null when no route is
  * found inside `region` within `limit` expanded states.
  */
-function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: string }, obstacles: RouteBox[], region: RouteBox, usage: Usage, budget: { left: number }): Pt[] | null {
+function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: string }, obstacles: RouteBox[], region: RouteBox, usage: Usage, budget: { left: number }, bus?: Usage): Pt[] | null {
   const { s, t } = ends;
   const m = ROUTE_CLEARANCE;
   // Archi's integer centre (x + width / 2, rounded down): the first and last stretches are then
@@ -384,11 +402,13 @@ function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: s
   const parent = new Int32Array(states).fill(-1);
   const heap = new Heap();
   const h = (k: number) => Math.abs(xs[k % nx] - tc.x) + Math.abs(ys[Math.floor(k / nx)] - tc.y);
+  // Attaching where other lines attach costs, unless they are lines of the same bus.
+  const attachCost = (node: string, side: number) => ATTACH_COST * (usage.attached(node, side) - (bus?.attached(node, side) ?? 0));
   for (const { p, out } of sides(S, sc)) {
     const k = usable(p, { x: p.x - DX[out] * m, y: p.y - DY[out] * m });
     if (k < 0) continue;
     const st = k * 4 + out;
-    const cost = Math.abs(p.x - sc.x) + Math.abs(p.y - sc.y) + ATTACH_COST * usage.attached(ends.source, out);
+    const cost = Math.abs(p.x - sc.x) + Math.abs(p.y - sc.y) + attachCost(ends.source, out);
     if (cost < g[st]) {
       g[st] = cost;
       heap.push(cost + h(k), h(k), st);
@@ -397,7 +417,7 @@ function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: s
   const entries = new Map<number, { dir: number; leg: number }>();
   for (const { p, out } of sides(T, tc)) {
     const k = usable(p, { x: p.x - DX[out] * m, y: p.y - DY[out] * m });
-    if (k >= 0) entries.set(k, { dir: (out + 2) % 4, leg: Math.abs(p.x - tc.x) + Math.abs(p.y - tc.y) + ATTACH_COST * usage.attached(ends.target, out) });
+    if (k >= 0) entries.set(k, { dir: (out + 2) % 4, leg: Math.abs(p.x - tc.x) + Math.abs(p.y - tc.y) + attachCost(ends.target, out) });
   }
   if (!entries.size) return null;
   const GOAL = states;
@@ -436,9 +456,11 @@ function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: s
       if (nd === 3 && edgeV[nk]) continue;
       const horizontal = nd === 0 || nd === 2;
       const len = horizontal ? Math.abs(xs[ni] - xs[i]) : Math.abs(ys[nj] - ys[j]);
-      const shared = horizontal ? usage.shared(true, ys[j], Math.min(xs[i], xs[ni]), Math.max(xs[i], xs[ni])) : usage.shared(false, xs[i], Math.min(ys[j], ys[nj]), Math.max(ys[j], ys[nj]));
+      const along = (u: Usage | undefined) => (!u ? 0 : horizontal ? u.shared(true, ys[j], Math.min(xs[i], xs[ni]), Math.max(xs[i], xs[ni])) : u.shared(false, xs[i], Math.min(ys[j], ys[nj]), Math.max(ys[j], ys[nj])));
+      const own = along(bus);
+      const shared = Math.max(0, along(usage) - own);
       const hugs = horizontal ? borderY.has(ys[j]) : borderX.has(xs[i]);
-      const cost = g[st] + len * (hugs ? 1 + BORDER_COST : 1) + (nd === d ? 0 : ROUTE_BEND_COST) + shared * SHARED_COST;
+      const cost = g[st] + len * (hugs ? 1 + BORDER_COST : 1) - own * BUS_DISCOUNT + (nd === d ? 0 : ROUTE_BEND_COST) + shared * SHARED_COST;
       const ns = nk * 4 + nd;
       if (cost < g[ns]) {
         g[ns] = cost;
@@ -465,6 +487,14 @@ function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: s
   return corners;
 }
 
+/** The bus a connection belongs to: the lines into a junction, or else the lines out of one. */
+function busOf(c: RouteConnection, junctions: ReadonlySet<string> | undefined): string | null {
+  if (c.dashed) return null;
+  if (junctions?.has(c.target)) return `${c.target}|in`;
+  if (junctions?.has(c.source)) return `${c.source}|out`;
+  return null;
+}
+
 interface Pending {
   c: RouteConnection;
   s: RouteBox;
@@ -484,6 +514,11 @@ function survey(input: RouteInput, mode: RouteMode): { todo: Pending[]; result: 
   const index = new BoxIndex(all);
   const whole = all.length ? grow(union(all), 4 * ROUTE_CLEARANCE) : { x: 0, y: 0, w: 0, h: 0 };
   const usage = new Usage();
+  // A container's border counts as used: a route from a nested element may cross it, not run along it.
+  for (const o of all) {
+    if (!all.some((i) => i !== o && contains(o, i))) continue;
+    usage.add([{ x: o.x, y: o.y }, { x: o.x + o.w, y: o.y }, { x: o.x + o.w, y: o.y + o.h }, { x: o.x, y: o.y + o.h }, { x: o.x, y: o.y }]);
+  }
   const result: Record<string, Point[]> = {};
   const todo: Pending[] = [];
   for (const c of [...input.connections].sort((a, b) => compareIds(a.id, b.id))) {
@@ -497,10 +532,11 @@ function survey(input: RouteInput, mode: RouteMode): { todo: Pending[]; result: 
     };
     /** Boxes of this connection's obstacles that overlap `r`, in node-id order. */
     const obstaclesIn = (r: RouteBox) => index.query(r).filter(blocks).map((i) => all[i]);
-    const line = linePoints(s, t, mode === 'reset' ? [] : c.bendpoints);
-    if (!lineBlocked(line, obstaclesIn(grow(union(line.map((p) => ({ ...p, w: 0, h: 0 }))), 1)))) {
-      if (mode === 'reset' && c.bendpoints.length) result[c.id] = [];
-      usage.addLine(c.source, c.target, line);
+    const line = linePoints(s, t, mode === 'blocked' ? c.bendpoints : []);
+    const aligned = line.length === 2 && sideTowards(line[0], line[1]) !== null;
+    if ((mode !== 'orthogonal' || aligned) && !lineBlocked(line, obstaclesIn(grow(union(line.map((p) => ({ ...p, w: 0, h: 0 }))), 1)))) {
+      if (mode !== 'blocked' && c.bendpoints.length) result[c.id] = [];
+      usage.addLine(c.source, c.target, line, busOf(c, input.junctions));
       continue;
     }
     todo.push({ c, s, t, obstaclesIn });
@@ -537,15 +573,15 @@ export function routeConnections(input: RouteInput, mode: RouteMode): Record<str
     for (const region of contains(near, whole) ? [near] : [near, whole]) {
       if (budget.left <= 0) break;
       const local = { left: Math.min(ROUTE_STATE_LIMIT, budget.left) };
-      route = searchRoute({ s, t, source: c.source, target: c.target }, obstaclesIn(grow(region, ROUTE_CLEARANCE + 1)), region, usage, local);
+      route = searchRoute({ s, t, source: c.source, target: c.target }, obstaclesIn(grow(region, ROUTE_CLEARANCE + 1)), region, usage, local, usage.bus(busOf(c, input.junctions)));
       budget.left -= Math.min(ROUTE_STATE_LIMIT, budget.left) - Math.max(0, local.left);
       if (route) break;
     }
     if (route) {
       const bends = route.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }));
       result[c.id] = bends;
-      usage.addLine(c.source, c.target, linePoints(s, t, bends));
-    } else if (mode === 'reset' && c.bendpoints.length) {
+      usage.addLine(c.source, c.target, linePoints(s, t, bends), busOf(c, input.junctions));
+    } else if (mode !== 'blocked' && c.bendpoints.length) {
       result[c.id] = [];
     }
   }
@@ -599,12 +635,23 @@ export function blockedViewConnections(project: Project, view: View): string[] {
   return blockedConnections(viewRouteInput(project, view));
 }
 
+/** Relationship types drawn dashed or dotted (RELATIONSHIP_NOTATION_4 in archimate-notation). */
+const DASHED_TYPES = new Set(['realization', 'access', 'influence', 'flow']);
+
 function viewRouteInput(project: Project, view: View): RouteInput {
   const boxes: Record<string, RouteBox> = {};
   const passThrough = new Set<string>();
+  const junctions = new Set<string>();
   for (const n of view.nodes) {
     boxes[n.id] = { x: n.x, y: n.y, w: n.w, h: n.h };
     if (project.elements[n.conceptId]?.type === 'grouping') passThrough.add(n.id);
+    if (project.elements[n.conceptId]?.type === 'junction') junctions.add(n.id);
   }
-  return { boxes, passThrough, connections: view.connections.map((c) => ({ id: c.id, source: c.sourceNodeId, target: c.targetNodeId, bendpoints: c.bendpoints })) };
+  const dashed = (relationshipId: string) => DASHED_TYPES.has(project.relationships[relationshipId]?.type ?? '');
+  return {
+    boxes,
+    passThrough,
+    junctions,
+    connections: view.connections.map((c) => ({ id: c.id, source: c.sourceNodeId, target: c.targetNodeId, bendpoints: c.bendpoints, dashed: dashed(c.relationshipId) })),
+  };
 }

@@ -20,7 +20,7 @@ import { IMPACT_POLICY, candidateBottlenecks, reach } from '@hexarch/analysis';
 import { runScenario, type ImpactRunRecord, type ImpactScenarioParams } from '@hexarch/simulation';
 import { exportArchimate3, type Archimate3Export } from '@hexarch/io';
 import { buildBundle } from '@hexarch/publisher';
-import { assemble, type El, type Rel } from '../examples/build.ts';
+import { assemble, assembleModel, type El, type Rel } from '../examples/build.ts';
 
 /**
  * Learn (PLAN.md 2.11): six units, each with an explanation in HEXarch's own words, a canvas
@@ -762,7 +762,20 @@ export function nestingModel(): Project {
     { id: 'r-auth-verify', type: 'assignment', s: 'app-auth', t: 'fn-verify' },
     { id: 'r-verify-session', type: 'access', s: 'fn-verify', t: 'do-session', accessMode: 'write' },
   ];
-  return assemble('Lesson: nesting', 'Lesson 7 example: structural relationships that a nested layout can show.', 'Portal structure', els, rels);
+  return assembleModel({ id: 'lesson-nesting', name: 'Lesson: nesting', description: 'Lesson 7 example: structural relationships shown by a nested layout.' }, els, rels, [
+    {
+      key: 'portal',
+      name: 'Portal structure',
+      doc: 'The module drawn inside the portal stands for a composition, the function inside the module for an assignment. The access to the session token is drawn as a line.',
+      show: ['do-session'],
+      nest: [
+        { parent: 'app-portal', children: ['app-auth'] },
+        { parent: 'app-auth', children: ['fn-verify'] },
+      ],
+      rows: [['app-portal'], ['do-session']],
+      align: { 'do-session': 'fn-verify' },
+    },
+  ]);
 }
 
 const unit7 = define<null>({
@@ -777,6 +790,7 @@ const unit7 = define<null>({
       paragraphs: [
         'Placing one element inside another — a box in a box — is not a new kind of element. It is a shorthand for a relationship between the two, exactly the same model as drawing a line between them. ArchiMate lets a nested layout stand for any of the four structural relationships (composition, aggregation, assignment, realization) and for access.',
         'Because the nesting and the line mean the same thing, you can switch between them freely: in HEXarch, dragging a construct out of its container keeps the relationship and draws it as a line instead.',
+        'Nesting pays off in larger views, where it replaces fans of lines and shows at a glance what belongs together. The case study “Running IT as a value chain” (Examples) nests the steps of each value stream in its process, the tools of each plateau in the plateau, and the servers of each site in the site.',
       ],
     },
     {
@@ -794,7 +808,10 @@ const unit7 = define<null>({
       ],
     },
   ],
-  example: { build: nestingModel, caption: 'Authentication module is part of the Customer portal (composition); it performs Verify credentials (assignment), which writes a Session token (access). Each line could instead be shown by nesting.' },
+  example: {
+    build: nestingModel,
+    caption: 'Authentication module is drawn inside the Customer portal: the nesting stands for a composition, a part of the portal. Verify credentials sits inside the module: an assignment, the module performs it. The function’s write access to Session token is drawn as a line.',
+  },
   prepare: () => null,
   questions: [
     relationshipQuestion('nest-component', 'You drag Authentication module onto Customer portal and drop it inside. Which relationship does the nesting record?', 'app-portal', 'app-auth', ['composition']),

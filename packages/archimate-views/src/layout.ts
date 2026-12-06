@@ -145,10 +145,21 @@ function domainBands(ctx: Ctx): Omit<LayoutResult, 'bounds'> {
     aspectOf,
     o.maxPerRow,
   );
-  // Uniform steps keep slots of different bands in line: columns (vertical) or rows (horizontal).
+  // Slots stay in line across bands: columns (vertical) or rows (horizontal), each as wide (or
+  // tall) as the largest element placed in it; a slot no band uses takes the smallest size.
   const openItems = open.flatMap((d) => groups.get(d)!);
-  const colStep = ceilGrid(Math.max(0, ...openItems.map((i) => i.w)) + o.gapX);
-  const rowStep = ceilGrid(Math.max(0, ...openItems.map((i) => i.h)) + lineGap);
+  const sizeAlong = (it: Item) => (vertical ? it.w : it.h);
+  const slotSize = new Map<number, number>();
+  for (const it of openItems) {
+    const s = slots.get(it.key)!.slot;
+    slotSize.set(s, Math.max(slotSize.get(s) ?? 0, sizeAlong(it)));
+  }
+  const smallest = openItems.length ? Math.min(...openItems.map(sizeAlong)) : 0;
+  const slotStart: number[] = [];
+  for (let s = 0, at = 0; s <= Math.max(-1, ...slotSize.keys()); s++) {
+    slotStart.push(at);
+    at += ceilGrid((slotSize.get(s) ?? smallest) + (vertical ? o.gapX : lineGap));
+  }
   const linesOf = (list: Item[]): Item[][] => {
     const lines = new Map<number, Item[]>();
     for (const it of list) {
@@ -171,7 +182,7 @@ function domainBands(ctx: Ctx): Omit<LayoutResult, 'bounds'> {
       for (const row of linesOf(list)) {
         const rowH = Math.max(...row.map((it) => it.h));
         for (const it of row) {
-          const x = slots.get(it.key)!.slot * colStep;
+          const x = slotStart[slots.get(it.key)!.slot];
           rel.set(it.key, { x, y });
           cw = Math.max(cw, x + it.w);
         }
@@ -184,7 +195,7 @@ function domainBands(ctx: Ctx): Omit<LayoutResult, 'bounds'> {
       for (const col of linesOf(list)) {
         const colW = Math.max(...col.map((it) => it.w));
         for (const it of col) {
-          const y = slots.get(it.key)!.slot * rowStep;
+          const y = slotStart[slots.get(it.key)!.slot];
           rel.set(it.key, { x, y });
           ch = Math.max(ch, y + it.h);
         }
@@ -317,11 +328,17 @@ function bandSlots(bands: Item[][], edges: Edge[], aspectOf: Map<string, number>
 function grid(ctx: Ctx): Record<string, LayoutBox> {
   const { o } = ctx;
   const origin = ceilGrid(LAYOUT_MARGIN);
-  const colStep = ceilGrid(Math.max(0, ...ctx.items.map((i) => i.w)) + o.gapX);
+  const rows = chunks(ctx.items, o.maxPerRow);
+  // Each column as wide as its widest element.
+  const colStart: number[] = [];
+  for (let i = 0, at = origin; i < o.maxPerRow; i++) {
+    colStart.push(at);
+    at += ceilGrid(Math.max(0, ...rows.map((row) => row[i]?.w ?? 0)) + o.gapX);
+  }
   const boxes: Record<string, LayoutBox> = {};
   let y = origin;
-  for (const row of chunks(ctx.items, o.maxPerRow)) {
-    row.forEach((it, i) => (boxes[it.key] = { x: origin + i * colStep, y, w: it.w, h: it.h }));
+  for (const row of rows) {
+    row.forEach((it, i) => (boxes[it.key] = { x: colStart[i], y, w: it.w, h: it.h }));
     y += ceilGrid(Math.max(...row.map((i) => i.h)) + o.gapY);
   }
   return boxes;

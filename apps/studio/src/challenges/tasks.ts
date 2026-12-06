@@ -5,8 +5,10 @@ import {
   adviceScenario,
   brokenEnrolment,
   brokenLibraryHosting,
+  deskScenario,
   feePayment,
   feeRiskScenario,
+  itServiceDesk,
   libraryLoans,
   timetablePublishing,
   TIMETABLE_SCENARIO,
@@ -287,6 +289,8 @@ export interface ComparisonDef {
   b: { label: string; name: string; spec: ScenarioSpec };
   /** What differs between the two runs, in plain language. */
   change: string;
+  /** Capacity comparisons: what arrives, in the plural (“students”). */
+  arrivals?: string;
 }
 
 const advice2 = adviceScenario(2);
@@ -302,6 +306,8 @@ export const COMPARISONS: ComparisonDef[] = [
     a: { label: 'Run A', ...advice2 },
     b: { label: 'Run B', ...advice3 },
     change: 'Run A has 2 study advisors, run B has 3. Arrivals (6 students an hour), advice times (10–25 min, most often 15), the records system, the 16-hour horizon and the seed are the same.',
+
+    arrivals: 'students',
   },
   {
     id: 'fees',
@@ -310,6 +316,16 @@ export const COMPARISONS: ComparisonDef[] = [
     a: { label: 'Run A', ...feeSingle },
     b: { label: 'Run B', ...feeStandby },
     change: 'Run B adds a standby payment provider, which lowers the chance of a card payment outage in a term from 0.12 to 0.03. The other suppliers, the outage durations, the 20,000 samples and the seed are the same.',
+  },
+  {
+    id: 'desk',
+    title: 'IT service desk: requests by phone, or through a self-service portal',
+    build: itServiceDesk,
+    a: { label: 'Run A', ...deskScenario('phone') },
+    b: { label: 'Run B', ...deskScenario('portal') },
+    change:
+      'The model is the “Running IT as a value chain” case study. In run A, 30 requests an hour come by phone and e-mail: one of 5 service desk agents checks each request, then one of 8 fulfilment specialists does the work. In run B the same requests come through the self-service portal: fulfilment automation does most of the work, and the same 8 specialists only finish the rest. Arrivals, the 10-hour horizon, the warm-up and the seed are the same.',
+    arrivals: 'requests',
   },
 ];
 
@@ -350,6 +366,31 @@ export const COMPARISON_TASKS: ComparisonTask[] = [
       { id: 'a', text: 'The student records system was the bottleneck in run A, and the extra advisor relieved it.', claim: { kind: 'bottleneck', stationId: 'app-records', falls: true } },
       { id: 'b', text: 'Fewer students arrived in run B.', claim: { kind: 'fewer-arrivals' } },
       { id: 'c', text: 'The advisors were the bottleneck in run A (the busiest station); a third advisor lowers their utilization, so the queue shrinks.', claim: { kind: 'bottleneck', stationId: 'proc-advise', falls: true } },
+    ],
+  },
+  {
+    id: 'cmp-desk-wait',
+    comparisonId: 'desk',
+    prompt: 'How does the mean wait for a fulfilment specialist change from run A to run B?',
+    options: [
+      { id: 'a', text: 'It falls by more than 30 minutes.', claim: { kind: 'wait-change', stationId: 'ro-fulfiller', range: [30, Infinity] } },
+      { id: 'b', text: 'It falls by roughly 10 to 30 minutes.', claim: { kind: 'wait-change', stationId: 'ro-fulfiller', range: [10, 30] } },
+      { id: 'c', text: 'It falls by less than 10 minutes.', claim: { kind: 'wait-change', stationId: 'ro-fulfiller', range: [0, 10] } },
+      { id: 'd', text: 'It rises: the portal sends the specialists more work.', claim: { kind: 'wait-rises', stationId: 'ro-fulfiller' } },
+    ],
+  },
+  {
+    id: 'cmp-desk-why',
+    comparisonId: 'desk',
+    prompt: 'Which statement explains the difference between the runs?',
+    options: [
+      { id: 'a', text: 'Fewer requests arrived in run B, because the portal turns some away.', claim: { kind: 'fewer-arrivals' } },
+      {
+        id: 'b',
+        text: 'The fulfilment specialists were the bottleneck in run A: offered more work than they can do, their queue keeps growing. In run B automation does most of their work, so their utilization falls and the queue drains.',
+        claim: { kind: 'bottleneck', stationId: 'ro-fulfiller', falls: true },
+      },
+      { id: 'c', text: 'The service desk agents were the bottleneck in run A, and the portal relieves them.', claim: { kind: 'bottleneck', stationId: 'ro-agent', falls: false } },
     ],
   },
   {

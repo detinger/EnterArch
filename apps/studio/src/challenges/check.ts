@@ -635,6 +635,7 @@ export function comparisonDef(id: string): ComparisonDef {
 }
 
 const station = (r: RunRecord, id: string) => (r as CapacityRunRecord).stations.find((s) => s.elementId === id)!;
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const quantile = (r: RunRecord, p: number) => (r as RiskRunRecord).quantiles.find((q) => q.p === p)!.value;
 const within = (x: number, [lo, hi]: [number, number]) => x >= lo && x < hi;
 
@@ -667,15 +668,21 @@ export function comparisonRows(def: ComparisonDef): { key: string; label: string
   const { project, a, b } = comparisonRuns(def);
   if (a.mode === 'capacity' && b.mode === 'capacity') {
     const rows: { key: string; label: string; a: string; b: string }[] = [];
-    for (const s of a.stations) {
-      const sb = station(b, s.elementId);
-      const n = nameOf(project, s.elementId);
-      rows.push({ key: `${s.elementId}-servers`, label: `${n}: servers`, a: String(s.servers), b: String(sb.servers) });
-      rows.push({ key: `${s.elementId}-util`, label: `${n}: utilization`, a: pct(s.utilization), b: pct(sb.utilization) });
-      rows.push({ key: `${s.elementId}-wait`, label: `${n}: mean wait`, a: `${fmt(s.meanWait)} ${a.timeUnit}`, b: `${fmt(sb.meanWait)} ${b.timeUnit}` });
-      rows.push({ key: `${s.elementId}-p95`, label: `${n}: 95th percentile wait`, a: `${fmt(s.p95Wait)} ${a.timeUnit}`, b: `${fmt(sb.p95Wait)} ${b.timeUnit}` });
+    // Every station of either run, in order of first appearance; a dash where a run has no such station.
+    const ids = [...new Set([...a.stations, ...b.stations].map((s) => s.elementId))];
+    const cell = (r: CapacityRunRecord, id: string, value: (s: CapacityRunRecord['stations'][number]) => string) => {
+      const s = r.stations.find((x) => x.elementId === id);
+      return s ? value(s) : '—';
+    };
+    for (const id of ids) {
+      const n = nameOf(project, id);
+      const both = (value: (s: CapacityRunRecord['stations'][number]) => string) => ({ a: cell(a, id, value), b: cell(b, id, value) });
+      rows.push({ key: `${id}-servers`, label: `${n}: servers`, ...both((s) => String(s.servers)) });
+      rows.push({ key: `${id}-util`, label: `${n}: utilization`, ...both((s) => pct(s.utilization)) });
+      rows.push({ key: `${id}-wait`, label: `${n}: mean wait`, ...both((s) => `${fmt(s.meanWait)} ${a.timeUnit}`) });
+      rows.push({ key: `${id}-p95`, label: `${n}: 95th percentile wait`, ...both((s) => `${fmt(s.p95Wait)} ${a.timeUnit}`) });
     }
-    rows.push({ key: 'arrived', label: 'Students arrived', a: String(a.stations[0].arrived), b: String(b.stations[0].arrived) });
+    rows.push({ key: 'arrived', label: `${capitalize(def.arrivals ?? 'arrivals')} arrived`, a: String(a.stations[0].arrived), b: String(b.stations[0].arrived) });
     rows.push({ key: 'latency', label: 'Mean time in system', a: `${fmt(a.endToEnd.meanLatency)} ${a.timeUnit}`, b: `${fmt(b.endToEnd.meanLatency)} ${b.timeUnit}` });
     return rows;
   }
@@ -701,13 +708,19 @@ export function comparisonExplanation(task: ComparisonTask): string {
   const def = comparisonDef(task.comparisonId);
   const { project, a, b } = comparisonRuns(def);
   if (a.mode === 'capacity' && b.mode === 'capacity') {
-    const sa = station(a, 'proc-advise');
-    const sb = station(b, 'proc-advise');
+    // A task about one station's wait states that wait; any other task, the busiest station and the arrivals.
+    const waitClaim = task.options.map((o) => o.claim).find((c) => c.kind === 'wait-change' || c.kind === 'wait-rises');
+    if (waitClaim && 'stationId' in waitClaim) {
+      const sa = station(a, waitClaim.stationId);
+      const sb = station(b, waitClaim.stationId);
+      const diff = sa.meanWait - sb.meanWait;
+      return `Mean wait at ${nameOf(project, sa.elementId)}: ${fmt(sa.meanWait)} ${a.timeUnit} in run A, ${fmt(sb.meanWait)} ${b.timeUnit} in run B, so ${fmt(Math.abs(diff))} ${a.timeUnit} ${diff >= 0 ? 'less' : 'more'}.`;
+    }
     const busiest = a.stations.reduce((x, y) => (y.utilization > x.utilization ? y : x));
-    const other = a.stations.find((s) => s !== busiest)!;
-    return task.id === 'cmp-wait'
-      ? `Mean wait at ${nameOf(project, sa.elementId)}: ${fmt(sa.meanWait)} ${a.timeUnit} in run A, ${fmt(sb.meanWait)} ${b.timeUnit} in run B, so ${fmt(sa.meanWait - sb.meanWait)} ${a.timeUnit} less.`
-      : `In run A the busiest station is ${nameOf(project, busiest.elementId)} at ${pct(busiest.utilization)} utilization (in run B ${pct(station(b, busiest.elementId).utilization)}); ${nameOf(project, other.elementId)} stays at ${pct(other.utilization)}. ${a.stations[0].arrived} students arrived in run A and ${b.stations[0].arrived} in run B. Queues grow quickly as utilization approaches 100%.`;
+    const inB = b.stations.find((s) => s.elementId === busiest.elementId);
+    const others = a.stations.filter((s) => s !== busiest).map((s) => `${nameOf(project, s.elementId)} stays at ${pct(s.utilization)}`);
+    const noun = def.arrivals ?? 'arrivals';
+    return `In run A the busiest station is ${nameOf(project, busiest.elementId)} at ${pct(busiest.utilization)} utilization${inB ? ` (in run B ${pct(inB.utilization)})` : ''}; ${others.join(', ')}. ${a.stations[0].arrived} ${noun} arrived in run A and ${b.stations[0].arrived} in run B. Queues grow quickly as utilization approaches 100%.`;
   }
   if (a.mode === 'monte-carlo-risk' && b.mode === 'monte-carlo-risk') {
     const u = a.params.unit;
