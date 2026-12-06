@@ -518,7 +518,7 @@ export function buildBanking(): Project {
         id: 'gv-mainframe',
         name: 'What still depends on the mainframe',
         documentation: 'Structural dependants of the mainframe node. Every element here must move before “Switch off the mainframe” can start.',
-        query: { focus: { elementIds: ['nd-mainframe'], direction: 'downstream', depth: 6, policyId: 'enterarch-structural-v1' } },
+        query: { focus: { elementIds: ['nd-mainframe'], direction: 'downstream', depth: 6, policyId: 'hexarch-structural-v1' } },
         layout: { kind: 'layered' },
       },
     ],
@@ -622,7 +622,7 @@ export const BANKING_SCENARIOS: ExampleScenario[] = [
       mode: 'impact-propagation',
       params: {
         seeds: [{ elementId: 'nd-mainframe', time: 0 }],
-        policyId: 'enterarch-structural-v1',
+        policyId: 'hexarch-structural-v1',
         delays: {
           serving: { kind: 'fixed', value: 0.1 },
           assignment: { kind: 'fixed', value: 0.05 },

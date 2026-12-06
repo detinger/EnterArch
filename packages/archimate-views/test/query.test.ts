@@ -123,7 +123,7 @@ describe('runQuery: focus (step 4)', () => {
   });
 
   it('uses the named policy and falls back to the impact policy with a warning', () => {
-    const structural = runQuery(p, { focus: { elementIds: ['proc-return'], direction: 'upstream', depth: 1, policyId: 'enterarch-structural-v1' } });
+    const structural = runQuery(p, { focus: { elementIds: ['proc-return'], direction: 'upstream', depth: 1, policyId: 'hexarch-structural-v1' } });
     expect(structural.elementIds).toEqual(['act-desk', 'proc-return']);
     const impact = runQuery(p, { focus: { elementIds: ['proc-return'], direction: 'upstream', depth: 1 } });
     expect(impact.elementIds).toEqual(['act-desk', 'evt-overdue', 'proc-return', 'bo-loan']);

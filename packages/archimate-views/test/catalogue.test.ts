@@ -44,7 +44,7 @@ describe('view catalogue', () => {
   it('instantiate fills focus (and tree roots) or state, and never mutates the catalogue', () => {
     const before = JSON.stringify(VIEW_CATALOGUE);
     const dep = instantiate(catalogueEntry('dependency-tree')!, { focusIds: ['app-ils', 'app-ils', 'fn-loans'] });
-    expect(dep.query.focus).toEqual({ elementIds: ['app-ils', 'fn-loans'], direction: 'upstream', depth: 3, policyId: 'enterarch-structural-v1' });
+    expect(dep.query.focus).toEqual({ elementIds: ['app-ils', 'fn-loans'], direction: 'upstream', depth: 3, policyId: 'hexarch-structural-v1' });
     expect(dep.layout).toEqual({ kind: 'tree', rootIds: ['app-ils', 'fn-loans'] });
     const state = instantiate(catalogueEntry('architecture-state')!, { stateId: 'plat-base' });
     expect(state.query.architectureState).toBe('plat-base');

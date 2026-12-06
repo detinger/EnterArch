@@ -2,8 +2,7 @@ import type { RelationshipType, SimulationMode } from '@hexarch/archimate-core';
 
 export type { SimulationMode } from '@hexarch/archimate-core';
 
-/** Engine ids keep the product's former name (EnterArch): stored runs are compared by them. */
-export const ENGINE_VERSION = 'enterarch-impact-engine/0.1.0';
+export const ENGINE_VERSION = 'hexarch-impact-engine/0.1.0';
 
 export type DelaySpec = { kind: 'fixed'; value: number } | { kind: 'uniform'; min: number; max: number };
 

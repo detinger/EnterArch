@@ -20,8 +20,7 @@ export interface TraversalPolicy {
 }
 
 export const IMPACT_POLICY: TraversalPolicy = {
-  // Ids keep the product's former name (EnterArch): saved scenarios, views and runs refer to them.
-  id: 'enterarch-impact-v1',
+  id: 'hexarch-impact-v1',
   name: 'Impact (HEXarch convention v1)',
   description:
     'HEXarch convention for "if X fails, what is affected?". Impact flows source → target along ' +
@@ -49,7 +48,7 @@ export const IMPACT_POLICY: TraversalPolicy = {
 };
 
 export const DEPENDENCY_POLICY: TraversalPolicy = {
-  id: 'enterarch-structural-v1',
+  id: 'hexarch-structural-v1',
   name: 'Structural dependency (HEXarch convention v1)',
   description:
     'HEXarch convention restricted to structural and serving relationships. Downstream answers ' +

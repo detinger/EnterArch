@@ -209,7 +209,7 @@ export const TIMETABLE_SCENARIO: { name: string; spec: { mode: 'impact-propagati
     mode: 'impact-propagation',
     params: {
       seeds: [{ elementId: 'node-timetable', time: 0 }],
-      policyId: 'enterarch-impact-v1',
+      policyId: 'hexarch-impact-v1',
       delays: {
         serving: { kind: 'fixed', value: 0.5 },
         assignment: { kind: 'fixed', value: 0.25 },

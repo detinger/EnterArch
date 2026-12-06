@@ -521,21 +521,21 @@ export function buildRetail(): Project {
         id: 'gv-zone-a',
         name: 'What depends on availability zone A',
         documentation: 'Everything that structurally depends on zone A, three steps at a time. Compare it with the outage scenario, where resilient elements stop the spread.',
-        query: { focus: { elementIds: ['fa-zone-a'], direction: 'downstream', depth: 8, policyId: 'enterarch-structural-v1' } },
+        query: { focus: { elementIds: ['fa-zone-a'], direction: 'downstream', depth: 8, policyId: 'hexarch-structural-v1' } },
         layout: { kind: 'layered', orientation: 'vertical' },
       },
       {
         id: 'gv-checkout-needs',
         name: 'What checkout depends on',
         documentation: 'Upstream dependencies of the Check out process.',
-        query: { focus: { elementIds: ['bp-checkout'], direction: 'upstream', depth: 10, policyId: 'enterarch-structural-v1' } },
+        query: { focus: { elementIds: ['bp-checkout'], direction: 'upstream', depth: 10, policyId: 'hexarch-structural-v1' } },
         layout: { kind: 'layered', orientation: 'vertical' },
       },
     ],
   );
 }
 
-const TOUCH = 'enterarch-structural-v1';
+const TOUCH = 'hexarch-structural-v1';
 
 export const RETAIL_SCENARIOS: ExampleScenario[] = [
   {

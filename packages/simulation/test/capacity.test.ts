@@ -353,7 +353,7 @@ describe('capacity: validation and CSV', () => {
     const lines = csv.trimEnd().split('\n');
     for (const expected of [
       '# mode: capacity',
-      '# engine: enterarch-capacity-engine/0.1.0',
+      '# engine: hexarch-capacity-engine/0.1.0',
       '# arrivals: every 2 min',
       '# warm-up: 0 min',
       '# conservation: arrived 50 = completed 50 + in system 0 + dropped 0 (holds)',

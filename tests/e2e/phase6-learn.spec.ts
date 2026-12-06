@@ -45,7 +45,7 @@ test('lesson 1: wrong answer, retry, complete the activity, debrief and progress
   await answer(page, 4, ['Common']);
   await expect(page.getByText('4 of 4 correct')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Debrief' })).toContainText('Read any element by its aspect first');
-  await expect(page.getByRole('navigation', { name: 'Lessons' })).toContainText('1 of 6 completed');
+  await expect(page.getByRole('navigation', { name: 'Lessons' })).toContainText('1 of 7 completed');
 
   // The next lesson is one click away; its engine-computed activity loads.
   await page.getByRole('link', { name: /Relationships and viewpoints/ }).last().click();

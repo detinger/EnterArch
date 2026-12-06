@@ -106,7 +106,7 @@ function hop(project: Project, idx: Index, from: string, rule: ExpandRule): { id
  *    is false).
  * 4. With `focus`, the selection is the focus elements that exist (reason 'focus', depth 0,
  *    included even when they do not match) plus the matching elements reached within
- *    `depth` by `reach` under `getPolicy(policyId ?? 'enterarch-impact-v1')` (reason
+ *    `depth` by `reach` under `getPolicy(policyId ?? 'hexarch-impact-v1')` (reason
  *    'match' with their depth); 'both' is the union of downstream and upstream, keeping the
  *    smaller depth. The traversal itself uses every relationship the policy allows (not
  *    `relationshipTypes`). Without focus, the selection is the match (reason 'match').

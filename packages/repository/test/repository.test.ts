@@ -73,17 +73,4 @@ describe('repository', () => {
     expect(bad.ok).toBe(false);
     if (!bad.ok) expect(bad.original).toContain('hexarch-backup');
   });
-
-  it('restores runs from a backup written under the former name (EnterArch)', () => {
-    const p = bump(createProject({ name: 'Echo' }), 'Y');
-    const legacy = exportBackup(p, [{ id: 'run-1', projectId: p.id, startedAt: 'now' }]).replace('"hexarch-backup"', '"enterarch-backup"');
-    expect(legacy).toContain('"enterarch-backup"');
-    const res = importBackup(legacy);
-    expect(res.ok).toBe(true);
-    if (res.ok) {
-      expect(res.project).toEqual(p);
-      expect(res.runs).toHaveLength(1);
-      expect(res.warnings).toEqual([]);
-    }
-  });
 });

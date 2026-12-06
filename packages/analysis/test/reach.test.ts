@@ -13,8 +13,8 @@ const ids = (r: ReturnType<typeof reach>) => r.reached.map((x) => [x.elementId, 
 
 describe('policies', () => {
   it('exposes both labelled policies', () => {
-    expect(POLICIES.map((p) => p.id)).toEqual(['enterarch-impact-v1', 'enterarch-structural-v1']);
-    expect(getPolicy('enterarch-impact-v1')).toBe(IMPACT_POLICY);
+    expect(POLICIES.map((p) => p.id)).toEqual(['hexarch-impact-v1', 'hexarch-structural-v1']);
+    expect(getPolicy('hexarch-impact-v1')).toBe(IMPACT_POLICY);
     expect(getPolicy('nope')).toBeUndefined();
     expect(IMPACT_POLICY.description).toMatch(/HEXarch convention/);
     expect(IMPACT_POLICY.description).toMatch(/composition/);
@@ -51,7 +51,7 @@ describe('reach', () => {
       { relationshipId: 'r2', from: 'B', to: 'C', relationshipType: 'serving' },
     ]);
     expect(r.reached[1].seed).toBe('A');
-    expect(r).toMatchObject({ policyId: 'enterarch-impact-v1', direction: 'downstream', cutoff: false, cycles: [] });
+    expect(r).toMatchObject({ policyId: 'hexarch-impact-v1', direction: 'downstream', cutoff: false, cycles: [] });
   });
 
   it('upstream follows the policy backwards', () => {
@@ -181,7 +181,7 @@ describe('reach', () => {
     ]);
     expect(ids(reach(p, { seeds: ['A'], policy: IMPACT_POLICY, relationshipTypes: ['serving'] }))).toEqual([['B', 1]]);
     expect(ids(reach(p, { seeds: ['A'], policy: DEPENDENCY_POLICY }))).toEqual([['B', 1]]);
-    expect(reach(p, { seeds: ['A'], policy: DEPENDENCY_POLICY }).policyId).toBe('enterarch-structural-v1');
+    expect(reach(p, { seeds: ['A'], policy: DEPENDENCY_POLICY }).policyId).toBe('hexarch-structural-v1');
   });
 
   it('multi-seed results are independent of seed and insertion order', () => {

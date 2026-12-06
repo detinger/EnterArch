@@ -709,7 +709,7 @@ export function buildSecurity(): Project {
         id: 'gv-idp',
         name: 'What fails with the identity provider',
         documentation: 'Everything the workforce identity provider’s failure reaches under the impact policy, four steps out. Compare it with the outage scenario, where the break-glass tools stop the spread.',
-        query: { focus: { elementIds: ['ac-idp'], direction: 'downstream', depth: 4, policyId: 'enterarch-impact-v1' } },
+        query: { focus: { elementIds: ['ac-idp'], direction: 'downstream', depth: 4, policyId: 'hexarch-impact-v1' } },
         layout: { kind: 'layered' },
       },
       {
@@ -797,7 +797,7 @@ export const SECURITY_SCENARIOS: ExampleScenario[] = [
       mode: 'impact-propagation',
       params: {
         seeds: [{ elementId: 'ac-idp', time: 0 }],
-        policyId: 'enterarch-impact-v1',
+        policyId: 'hexarch-impact-v1',
         delays: {
           serving: { kind: 'uniform', min: 0.05, max: 0.25 },
           assignment: { kind: 'fixed', value: 0.05 },

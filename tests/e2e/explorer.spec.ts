@@ -33,7 +33,8 @@ test('generated views: catalogue, focus input, save definition, create an editab
   // A focus view explains what it needs, then resolves once a focus is chosen.
   await page.getByRole('navigation', { name: 'View catalogue' }).getByRole('button', { name: /Impact tree/ }).click();
   await expect(page.locator('.callout').filter({ hasText: /focus/i })).toBeVisible();
-  await page.getByLabel('Focus elements: choose to add').selectOption('fac-dc');
+  await page.getByLabel('Focus elements', { exact: true }).fill('Campus data centre');
+  await page.getByRole('listbox', { name: 'Focus elements: results' }).getByRole('option', { name: /Campus data centre/ }).click();
   await expect(diagram.locator('svg g.am-node').first()).toBeVisible();
   const shown = await diagram.locator('svg g.am-node').count();
   expect(shown).toBeGreaterThan(3);

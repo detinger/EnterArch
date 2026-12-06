@@ -125,7 +125,7 @@ describe('Monte Carlo risk: propagation', () => {
       { elementId: 'A', probability: 1, impact: fixed(10) },
       { elementId: 'C', probability: 1, impact: fixed(10) },
     ];
-    const depth2 = runRisk(model, params({ risks, samples: 100, dependence: { kind: 'propagate', policyId: 'enterarch-impact-v1', maxDepth: 2, affectedImpact } }));
+    const depth2 = runRisk(model, params({ risks, samples: 100, dependence: { kind: 'propagate', policyId: 'hexarch-impact-v1', maxDepth: 2, affectedImpact } }));
     // A and C both reach B (C via the junction) and D; E is three steps away.
     expect(depth2.summary).toMatchObject({ mean: 26, sd: 0, min: 26, max: 26 });
     expect(depth2.perElement.map((e) => [e.elementId, e.occurrenceRate, e.meanLoss])).toEqual([
@@ -143,7 +143,7 @@ describe('Monte Carlo risk: propagation', () => {
     ]);
     expect(depth2.conventions!.some((c) => c.startsWith('Dependence: propagate') && c.includes('even when several occurring risks reach it'))).toBe(true);
 
-    const depth3 = runRisk(model, params({ risks, samples: 100, dependence: { kind: 'propagate', policyId: 'enterarch-impact-v1', maxDepth: 3, affectedImpact } }));
+    const depth3 = runRisk(model, params({ risks, samples: 100, dependence: { kind: 'propagate', policyId: 'hexarch-impact-v1', maxDepth: 3, affectedImpact } }));
     expect(depth3.summary.mean).toBe(126);
   });
 
@@ -152,7 +152,7 @@ describe('Monte Carlo risk: propagation', () => {
       { elementId: 'A', probability: 0.3, impact: fixed(10) },
       { elementId: 'C', probability: 0.4, impact: fixed(10) },
     ];
-    const prop = runRisk(model, params({ risks, dependence: { kind: 'propagate', policyId: 'enterarch-impact-v1', maxDepth: 2, affectedImpact: { B: fixed(5), D: fixed(1) } } }));
+    const prop = runRisk(model, params({ risks, dependence: { kind: 'propagate', policyId: 'hexarch-impact-v1', maxDepth: 2, affectedImpact: { B: fixed(5), D: fixed(1) } } }));
     const indep = runRisk(model, params({ risks }));
     const rate = (r: RiskRunRecord, id: string) => r.perElement.find((e) => e.elementId === id)!.occurrenceRate;
     expect(prop.summary.mean).toBeCloseTo(10 * rate(prop, 'A') + 10 * rate(prop, 'C') + 6 * prop.summary.pAnyLoss, 9);
@@ -208,7 +208,7 @@ describe('Monte Carlo risk: determinism, stepping and cancellation', () => {
         { elementId: 'C', probability: 0.3, impact: { kind: 'normal', mean: 3, sd: 1, nonNegative: true } },
         { elementId: 'D', probability: 0.1, impact: { kind: 'lognormal', mu: 1, sigma: 0.4 } },
       ],
-      dependence: { kind: 'propagate', policyId: 'enterarch-impact-v1', maxDepth: 3, affectedImpact: { B: { kind: 'uniform', min: 1, max: 2 }, E: { kind: 'exponential', mean: 4 } } },
+      dependence: { kind: 'propagate', policyId: 'hexarch-impact-v1', maxDepth: 3, affectedImpact: { B: { kind: 'uniform', min: 1, max: 2 }, E: { kind: 'exponential', mean: 4 } } },
       samples: 5000,
     });
 
@@ -222,7 +222,7 @@ describe('Monte Carlo risk: determinism, stepping and cancellation', () => {
     const q: RiskParams = {
       ...p,
       risks: [...p.risks].reverse(),
-      dependence: { kind: 'propagate', policyId: 'enterarch-impact-v1', maxDepth: 3, affectedImpact: { E: { kind: 'exponential', mean: 4 }, B: { kind: 'uniform', min: 1, max: 2 } } },
+      dependence: { kind: 'propagate', policyId: 'hexarch-impact-v1', maxDepth: 3, affectedImpact: { E: { kind: 'exponential', mean: 4 }, B: { kind: 'uniform', min: 1, max: 2 } } },
     };
     const { params: _a, ...a } = runRisk(model, p);
     const { params: _b, ...b } = runRisk(shuffled, q);
@@ -380,7 +380,7 @@ describe('Monte Carlo risk: validation, defaults and CSV', () => {
     const lines = csv.trimEnd().split('\n');
     for (const expected of [
       '# mode: monte-carlo-risk',
-      '# engine: enterarch-risk-engine/0.1.0',
+      '# engine: hexarch-risk-engine/0.1.0',
       '# loss unit: EUR',
       '# samples: 200 of 200',
       '# dependence: independent',
