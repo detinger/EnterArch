@@ -1,4 +1,4 @@
-import type { Project, RelationshipType } from '@enterarch/archimate-core';
+import type { Project, RelationshipType } from '@hexarch/archimate-core';
 import { buildPropagationGraph, compareIds, type PropagationGraph } from './graph.ts';
 import type { TraversalPolicy } from './policy.ts';
 

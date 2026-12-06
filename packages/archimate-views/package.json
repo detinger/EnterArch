@@ -1,5 +1,5 @@
 {
-  "name": "@enterarch/archimate-views",
+  "name": "@hexarch/archimate-views",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -9,10 +9,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@enterarch/analysis": "*",
-    "@enterarch/archimate-core": "*"
+    "@hexarch/analysis": "*",
+    "@hexarch/archimate-core": "*"
   },
   "devDependencies": {
-    "@enterarch/archimate-rules": "*"
+    "@hexarch/archimate-rules": "*"
   }
 }

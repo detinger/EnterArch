@@ -6,8 +6,8 @@ import {
   type Project,
   type Relationship,
   type RelationshipTypeId,
-} from '@enterarch/archimate-core';
-import { PLATEAU_TYPE, compareIds } from '@enterarch/analysis';
+} from '@hexarch/archimate-core';
+import { PLATEAU_TYPE, compareIds } from '@hexarch/analysis';
 import { failingCriterion, stateScope } from './filter.ts';
 import { resolveFocus } from './focus.ts';
 import { sortInQueryOrder } from './order.ts';
@@ -94,10 +94,10 @@ function hop(project: Project, idx: Index, from: string, rule: ExpandRule): { id
  * Resolve a generated-view query against the model (PLAN.md 2.4). Deterministic: the same
  * project and query always give the same result, whatever the insertion order of the model.
  *
- * Semantics (EnterArch convention):
+ * Semantics (HEXarch convention):
  * 1. Candidates are all non-junction elements.
  * 2. If `architectureState` names a plateau, candidates are that plateau and its
- *    architecture-state members (STATE_MEMBERSHIP in @enterarch/analysis). If it names an
+ *    architecture-state members (STATE_MEMBERSHIP in @hexarch/analysis). If it names an
  *    element that is not a plateau, or nothing in the model, a warning is given and the
  *    result is empty.
  * 3. "match" = candidates passing domains, aspects, elementTypes, properties (all must hold)

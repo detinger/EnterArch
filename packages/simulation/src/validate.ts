@@ -1,5 +1,5 @@
-import { JUNCTION_TYPE, type Project } from '@enterarch/archimate-core';
-import { getPolicy, IMPACT_POLICY } from '@enterarch/analysis';
+import { JUNCTION_TYPE, type Project } from '@hexarch/archimate-core';
+import { getPolicy, IMPACT_POLICY } from '@hexarch/analysis';
 import type { ImpactScenarioParams } from './types.ts';
 
 const RELATIONSHIP_TYPES = new Set(Object.keys(IMPACT_POLICY.byType));

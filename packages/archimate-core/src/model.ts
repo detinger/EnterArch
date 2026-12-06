@@ -117,7 +117,7 @@ export type ViewConnection = z.infer<typeof ViewConnectionSchema>;
 
 /**
  * Domain-band backdrop baked into a view when it is created from a domain-bands generated view
- * (EnterArch projection, not ArchiMate notation). A frozen snapshot: it is not re-laid-out when
+ * (HEXarch projection, not ArchiMate notation). A frozen snapshot: it is not re-laid-out when
  * the view is edited, and the Modeler can show or hide it.
  */
 export const ViewBandSchema = z.object({
@@ -133,7 +133,7 @@ export const ViewSchema = z.object({
   id: z.string().min(1),
   name: z.string().max(300),
   kind: z.enum(['manual']).default('manual'),
-  /** EnterArch viewpoint/template id; official viewpoints are identified by source in the catalogue. */
+  /** HEXarch viewpoint/template id; official viewpoints are identified by source in the catalogue. */
   viewpoint: z.string().optional(),
   documentation: z.string().max(100_000).default(''),
   nodes: z.array(ViewNodeSchema).default([]),
@@ -219,7 +219,7 @@ export const GeneratedViewSchema = z.object({
 });
 export type GeneratedView = z.infer<typeof GeneratedViewSchema>;
 
-/** Simulation modes (PLAN.md 2.6). Parameters are typed per mode in @enterarch/simulation. */
+/** Simulation modes (PLAN.md 2.6). Parameters are typed per mode in @hexarch/simulation. */
 export const SimulationModeSchema = z.enum(['impact-propagation', 'behaviour', 'migration', 'monte-carlo-risk', 'capacity']);
 export type SimulationMode = z.infer<typeof SimulationModeSchema>;
 
@@ -251,7 +251,7 @@ export const ProjectSchema = z.object({
   views: z.array(ViewSchema),
   /** Saved generated-view definitions (query + layout). Resolved against the model when shown. */
   generatedViews: z.array(GeneratedViewSchema).default([]),
-  /** EnterArch-only overlay data (scenarios); kept outside the semantic graph. */
+  /** HEXarch-only overlay data (scenarios); kept outside the semantic graph. */
   scenarios: z.array(ScenarioSchema).default([]),
   /**
    * Where the project came from when it was created by an import or edition migration

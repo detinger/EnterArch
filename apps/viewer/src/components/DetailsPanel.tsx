@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Layers } from 'lucide-react';
-import { isEditionSupported, relationshipType, type Element, type Project, type Property, type Relationship, type View } from '@enterarch/archimate-core';
-import type { NotationTheme } from '@enterarch/archimate-notation';
-import { TypePreview } from '@enterarch/archimate-renderer';
-import type { PublishBundle } from '@enterarch/publisher/read';
+import { isEditionSupported, relationshipType, type Element, type Project, type Property, type Relationship, type View } from '@hexarch/archimate-core';
+import type { NotationTheme } from '@hexarch/archimate-notation';
+import { TypePreview } from '@hexarch/archimate-renderer';
+import type { PublishBundle } from '@hexarch/publisher/read';
 import { conceptName, domainName, elementDomain, safeTypeLabel, type ModelIndex } from '../model-index.ts';
 import { formatDate } from './Header.tsx';
 

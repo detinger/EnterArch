@@ -161,16 +161,16 @@ describe('parse: extensions from other namespaces', () => {
   const model = parseOk('extensions.xml');
   it('keeps extension elements and attributes with their namespace declarations', () => {
     const byPath = new Map(model.preserved.map((p) => [p.path, p.xml]));
-    expect(byPath.get('model/@')).toBe('xmlns:ext="urn:x-enterarch:test-extension" ext:owner="Modelling guild"');
+    expect(byPath.get('model/@')).toBe('xmlns:ext="urn:x-hexarch:test-extension" ext:owner="Modelling guild"');
     expect(byPath.get('model/#any')).toBe(
-      '<ext:note xmlns:ext="urn:x-enterarch:test-extension" kind="model">Model-level extension.</ext:note><ext:audit xmlns:ext="urn:x-enterarch:test-extension"><ext:entry by="R. Okafor" on="2026-11-30">Created</ext:entry><ext:entry by="L. Brandt" on="2026-12-01">Reviewed</ext:entry></ext:audit>',
+      '<ext:note xmlns:ext="urn:x-hexarch:test-extension" kind="model">Model-level extension.</ext:note><ext:audit xmlns:ext="urn:x-hexarch:test-extension"><ext:entry by="R. Okafor" on="2026-11-30">Created</ext:entry><ext:entry by="L. Brandt" on="2026-12-01">Reviewed</ext:entry></ext:audit>',
     );
     expect(byPath.get("model/elements/element[@identifier='x-service']/#any")).toBe(
-      '<note xmlns="urn:x-enterarch:test-extension" kind="default-namespace">Declared with a default namespace.</note>',
+      '<note xmlns="urn:x-hexarch:test-extension" kind="default-namespace">Declared with a default namespace.</note>',
     );
     expect(byPath.get('model/organizations/item[1]/@')).toBe('identifier="x-folder"');
     expect(byPath.get('model/organizations/item[1]/#any')).toContain('Folder note.');
-    expect(byPath.get("model/views/diagrams/view[@identifier='x-view']//node[@identifier='x-n1']/@")).toBe('xmlns:ext="urn:x-enterarch:test-extension" ext:reviewed="true"');
+    expect(byPath.get("model/views/diagrams/view[@identifier='x-view']//node[@identifier='x-n1']/@")).toBe('xmlns:ext="urn:x-hexarch:test-extension" ext:reviewed="true"');
   });
 });
 

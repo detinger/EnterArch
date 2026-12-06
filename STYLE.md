@@ -1,4 +1,4 @@
-# EnterArch — STYLE.md
+# HEXarch — STYLE.md
 
 > Interface and notation specification. Pair with [PLAN.md](PLAN.md). ArchiMate 4 (C260) is the default authoring edition. The notation gate applies to every surface and takes precedence over interface styling. This guide inherits the SEM Lab interface system from the local project copy.
 
@@ -36,6 +36,7 @@ Use semantic CSS variables throughout components. Keep palette values in a centr
 | `--primary-hover` | `#184d72` | `#7ab9e3` | Solid primary button hover |
 | `--primary-soft` | `#e3eef7` | `#16314a` | Selected navigation, controls, explanatory panels |
 | `--primary-strong` | `#123b59` | `#a8d3ef` | Emphasized text within primary-tinted content |
+| `--brand` | `#3e9686` | `#5bb5a4` | Product mark and the “HEX” of the wordmark only; never for actions or state |
 | `--accent` | `#d9822b` | `#f0a457` | Special actions, active simulation, achievements |
 | `--accent-soft` | `#fbeedd` | `#3a2a17` | Soft accent badges |
 
@@ -90,7 +91,7 @@ Use monospace for code, identifiers, traces, and keyboard shortcuts. Inline `cod
 
 ## 4. Spacing, shape, and elevation
 
-The inherited spacing scale applies to EnterArch interface components.
+The inherited spacing scale applies to HEXarch interface components.
 
 | Spacing | Typical use |
 | --- | --- |
@@ -160,7 +161,7 @@ Use `minmax(0, 1fr)`, `min-width: 0`, and `min-height: 0` in flexible workspaces
 | 900px | Two- and three-column utility grids become one column; reference index moves above content |
 | 820px | Sidebar becomes a horizontal, scrollable navigation row; labels and group headings are hidden; page padding becomes `18px 16px 40px`; inspector moves below the canvas |
 
-At the smallest modeler breakpoint, canvas and inspector rows should be defined as `minmax(320px, 1fr)` and `minmax(280px, 45vh)`. This is a dense research-workspace layout. **Transfer recommendation:** check EnterArch's smallest supported screen and scrolling behavior instead of assuming these minimum heights fit every phone.
+At the smallest modeler breakpoint, canvas and inspector rows should be defined as `minmax(320px, 1fr)` and `minmax(280px, 45vh)`. This is a dense research-workspace layout. **Transfer recommendation:** check HEXarch's smallest supported screen and scrolling behavior instead of assuming these minimum heights fit every phone.
 
 ## 6. Component recipes
 
@@ -229,7 +230,7 @@ Disabled buttons use 50% opacity and a not-allowed cursor. Focused inputs use a 
 
 ### Product mark
 
-Use the inherited 30px primary square, 8px corner radius, 20px high-contrast original mark, 15px wordmark and 11px subtitle. Use an original abstract architecture motif. Use Lucide outline icons at 18px for navigation, 16px for buttons and 13–14px for compact actions. Draw modelling palette symbols from the reviewed ArchiMate registry.
+The mark is two nested hexagon outlines around a solid hexagon core, pointy side up, drawn in `--brand` on the page background with no tile behind it (geometry in `apps/studio/public/icon.svg`; Studio's `BrandMark` and the viewer's `ProductMark` repeat it). Show it at 30px beside a 15px bold wordmark, “HEXarch”, with “HEX” in `--brand` and “arch” in the text colour, and an 11px subtitle, “Enterprise Architecture Studio”. The favicon is the same mark on a transparent background; the Apple touch icon puts it on white. Slogan: “Model complexity. Design clarity.” Use Lucide outline icons at 18px for navigation, 16px for buttons and 13–14px for compact actions. Draw modelling palette symbols from the reviewed ArchiMate registry.
 
 ### Recommended sidebar
 
@@ -353,6 +354,7 @@ The theme layer carries the inherited UI and chart values. Canvas background, se
   --primary-hover: #184d72;
   --primary-soft: #e3eef7;
   --primary-strong: #123b59;
+  --brand: #3e9686;
   --accent: #d9822b;
   --accent-soft: #fbeedd;
   --error: #c0392b;
@@ -403,6 +405,7 @@ The theme layer carries the inherited UI and chart values. Canvas background, se
   --primary-hover: #7ab9e3;
   --primary-soft: #16314a;
   --primary-strong: #a8d3ef;
+  --brand: #5bb5a4;
   --accent: #f0a457;
   --accent-soft: #3a2a17;
   --error: #f2776a;

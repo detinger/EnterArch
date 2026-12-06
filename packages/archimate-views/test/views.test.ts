@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addConnectionToView, addElement, addNodeToView, addRelationship, createProject, getEdition, type Project } from '@enterarch/archimate-core';
+import { addConnectionToView, addElement, addNodeToView, addRelationship, createProject, getEdition, type Project } from '@hexarch/archimate-core';
 import { applyViewFilter, domainAspectMatrix, domainBandLayout, relationshipMatrix, typeCoverage } from '../src/index.ts';
 
 function sample(): { p: Project; viewId: string } {

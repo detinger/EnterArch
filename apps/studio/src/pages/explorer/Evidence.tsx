@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { JUNCTION_TYPE, typeLabel, type Project } from '@enterarch/archimate-core';
-import { TypePreview } from '@enterarch/archimate-renderer';
+import { JUNCTION_TYPE, typeLabel, type Project } from '@hexarch/archimate-core';
+import { TypePreview } from '@hexarch/archimate-renderer';
 import { useStudio } from '../../state/store.ts';
 import { useNotationTheme } from '../../lib/util.ts';
 import { useRevealInModeler } from '../common.tsx';

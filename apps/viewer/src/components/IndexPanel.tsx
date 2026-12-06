@@ -1,6 +1,6 @@
 import { useMemo, useState, type RefObject } from 'react';
 import { Layers, Search } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 import { searchConcepts, type ModelIndex } from '../model-index.ts';
 
 export function IndexPanel(props: {

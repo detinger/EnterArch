@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createProject, legacy32NamesFor, legacy32TypeFor, type Element, type Project } from '@enterarch/archimate-core';
+import { createProject, legacy32NamesFor, legacy32TypeFor, type Element, type Project } from '@hexarch/archimate-core';
 import { describe, expect, it } from 'vitest';
 import { applyMigration, ARCHI_IMPORT_NOTE, exportArchimate3, parseExchangeXml, planMigration, SPECIALIZATION_PROPERTY_ID } from '../src/index.ts';
 import { XSD_SKIP_REASON, parseOk, validateXsd } from './helpers.ts';

@@ -1,4 +1,4 @@
-import type { DomainId, RelationshipTypeId, ReviewStatus, SourceRef } from '@enterarch/archimate-core';
+import type { DomainId, RelationshipTypeId, ReviewStatus, SourceRef } from '@hexarch/archimate-core';
 import type { GlyphId } from './glyphs.ts';
 
 /**
@@ -7,8 +7,8 @@ import type { GlyphId } from './glyphs.ts';
  * the style of C226 conventions, awaiting human review against authorized C260 figures.
  */
 
-/** Single source: the project contract in @enterarch/archimate-core records this revision. */
-export { NOTATION_REVISION } from '@enterarch/archimate-core';
+/** Single source: the project contract in @hexarch/archimate-core records this revision. */
+export { NOTATION_REVISION } from '@hexarch/archimate-core';
 
 export type OutlineKind =
   /** Square-cornered rectangle (structure elements). */
@@ -40,14 +40,14 @@ export interface ElementNotation {
   variants: ('box' | 'icon')[];
   status: ReviewStatus;
   sources: SourceRef[];
-  /** Which attributes the source requires vs. which are EnterArch choices. */
+  /** Which attributes the source requires vs. which are HEXarch choices. */
   attributeBasis: { outline: 'source' | 'unresolved'; glyph: 'source' | 'unresolved'; fill: 'application-choice' };
   note: string;
 }
 
 const PLACEHOLDER: SourceRef = {
-  kind: 'enterarch',
-  title: 'EnterArch placeholder geometry in the style of C226 notation',
+  kind: 'hexarch',
+  title: 'HEXarch placeholder geometry in the style of C226 notation',
   note: 'Not traced from authorized figures. C260 figure locator pending (Phase 0).',
 };
 
@@ -183,7 +183,7 @@ export function relationshipEnds(
 }
 
 /**
- * Diagram colour roles. Fills are an EnterArch application choice following common
+ * Diagram colour roles. Fills are a HEXarch application choice following common
  * ArchiMate practice; colour is not treated as a normative notation attribute here.
  * Dark theme keeps element fills (no inversion) on a dark neutral surface.
  */

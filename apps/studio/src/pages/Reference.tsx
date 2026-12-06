@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ASPECT_LABELS, getEdition, legacy32NamesFor, MAPPING_32_TO_4, typeLabel, type ReviewStatus, type SourceRef } from '@enterarch/archimate-core';
+import { ASPECT_LABELS, getEdition, legacy32NamesFor, MAPPING_32_TO_4, typeLabel, type ReviewStatus, type SourceRef } from '@hexarch/archimate-core';
 import { Link } from 'react-router-dom';
 import { LESSONS } from '../learn/lessons.ts';
-import { allRules, buildMatrix, RELATIONSHIP_LETTERS, RELATIONSHIP_ORDER, RULES_PACKAGE } from '@enterarch/archimate-rules';
-import { TypePreview } from '@enterarch/archimate-renderer';
-import { AREA_LABELS, CAPABILITIES, coverageReport, type CoverageArea } from '@enterarch/conformance';
+import { allRules, buildMatrix, RELATIONSHIP_LETTERS, RELATIONSHIP_ORDER, RULES_PACKAGE } from '@hexarch/archimate-rules';
+import { TypePreview } from '@hexarch/archimate-renderer';
+import { AREA_LABELS, CAPABILITIES, coverageReport, type CoverageArea } from '@hexarch/conformance';
 import { revealInMain, useNotationTheme } from '../lib/util.ts';
 import { PageHeader } from './common.tsx';
 import { PrereleaseNotice } from '../shell/Shell.tsx';
@@ -123,7 +123,7 @@ export function ReferencePage() {
                           <th style={{ width: 52 }} aria-label="Symbol" />
                           <th>Type</th>
                           <th>Aspect</th>
-                          <th>Meaning (EnterArch wording)</th>
+                          <th>Meaning (HEXarch wording)</th>
                           <th>In Archi (3.2)</th>
                           <th>In lessons</th>
                           <th>Status</th>

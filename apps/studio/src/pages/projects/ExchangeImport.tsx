@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { CircleAlert, CircleCheck, Download, TriangleAlert } from 'lucide-react';
-import { createId, typeLabel, type Project } from '@enterarch/archimate-core';
-import { countBySeverity } from '@enterarch/archimate-rules';
-import { applyMigration, parseExchangeXml, planMigration, type ElementAction, type ImportIssue, type MigrationDecisions, type MigrationOutcome, type MigrationPlan, type ParseResult, type RelationshipAction } from '@enterarch/io';
+import { createId, typeLabel, type Project } from '@hexarch/archimate-core';
+import { countBySeverity } from '@hexarch/archimate-rules';
+import { applyMigration, parseExchangeXml, planMigration, type ElementAction, type ImportIssue, type MigrationDecisions, type MigrationOutcome, type MigrationPlan, type ParseResult, type RelationshipAction } from '@hexarch/io';
 import { Dialog } from '../../components/Overlay.tsx';
 import { downloadBlob, downloadText } from '../../lib/util.ts';
 

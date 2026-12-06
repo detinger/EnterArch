@@ -1,4 +1,4 @@
-import { legacy32TypeFor, type Element, type Legacy32MappingKind, type Project, type Property } from '@enterarch/archimate-core';
+import { legacy32TypeFor, type Element, type Legacy32MappingKind, type Project, type Property } from '@hexarch/archimate-core';
 import { serializeExchangeXml } from './exchange.ts';
 import type { ExchangeConnection, ExchangeElement, ExchangeModel, ExchangeNode, ExchangeProperty, ExchangePropertyDefinition, ExchangeRelationship, ExchangeView, ImportIssue, LangString } from './types.ts';
 import { EXCHANGE_UNNAMED_ELEMENT_TYPES, isExchangeElementType, kebabToPascal } from './vocabulary.ts';
@@ -9,7 +9,7 @@ import { EXCHANGE_UNNAMED_ELEMENT_TYPES, isExchangeElementType, kebabToPascal } 
  *
  * The file follows the pinned 3.1 exchange schemas (3.2 content uses the same schemas) and the
  * structure Archi's importer expects: an elements block, integer coordinates, and nodes and
- * connections that refer to existing elements, relationships and nodes. EnterArch has no 3.2 rule
+ * connections that refer to existing elements, relationships and nodes. HEXarch has no 3.2 rule
  * set, so relationships are written as they are; Archi's validator lists any that 3.2 does not
  * allow.
  */
@@ -250,18 +250,18 @@ export function exportArchimate3(project: Project, opts: { now?: string; appVers
         bendpoints: c.bendpoints.map((b) => ({ x: Math.round(b.x + dx), y: Math.round(b.y + dy) })),
       });
     }
-    if (v.viewpoint) issues.add('viewpoint-not-exported', 'info', v.id, (n) => `EnterArch viewpoints of ${plural(n, 'view were', 'views were')} not written; 3.2 viewpoints differ.`);
+    if (v.viewpoint) issues.add('viewpoint-not-exported', 'info', v.id, (n) => `HEXarch viewpoints of ${plural(n, 'view were', 'views were')} not written; 3.2 viewpoints differ.`);
     views.push({ identifier: ids.take(v.id, 'view'), type: 'Diagram', names: [{ value: v.name || 'Untitled view' }], documentation: text(v.documentation), properties: [], nodes, connections });
   }
   summary.views = views.length;
 
-  if (project.generatedViews.length) issues.add('generated-views-not-exported', 'info', null, () => `${plural(project.generatedViews.length, 'generated view definition was', 'generated view definitions were')} not written; they are EnterArch queries, not diagrams.`);
-  if (project.scenarios.length) issues.add('scenarios-not-exported', 'info', null, () => `${plural(project.scenarios.length, 'simulation scenario was', 'simulation scenarios were')} not written; scenarios are EnterArch-only.`);
+  if (project.generatedViews.length) issues.add('generated-views-not-exported', 'info', null, () => `${plural(project.generatedViews.length, 'generated view definition was', 'generated view definitions were')} not written; they are HEXarch queries, not diagrams.`);
+  if (project.scenarios.length) issues.add('scenarios-not-exported', 'info', null, () => `${plural(project.scenarios.length, 'simulation scenario was', 'simulation scenarios were')} not written; scenarios are HEXarch-only.`);
   if (Object.values(project.elements).some((e) => e.domainContext)) issues.add('context-in-type', 'info', null, () => 'Domain contexts are expressed through the 3.2 layer types (for example Process with the application context becomes Application Process).');
-  issues.add('rules-not-checked', 'info', null, () => 'EnterArch has no ArchiMate 3.2 rule set, so relationships are written as they are. Archi imports them without checking; run its validator to list any that 3.2 does not allow.');
+  issues.add('rules-not-checked', 'info', null, () => 'HEXarch has no ArchiMate 3.2 rule set, so relationships are written as they are. Archi imports them without checking; run its validator to list any that 3.2 does not allow.');
 
   const modelProps: ExchangeProperty[] = [
-    { definitionRef: defFor('Exported from'), values: [{ value: `EnterArch${opts.appVersion ? ` ${opts.appVersion}` : ''}: ArchiMate 4 project (provisional inventory), revision ${project.revision}` }] },
+    { definitionRef: defFor('Exported from'), values: [{ value: `HEXarch${opts.appVersion ? ` ${opts.appVersion}` : ''}: ArchiMate 4 project (provisional inventory), revision ${project.revision}` }] },
   ];
   if (opts.now) modelProps.push({ definitionRef: defFor('Exported at'), values: [{ value: opts.now }] });
 
@@ -291,7 +291,7 @@ export function exportArchimate3(project: Project, opts: { now?: string; appVers
  * file with "Package with uri … not found".
  */
 export const ARCHI_IMPORT_NOTE =
-  'ArchiMate 3.2 model in the Open Group exchange format, written by EnterArch. ' +
+  'ArchiMate 3.2 model in the Open Group exchange format, written by HEXarch. ' +
   'In Archi use File > Import > Model From Open Exchange File... ' +
   'File > Open and Import > Another Model Into Selected Model... read only Archi\'s own .archimate files and fail with "Package with uri ... not found".';
 

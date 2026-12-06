@@ -1,5 +1,5 @@
 /**
- * @enterarch/conformance — the versioned coverage manifest, the P0 release gate and the
+ * @hexarch/conformance — the versioned coverage manifest, the P0 release gate and the
  * capability-evidence manifest (PLAN.md 4.2, 4.4, 6.3).
  *
  * Every record in the edition inventory, rule package and notation registry carries a
@@ -7,9 +7,9 @@
  * authorized specification. Until then, builds are pre-release and must name their
  * incomplete scope; this module produces that statement.
  */
-import { getEdition, JUNCTION_TYPE, MAPPING_32_TO_4, type EditionId, type ReviewStatus } from '@enterarch/archimate-core';
-import { ELEMENT_NOTATION_4, NOTATION_REVISION, RELATIONSHIP_NOTATION_4 } from '@enterarch/archimate-notation';
-import { allRules, RULES_PACKAGE } from '@enterarch/archimate-rules';
+import { getEdition, JUNCTION_TYPE, MAPPING_32_TO_4, type EditionId, type ReviewStatus } from '@hexarch/archimate-core';
+import { ELEMENT_NOTATION_4, NOTATION_REVISION, RELATIONSHIP_NOTATION_4 } from '@hexarch/archimate-notation';
+import { allRules, RULES_PACKAGE } from '@hexarch/archimate-rules';
 
 export const COVERAGE_REPORT_VERSION = 1;
 
@@ -112,11 +112,11 @@ export function coverageReport(edition: EditionId = 'archimate-4'): CoverageRepo
   const incompleteScope = [
     `Edition ${ed.name}: ${totals.reviewed} of ${rows.length} coverage records are reviewed against the authorized specification.`,
     `Element and relationship inventory: derived from the publisher’s public change list and secondary sources (${ed.elementTypes.length} element types).`,
-    `Semantic rules: EnterArch-authored provisional patterns (${RULES_PACKAGE.revision}); not C260 Appendix B.`,
+    `Semantic rules: HEXarch-authored provisional patterns (${RULES_PACKAGE.revision}); not C260 Appendix B.`,
     `Notation: application-drawn symbols (${NOTATION_REVISION}); not compared with official figures.`,
     'Common Domain symbols and junction rules are unresolved in public sources.',
     'Exchange XML: import of ArchiMate 3.x files with a provisional 3.x → 4 migration, and export as ArchiMate 3.2 for Archi, as an Archi model file or exchange XML; tested with original fixtures and the schemas, not yet opened in Archi by a test. Archi .archimate files (model version 4 and later) are read and written; older Archi files are refused.',
-    'Not yet available: the ArchiMate 4 viewpoint catalogue (needs the licensed text); challenges filter views with EnterArch-generated views instead.',
+    'Not yet available: the ArchiMate 4 viewpoint catalogue (needs the licensed text); challenges filter views with HEXarch-generated views instead.',
     'Published files replay the impact, behaviour and migration runs the publisher includes; scenarios cannot be run inside the offline viewer.',
   ];
   return {
@@ -154,7 +154,7 @@ export const CAPABILITIES: Capability[] = [
   { id: 'inventory-4', module: 'Core', title: 'ArchiMate 4 provisional inventory (42 element types, 11 relationships) with per-record status and sources', status: 'partial', evidence: ['packages/archimate-core/test/core.test.ts', 'packages/conformance/test/conformance.test.ts'], note: 'Provisional: not reviewed against the licensed C260 text.' },
   { id: 'history', module: 'Core', title: 'Transactional edit history: one undo reverts a combined graph and view change', status: 'available', evidence: ['packages/archimate-core/test/core.test.ts'] },
   { id: 'remove-vs-delete', module: 'Core', title: 'Remove from view keeps the concept; delete from model cascades with an impact preview', status: 'available', evidence: ['packages/archimate-core/test/core.test.ts'] },
-  { id: 'rules', module: 'Validator', title: 'One rule engine for palette, connect menus, validation, import and publish', status: 'partial', evidence: ['packages/archimate-rules/test/rules.test.ts'], note: 'EnterArch-authored provisional patterns, not Appendix B.' },
+  { id: 'rules', module: 'Validator', title: 'One rule engine for palette, connect menus, validation, import and publish', status: 'partial', evidence: ['packages/archimate-rules/test/rules.test.ts'], note: 'HEXarch-authored provisional patterns, not Appendix B.' },
   { id: 'validator', module: 'Validator', title: 'Errors, warnings, recommendations and info with repairs; commits refused on new Errors', status: 'available', evidence: ['packages/archimate-rules/test/rules.test.ts'] },
   { id: 'notation', module: 'Renderer', title: 'Single notation registry and pure SVG scene shared by editor, viewer and export', status: 'partial', evidence: ['packages/archimate-renderer/test/renderer.test.ts'], note: 'Symbols unresolved until compared with official figures.' },
   { id: 'modeler', module: 'Modeler', title: 'React Flow modeler: palette drop, rule-filtered keyboard connection, undo/redo, autosave and reopen after reload', status: 'available', evidence: ['tests/e2e/studio-slice.spec.ts'] },
@@ -168,7 +168,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Generated views: catalogue of saved queries and layouts, resolved live, explained per element, saved or turned into editable views',
     status: 'partial',
     evidence: ['packages/archimate-views/test/query.test.ts', 'packages/archimate-views/test/catalogue.test.ts', 'tests/e2e/explorer.spec.ts'],
-    note: 'EnterArch-generated catalogue only; the C260 example viewpoints need the licensed text.',
+    note: 'HEXarch-generated catalogue only; the C260 example viewpoints need the licensed text.',
   },
   { id: 'layout', module: 'MultiView', title: 'Deterministic domain-band, layered, tree and grid layout; arrange as one undoable command', status: 'available', evidence: ['packages/archimate-views/test/layout.test.ts', 'tests/e2e/explorer.spec.ts'] },
   {
@@ -186,7 +186,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Property metrics and heatmap with method, thresholds, units and unknown values; architecture-state comparison',
     status: 'available',
     evidence: ['packages/analysis/test/properties.test.ts', 'packages/analysis/test/states.test.ts', 'tests/e2e/explorer.spec.ts'],
-    note: 'State membership is an EnterArch convention (plateau composes or aggregates the element), shown next to results.',
+    note: 'State membership is a HEXarch convention (plateau composes or aggregates the element), shown next to results.',
   },
   { id: 'drill-through', module: 'Results', title: 'Drill-through from matrices, bands, results and analysis to the elements, propagation paths and the Modeler', status: 'available', evidence: ['tests/e2e/explorer.spec.ts', 'tests/e2e/studio-slice.spec.ts'] },
   { id: 'sim-impact', module: 'Simulation', title: 'Deterministic discrete-event impact propagation with seed, trace and run provenance', status: 'available', evidence: ['packages/simulation/test/engine.test.ts', 'packages/simulation/test/params-csv.test.ts'] },
@@ -196,7 +196,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Behaviour mode: ordered event trace over triggering and flow with explicit split, join and tie-break rules',
     status: 'available',
     evidence: ['packages/simulation/test/behaviour.test.ts', 'apps/studio/src/examples/examples.test.ts'],
-    note: 'Token semantics are EnterArch conventions stated with each run, not normative ArchiMate semantics.',
+    note: 'Token semantics are HEXarch conventions stated with each run, not normative ArchiMate semantics.',
   },
   {
     id: 'sim-migration',
@@ -204,7 +204,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Migration mode: plateau order, work-package schedule, critical path, transition rules and conflicts',
     status: 'available',
     evidence: ['packages/simulation/test/migration.test.ts', 'apps/studio/src/examples/examples.test.ts', 'tests/e2e/phase5.spec.ts'],
-    note: 'Plateau membership and the default transition rule are EnterArch conventions stated with each run.',
+    note: 'Plateau membership and the default transition rule are HEXarch conventions stated with each run.',
   },
   {
     id: 'sim-risk',
@@ -298,7 +298,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Six formative challenge types (selection, connect from/to, model repair, view filtering, impact interpretation, scenario comparison): legality first, then the task, equivalent valid answers accepted, retry without changing any project',
     status: 'available',
     evidence: ['apps/studio/src/challenges/challenges.test.ts', 'tests/e2e/phase6-challenges.spec.ts', 'tests/e2e/studio-slice.spec.ts'],
-    note: 'Checked against EnterArch’s provisional rules. View filtering uses EnterArch-generated views, not the C260 viewpoints.',
+    note: 'Checked against HEXarch’s provisional rules. View filtering uses HEXarch-generated views, not the C260 viewpoints.',
   },
   {
     id: 'learn',
@@ -306,7 +306,7 @@ export const CAPABILITIES: Capability[] = [
     title: 'Six lesson units: explanation with sources, validated canvas example (opens as a copy), activity with engine-computed answers, debrief and Archi (3.2) notes',
     status: 'partial',
     evidence: ['apps/studio/src/learn/lessons.test.ts', 'tests/e2e/phase6-learn.spec.ts'],
-    note: 'Explanations are EnterArch wording on the provisional inventory; not reviewed against the licensed specification.',
+    note: 'Explanations are HEXarch wording on the provisional inventory; not reviewed against the licensed specification.',
   },
   {
     id: 'reference-archi',
@@ -330,7 +330,7 @@ export function capabilityProblems(exists: (path: string) => boolean, capabiliti
 /** Markdown rendering of the report, for conformance/reports. */
 export function coverageMarkdown(report: CoverageReport, capabilities: Capability[] = CAPABILITIES): string {
   const lines: string[] = [];
-  lines.push(`# EnterArch coverage report — ${report.editionName}`, '');
+  lines.push(`# HEXarch coverage report — ${report.editionName}`, '');
   lines.push(`Report version ${report.reportVersion} · inventory ${report.revisions.inventory} · rules ${report.revisions.rules} · notation ${report.revisions.notation}`, '');
   lines.push(`**Release gate: ${report.releaseGate.open ? 'open' : 'CLOSED'}** (${report.releaseGate.blockers} blocking records)`, '');
   for (const r of report.releaseGate.reasons) lines.push(`- ${r}`);

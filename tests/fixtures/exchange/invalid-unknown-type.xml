@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original negative fixture: element and relationship types the 3.x schema does not
+<!-- HEXarch original negative fixture: element and relationship types the 3.x schema does not
      define. Import keeps them with warnings; migration asks what to do with them. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

@@ -1,4 +1,4 @@
-import { JUNCTION_TYPE, type Project, type RelationshipType } from '@enterarch/archimate-core';
+import { JUNCTION_TYPE, type Project, type RelationshipType } from '@hexarch/archimate-core';
 import { relationshipDirection, type TraversalPolicy } from './policy.ts';
 
 /** Code-unit string order: deterministic and locale-independent. */

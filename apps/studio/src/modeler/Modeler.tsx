@@ -67,13 +67,13 @@ import {
   type Project,
   type RelationshipType,
   type View,
-} from '@enterarch/archimate-core';
-import { BandUnderlay, MarkerDefs, useMarkerPrefix, type Pt } from '@enterarch/archimate-renderer';
-import { allowedRelationships, countBySeverity, validateProject, type Repair } from '@enterarch/archimate-rules';
-import { LAYOUT_CONVENTIONS, ROUTE_MAX_NODES, applyViewFilter, blockedViewConnections, layoutView, routeViewConnections, snap as snapValue, type ViewFilter } from '@enterarch/archimate-views';
+} from '@hexarch/archimate-core';
+import { BandUnderlay, MarkerDefs, useMarkerPrefix, type Pt } from '@hexarch/archimate-renderer';
+import { allowedRelationships, countBySeverity, validateProject, type Repair } from '@hexarch/archimate-rules';
+import { LAYOUT_CONVENTIONS, ROUTE_MAX_NODES, applyViewFilter, blockedViewConnections, layoutView, routeViewConnections, snap as snapValue, type ViewFilter } from '@hexarch/archimate-views';
 import { FilterBar } from './FilterBar.tsx';
 import { PaneResizer, useInspectorWidth } from './PaneResizer.tsx';
-import type { LayoutOptions } from '@enterarch/archimate-core';
+import type { LayoutOptions } from '@hexarch/archimate-core';
 import { useActiveView, useProject, useStudio } from '../state/store.ts';
 import { exportViewPng, exportViewSvg, isTextInput, useNotationTheme } from '../lib/util.ts';
 import { edgeTypes, nodeTypes, type ArchimateEdge, type ArchimateNode } from './flowElements.tsx';
@@ -147,8 +147,8 @@ function Modeler({ project, view }: { project: Project; view: View }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const connectFrom = useRef<string | null>(null);
   const clipboard = useRef<string[]>([]);
-  const [paletteOpen, setPaletteOpen] = usePersistentToggle('enterarch.modeler.palette', true);
-  const [inspectorOpen, setInspectorOpen] = usePersistentToggle('enterarch.modeler.inspector', true);
+  const [paletteOpen, setPaletteOpen] = usePersistentToggle('hexarch.modeler.palette', true);
+  const [inspectorOpen, setInspectorOpen] = usePersistentToggle('hexarch.modeler.inspector', true);
   const [tab, setTabState] = useState<InspectorTab>('properties');
   const [inspectorWidth, setInspectorWidth] = useInspectorWidth();
   const bodyRef = useRef<HTMLDivElement>(null);

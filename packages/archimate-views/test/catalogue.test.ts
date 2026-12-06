@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getEdition, parseProject } from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
+import { getEdition, parseProject } from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
 import { OFFICIAL_VIEWPOINTS_NOTE, VIEW_CATALOGUE, catalogueEntry, instantiate, materializeView, routeViewConnections } from '../src/index.ts';
 import { library } from './fixture.ts';
 
@@ -21,10 +21,10 @@ const EXPECTED_IDS = [
 ];
 
 describe('view catalogue', () => {
-  it('has the fixed ids, EnterArch source, provisional status, purpose and note', () => {
+  it('has the fixed ids, HEXarch source, provisional status, purpose and note', () => {
     expect(VIEW_CATALOGUE.map((e) => e.id)).toEqual(EXPECTED_IDS);
     for (const e of VIEW_CATALOGUE) {
-      expect(e.source).toBe('enterarch-generated');
+      expect(e.source).toBe('hexarch-generated');
       expect(e.status).toBe('provisional');
       expect(e.purpose.length).toBeGreaterThan(20);
       expect(e.note?.length ?? 0).toBeGreaterThan(20);

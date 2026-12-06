@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { typeLabel, type EditionId, type FieldChange, type ProjectDiff } from '@enterarch/archimate-core';
+import { typeLabel, type EditionId, type FieldChange, type ProjectDiff } from '@hexarch/archimate-core';
 
 const CHANGE_BADGE = { added: 'badge--primary', removed: '', changed: 'badge--accent' } as const;
 const LIMIT = 200;

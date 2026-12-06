@@ -1,4 +1,4 @@
-import type { GeneratedViewQueryInput, LayoutOptionsInput, Project, View, ViewConnection, ViewNode } from '@enterarch/archimate-core';
+import type { GeneratedViewQueryInput, LayoutOptionsInput, Project, View, ViewConnection, ViewNode } from '@hexarch/archimate-core';
 import { layoutElements, type LayoutResult } from './layout.ts';
 import { routeViewConnections } from './route.ts';
 import { runQuery, type QueryResult } from './query.ts';

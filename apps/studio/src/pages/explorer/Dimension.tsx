@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Info, TriangleAlert } from 'lucide-react';
-import { ASPECT_LABELS, JUNCTION_TYPE, getEdition, typeLabel, type Project } from '@enterarch/archimate-core';
-import { ViewDiagram, type OverlayMark } from '@enterarch/archimate-renderer';
-import { domainAspectMatrix, materializeView, typeCoverage, type MatrixCell } from '@enterarch/archimate-views';
-import { heatScale, propertyKeys, propertyMetric } from '@enterarch/analysis';
+import { ASPECT_LABELS, JUNCTION_TYPE, getEdition, typeLabel, type Project } from '@hexarch/archimate-core';
+import { ViewDiagram, type OverlayMark } from '@hexarch/archimate-renderer';
+import { domainAspectMatrix, materializeView, typeCoverage, type MatrixCell } from '@hexarch/archimate-views';
+import { heatScale, propertyKeys, propertyMetric } from '@hexarch/analysis';
 import { useStudio } from '../../state/store.ts';
 import { useNotationTheme } from '../../lib/util.ts';
 import { DataTable } from '../../components/DataTable.tsx';
 import { BandUnderlay } from './Bands.tsx';
 import { Evidence } from './Evidence.tsx';
 
-/** Domain × aspect projection (EnterArch exploration affordance, not the C260 framework figure). */
+/** Domain × aspect projection (HEXarch exploration affordance, not the C260 framework figure). */
 export function DomainAspect({ project }: { project: Project }) {
   const [useCtx, setUseCtx] = useState(true);
   const [cell, setCell] = useState<MatrixCell | null>(null);
@@ -209,7 +209,7 @@ export function MetricHeatmap({ project }: { project: Project }) {
               <TriangleAlert aria-hidden="true" />
               <div>
                 Mixed units: {metric.units.join(', ')}
-                {metric.values.some((v) => !v.unit) ? ' and values without a unit' : ''}. EnterArch does not convert units, so bins compare raw numbers. Check the table before drawing conclusions.
+                {metric.values.some((v) => !v.unit) ? ' and values without a unit' : ''}. HEXarch does not convert units, so bins compare raw numbers. Check the table before drawing conclusions.
               </div>
             </div>
           )}

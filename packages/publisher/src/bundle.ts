@@ -7,20 +7,20 @@ import {
   snapshotHash,
   type EditionDef,
   type Project,
-} from '@enterarch/archimate-core';
-import { RULES_PACKAGE, validateProject } from '@enterarch/archimate-rules';
+} from '@hexarch/archimate-core';
+import { RULES_PACKAGE, validateProject } from '@hexarch/archimate-rules';
 import { BUNDLE_PLACEHOLDER, TITLE_PLACEHOLDER, escapeHtml, escapeJsonForHtml } from './html.ts';
 import { scopeProject } from './scope.ts';
 import { BUNDLE_SCHEMA_VERSION, type PublishBundle, type PublishOptions } from './types.ts';
 
 /**
- * Renderer revision recorded in bundles. @enterarch/archimate-renderer does not export a
+ * Renderer revision recorded in bundles. @hexarch/archimate-renderer does not export a
  * revision constant yet; bump this whenever renderer geometry or primitives change.
  */
 export const RENDERER_REVISION = 'renderer-0.1.0-unresolved.1';
 
 export const PRERELEASE_NOTICE =
-  'Pre-release build. This file uses EnterArch’s provisional ArchiMate 4 element inventory and relationship rules and unresolved placeholder notation. ' +
+  'Pre-release build. This file uses HEXarch’s provisional ArchiMate 4 element inventory and relationship rules and unresolved placeholder notation. ' +
   'None of them has been reviewed against the licensed C260 specification. This publication is not a conformance claim.';
 
 function count<T>(items: T[], pred: (t: T) => boolean): number {
@@ -40,13 +40,13 @@ export function incompleteScope(edition: EditionDef): string[] {
     `Relationship rules ${RULES_PACKAGE.revision} (${RULES_PACKAGE.status}): ${RULES_PACKAGE.basis}`,
     `Notation ${NOTATION_REVISION}: placeholder geometry in the style of C226 notation, not traced from ${edition.document} figures. Shapes, glyphs and line ends may differ from the standard.`,
     `Junctions (${edition.junction.status}): ${edition.junction.note}`,
-    'Colours are an EnterArch application choice and are not treated as normative notation.',
+    'Colours are a HEXarch application choice and are not treated as normative notation.',
   ];
 }
 
 function generator(project: Project, appVersion: string): PublishBundle['generator'] {
   return {
-    app: 'EnterArch',
+    app: 'HEXarch',
     version: appVersion,
     rendererRevision: RENDERER_REVISION,
     notationRevision: NOTATION_REVISION,

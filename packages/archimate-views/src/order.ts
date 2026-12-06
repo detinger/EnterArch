@@ -1,9 +1,9 @@
-import type { AspectId, DomainId, Project } from '@enterarch/archimate-core';
-import { compareElementNames } from '@enterarch/analysis';
+import type { AspectId, DomainId, Project } from '@hexarch/archimate-core';
+import { compareElementNames } from '@hexarch/analysis';
 import { classify } from './filter.ts';
 
 /**
- * Deterministic element order shared by queries, layouts and matrices (EnterArch
+ * Deterministic element order shared by queries, layouts and matrices (HEXarch
  * convention): domain band, then aspect, then name (fixed 'en' collation), then id
  * (code-unit order). Common Domain elements are placed by their declared context unless
  * `useDomainContext` is false. Junctions and unknown types sort last ('other', 'connector').

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Point, View } from '@enterarch/archimate-core';
+import type { Point, View } from '@hexarch/archimate-core';
 import { ROUTE_CLEARANCE, ROUTE_MAX_NODES, blockedConnections, routeConnections, routeViewConnections, segmentCrossesBox, type RouteBox, type RouteConnection } from '../src/index.ts';
 import { mini, shuffled } from './fixture.ts';
 

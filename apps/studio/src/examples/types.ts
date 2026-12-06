@@ -1,5 +1,5 @@
-import type { Project } from '@enterarch/archimate-core';
-import type { ScenarioSpec } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import type { ScenarioSpec } from '@hexarch/simulation';
 
 /** A saved scenario that comes with an example, and what its run should show (checked by tests). */
 export interface ExampleScenario {

@@ -1,14 +1,15 @@
-import type { RelationshipType, SimulationMode } from '@enterarch/archimate-core';
+import type { RelationshipType, SimulationMode } from '@hexarch/archimate-core';
 
-export type { SimulationMode } from '@enterarch/archimate-core';
+export type { SimulationMode } from '@hexarch/archimate-core';
 
+/** Engine ids keep the product's former name (EnterArch): stored runs are compared by them. */
 export const ENGINE_VERSION = 'enterarch-impact-engine/0.1.0';
 
 export type DelaySpec = { kind: 'fixed'; value: number } | { kind: 'uniform'; min: number; max: number };
 
 export interface ImpactScenarioParams {
   seeds: { elementId: string; time: number }[];
-  /** Traversal policy id from @enterarch/analysis POLICIES. */
+  /** Traversal policy id from @hexarch/analysis POLICIES. */
   policyId: string;
   /** Delay per relationship type of the first leg; a missing type means fixed 1. */
   delays: Partial<Record<RelationshipType, DelaySpec>>;

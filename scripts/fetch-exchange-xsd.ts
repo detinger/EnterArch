@@ -34,7 +34,7 @@ for (const file of EXCHANGE_SCHEMA_31.files) {
     continue;
   }
   try {
-    const response = await fetch(file.url, { redirect: 'follow', headers: { 'user-agent': 'enterarch-schema-fetch' } });
+    const response = await fetch(file.url, { redirect: 'follow', headers: { 'user-agent': 'hexarch-schema-fetch' } });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     const actual = sha256(bytes);

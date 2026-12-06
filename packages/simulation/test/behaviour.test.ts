@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addElement, addRelationship, createProject, updateElement, type Project } from '@enterarch/archimate-core';
+import { addElement, addRelationship, createProject, updateElement, type Project } from '@hexarch/archimate-core';
 import {
   BEHAVIOUR_ENGINE_VERSION,
   behaviourRunToCsv,
@@ -11,7 +11,7 @@ import {
   validateBehaviourParams,
   type BehaviourParams,
   type BehaviourRunRecord,
-} from '@enterarch/simulation';
+} from '@hexarch/simulation';
 import { fixture, META, type El, type Rel } from './fixtures.ts';
 
 const P = (...ids: string[]): El[] => ids.map((id) => [id, 'process', id]);

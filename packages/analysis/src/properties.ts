@@ -1,4 +1,4 @@
-import { JUNCTION_TYPE, type Element, type Project } from '@enterarch/archimate-core';
+import { JUNCTION_TYPE, type Element, type Project } from '@hexarch/archimate-core';
 import { compareIds } from './graph.ts';
 import { compareElementNames } from './states.ts';
 

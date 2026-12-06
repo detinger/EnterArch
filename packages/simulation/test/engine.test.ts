@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { snapshotHash } from '@enterarch/archimate-core';
-import { createImpactRun, ENGINE_VERSION, mulberry32, runImpactScenario, type ImpactRunRecord } from '@enterarch/simulation';
+import { snapshotHash } from '@hexarch/archimate-core';
+import { createImpactRun, ENGINE_VERSION, mulberry32, runImpactScenario, type ImpactRunRecord } from '@hexarch/simulation';
 import { fixture, J, META, params, type Rel } from './fixtures.ts';
 
 const run = (...args: Parameters<typeof fixture>) => (p = params()) => {

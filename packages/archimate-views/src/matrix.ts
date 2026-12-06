@@ -1,5 +1,5 @@
-import { typeLabel, type Project, type Relationship, type RelationshipTypeId } from '@enterarch/archimate-core';
-import { compareIds } from '@enterarch/analysis';
+import { typeLabel, type Project, type Relationship, type RelationshipTypeId } from '@hexarch/archimate-core';
+import { compareIds } from '@hexarch/analysis';
 import { sortInQueryOrder } from './order.ts';
 
 /** Relationship (adjacency) matrix over a set of elements. */

@@ -39,18 +39,18 @@ export const SRC_VISUAL_PARADIGM: SourceRef = {
 };
 
 export const SRC_C226_IMPLEMENTER: SourceRef = {
-  kind: 'enterarch',
-  title: 'EnterArch implementer knowledge of ArchiMate 3.2 (C226) concept inventory',
+  kind: 'hexarch',
+  title: 'HEXarch implementer knowledge of ArchiMate 3.2 (C226) concept inventory',
   note: 'Not checked against the authorized C226 text in this build.',
 };
 
 export const SRC_DERIVED_42: SourceRef = {
   kind: 'derived',
-  title: 'EnterArch derivation: C226 inventory (60) minus C260 public removals (7) and merges (11 types into 4 + Collaboration)',
+  title: 'HEXarch derivation: C226 inventory (60) minus C260 public removals (7) and merges (11 types into 4 + Collaboration)',
   note: 'Result has 42 element types, matching the 60 → 42 count reported by secondary sources. Domain placement of Grouping, Location and interfaces is inferred.',
 };
 
-export const SRC_ENTERARCH_MEANING: SourceRef = {
-  kind: 'enterarch',
-  title: 'EnterArch plain-language meaning (original wording)',
+export const SRC_HEXARCH_MEANING: SourceRef = {
+  kind: 'hexarch',
+  title: 'HEXarch plain-language meaning (original wording)',
 };

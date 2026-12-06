@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CircleAlert, Play, Save, Square } from 'lucide-react';
-import { createId, snapshotHash, type Project, type Scenario, type SimulationMode } from '@enterarch/archimate-core';
-import { ENGINE_VERSIONS, MODE_LABELS, defaultScenario, validateScenario, type RunRecord, type ScenarioSpec } from '@enterarch/simulation';
+import { createId, snapshotHash, type Project, type Scenario, type SimulationMode } from '@hexarch/archimate-core';
+import { ENGINE_VERSIONS, MODE_LABELS, defaultScenario, validateScenario, type RunRecord, type ScenarioSpec } from '@hexarch/simulation';
 import { useStudio } from '../state/store.ts';
 import type { WorkerDone, WorkerFailed, WorkerProgress } from '../workers/simulation.worker.ts';
 import { runHeadline } from './results/summary.ts';

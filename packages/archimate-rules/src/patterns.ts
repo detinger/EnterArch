@@ -5,12 +5,12 @@ import {
   type RelationshipTypeId,
   type ReviewStatus,
   type SourceRef,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 
 /**
  * PROVISIONAL relationship patterns for the ArchiMate 4 pre-release rules package.
  *
- * These patterns are EnterArch-authored metamodel generalizations, written from
+ * These patterns are HEXarch-authored metamodel generalizations, written from
  * implementer knowledge of C226 and adjusted for the public C260 change list. They are
  * NOT a transcription of the C260 Appendix B tables, which require the licensed text.
  * Phase 2 replaces this file with an independently transcribed, reviewed matrix; the
@@ -58,8 +58,8 @@ export const IMPLEMENTATION = ['work-package', 'deliverable', 'plateau'] as cons
 
 const P: SourceRef[] = [
   {
-    kind: 'enterarch',
-    title: 'EnterArch provisional metamodel pattern',
+    kind: 'hexarch',
+    title: 'HEXarch provisional metamodel pattern',
     note: 'Generalized from implementer knowledge of C226; not a transcription of C260 Appendix B.',
   },
   SRC_C226_IMPLEMENTER,

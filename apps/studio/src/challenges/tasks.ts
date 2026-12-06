@@ -1,5 +1,5 @@
-import type { DomainId, Project, RelationshipTypeId } from '@enterarch/archimate-core';
-import type { ScenarioSpec } from '@enterarch/simulation';
+import type { DomainId, Project, RelationshipTypeId } from '@hexarch/archimate-core';
+import type { ScenarioSpec } from '@hexarch/simulation';
 import {
   adviceDesk,
   adviceScenario,
@@ -212,13 +212,13 @@ export const REPAIR_TASKS: RepairTask[] = [
   },
 ];
 
-/* ── 4. View filtering (EnterArch-generated views) ─────────────────────────────── */
+/* ── 4. View filtering (HEXarch-generated views) ─────────────────────────────── */
 
 export interface ViewFilterTask {
   id: string;
   stakeholder: string;
   concern: string;
-  /** Entry of VIEW_CATALOGUE in @enterarch/archimate-views. */
+  /** Entry of VIEW_CATALOGUE in @hexarch/archimate-views. */
   catalogueId: string;
 }
 

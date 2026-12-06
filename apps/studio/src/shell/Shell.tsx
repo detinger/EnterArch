@@ -51,14 +51,25 @@ const NAV: { group?: string; items: { to: string; label: string; icon: typeof Sh
 ];
 
 export function BrandMark({ size = 30 }: { size?: number }) {
-  // Original abstract mark: three stacked offset bands joined by a vertical link.
+  // HEXarch mark: two nested hexagon outlines around a solid core (same geometry as public/icon.svg).
   return (
     <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
-      <svg width={size * 0.67} height={size * 0.67} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-        <rect x="2" y="2.5" width="11" height="4" rx="1" />
-        <rect x="7" y="8" width="11" height="4" rx="1" />
-        <rect x="2" y="13.5" width="11" height="4" rx="1" />
+      <svg width={size} height={size} viewBox="0 0 100 100" focusable="false">
+        <g fill="none" stroke="currentColor">
+          <polygon points="50,6.2 87.9,28.1 87.9,71.9 50,93.8 12.1,71.9 12.1,28.1" strokeWidth="7.4" />
+          <polygon points="50,24.6 72,37.3 72,62.7 50,75.4 28,62.7 28,37.3" strokeWidth="6" />
+        </g>
+        <polygon points="50,36.4 61.8,43.2 61.8,56.8 50,63.6 38.2,56.8 38.2,43.2" fill="currentColor" />
       </svg>
+    </span>
+  );
+}
+
+/** “HEXarch” with “HEX” in the brand colour, as in the logo. */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span className={className}>
+      <span className="wordmark-hex">HEX</span>arch
     </span>
   );
 }
@@ -79,14 +90,14 @@ function ThemeSwitch({ compact }: { compact: boolean }) {
 export function Shell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(() => {
     try {
-      return localStorage.getItem('enterarch.sidebar') === 'collapsed';
+      return localStorage.getItem('hexarch.sidebar') === 'collapsed';
     } catch {
       return false;
     }
   });
   useEffect(() => {
     try {
-      localStorage.setItem('enterarch.sidebar', collapsed ? 'collapsed' : 'expanded');
+      localStorage.setItem('hexarch.sidebar', collapsed ? 'collapsed' : 'expanded');
     } catch {
       /* ignore */
     }
@@ -111,8 +122,13 @@ export function Shell({ children }: { children: ReactNode }) {
           <BrandMark />
           {!collapsed && (
             <div className="sidebar__wordmark">
-              <span className="sidebar__name">EnterArch</span>
-              <span className="sidebar__subtitle">ArchiMate workspace · pre-release</span>
+              <span className="sidebar__name-row">
+                <Wordmark className="sidebar__name" />
+                <span className="sidebar__stage" title="Pre-release: provisional ArchiMate 4 inventory and rules, unresolved notation">
+                  pre-release
+                </span>
+              </span>
+              <span className="sidebar__subtitle">Enterprise Architecture Studio</span>
             </div>
           )}
         </div>
@@ -244,9 +260,9 @@ function Toasts() {
 export function AboutNotice() {
   return (
     <footer className="hint" style={{ marginTop: 32 }}>
-      EnterArch is a non-profit project made solely for educational purposes. It has not been tested against the licensed ArchiMate® specification or
+      HEXarch is a non-profit project made solely for educational purposes. It has not been tested against the licensed ArchiMate® specification or
       certified by The Open Group, and it is not intended for production use. Released under the MIT License. ArchiMate® is a registered trademark of
-      The Open Group; EnterArch is not affiliated with or endorsed by The Open Group.
+      The Open Group; HEXarch is not affiliated with or endorsed by The Open Group.
     </footer>
   );
 }
@@ -261,7 +277,7 @@ export function PrereleaseNotice({ compact = false }: { compact?: boolean }) {
           <>ArchiMate 4 inventory and rules are provisional and the notation is unresolved. Not reviewed against C260; not for public release.</>
         ) : (
           <>
-            The ArchiMate 4 element inventory is derived from the publisher’s public change list, the relationship rules are EnterArch-authored
+            The ArchiMate 4 element inventory is derived from the publisher’s public change list, the relationship rules are HEXarch-authored
             provisional patterns (not the C260 Appendix B tables), and every symbol is an unresolved placeholder. Nothing here has been reviewed
             against the licensed C260 text, and this build makes no conformance claim. See Reference → Coverage for the full status.
           </>

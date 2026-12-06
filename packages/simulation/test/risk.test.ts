@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 import {
   createRiskRun,
   defaultRiskParams,
@@ -10,7 +10,7 @@ import {
   type Distribution,
   type RiskParams,
   type RiskRunRecord,
-} from '@enterarch/simulation';
+} from '@hexarch/simulation';
 import { quantileSorted } from '../src/stats.ts';
 import { fixture, J, META, type El, type Rel } from './fixtures.ts';
 

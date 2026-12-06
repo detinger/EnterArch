@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 
-/** Original synthetic exchange files (ArchiMate 3.1 content) written for EnterArch's tests. */
+/** Original synthetic exchange files (ArchiMate 3.1 content) written for HEXarch's tests. */
 const EXCHANGE_FIXTURE = fileURLToPath(new URL('./fixtures/library-exchange-3.1.xml', import.meta.url));
 /** Schema-valid file with every 3.x element type, folders, property definitions, styles and nested nodes. */
 const FERRY_FIXTURE = fileURLToPath(new URL('../fixtures/exchange/ferry-cooperative.xml', import.meta.url));

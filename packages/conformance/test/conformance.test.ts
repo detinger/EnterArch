@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { getEdition } from '@enterarch/archimate-core';
+import { getEdition } from '@hexarch/archimate-core';
 import { CAPABILITIES, capabilityProblems, coverageMarkdown, coverageReport } from '../src/index.ts';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));

@@ -1,4 +1,4 @@
-import type { DomainId, RelationshipTypeId } from '@enterarch/archimate-core';
+import type { DomainId, RelationshipTypeId } from '@hexarch/archimate-core';
 import {
   ELEMENT_NOTATION_4,
   fillRoleFor,
@@ -9,7 +9,7 @@ import {
   type EndKind,
   type NotationTheme,
   type SvgNode,
-} from '@enterarch/archimate-notation';
+} from '@hexarch/archimate-notation';
 import { along, polylineMidpoint, type Pt } from './geometry.ts';
 import { LABEL_FONT_FAMILY, LABEL_FONT_SIZE, LABEL_LINE_HEIGHT, textWidth, wrapText } from './text.ts';
 

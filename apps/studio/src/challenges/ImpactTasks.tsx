@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import type { OverlayMark } from '@enterarch/archimate-renderer';
-import { IMPACT_POLICY } from '@enterarch/analysis';
+import type { OverlayMark } from '@hexarch/archimate-renderer';
+import { IMPACT_POLICY } from '@hexarch/analysis';
 import { checkImpactAffected, checkImpactPath, checkImpactWhy, expectedImpact, fmt, impactPath, impactRun, label, nameOf } from './check.ts';
 import { IMPACT_MODEL, IMPACT_SCENARIO, IMPACT_TASKS, type ImpactTask } from './tasks.ts';
 import { ChoiceList, ElementChecklist, FixtureFigure, OpenCopyButton, TaskCard, useTaskState, type Report } from './ui.tsx';
@@ -19,7 +19,7 @@ export function ImpactTasks({ reportFor }: { reportFor: (id: string) => Report }
     <div className="stack">
       <div className="ch-group">
         <h3>The timetable model and its scenario</h3>
-        <FixtureFigure project={project} overlay={seedOverlay} legend={[{ label: 'Failed element', color: SEED_COLOR }]} caption={`Scenario: “${IMPACT_SCENARIO.name}”. Run with EnterArch’s impact propagation engine.`} />
+        <FixtureFigure project={project} overlay={seedOverlay} legend={[{ label: 'Failed element', color: SEED_COLOR }]} caption={`Scenario: “${IMPACT_SCENARIO.name}”. Run with HEXarch’s impact propagation engine.`} />
         <p>
           The {seeds.map((s) => nameOf(project, s.elementId)).join(', ')} fails at 0 {run.timeUnit}. The impact then travels along the relationships, and each step takes a fixed delay that depends on the relationship type:
         </p>

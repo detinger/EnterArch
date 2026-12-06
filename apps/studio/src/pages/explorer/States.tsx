@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, Info, Shapes } from 'lucide-react';
-import { typeLabel, type Project } from '@enterarch/archimate-core';
-import { STATE_MEMBERSHIP, STATE_MEMBERSHIP_NOTE, compareStates, plateaus } from '@enterarch/analysis';
+import { typeLabel, type Project } from '@hexarch/archimate-core';
+import { STATE_MEMBERSHIP, STATE_MEMBERSHIP_NOTE, compareStates, plateaus } from '@hexarch/analysis';
 import { useStudio } from '../../state/store.ts';
 import { Evidence } from './Evidence.tsx';
 

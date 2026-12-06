@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createProject, type Element, type Project, type Relationship } from '@enterarch/archimate-core';
+import { createProject, type Element, type Project, type Relationship } from '@hexarch/archimate-core';
 import { describe, expect, it } from 'vitest';
 import { ARCHI_MODEL_VERSION, ARCHI_NAMESPACE, exportArchimate3, parseArchiModel, parseExchangeXml, serializeArchiModel, type ExchangeModel, type ExchangeNode } from '../src/index.ts';
 import { fixture } from './helpers.ts';

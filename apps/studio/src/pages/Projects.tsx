@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CircleAlert, Copy, Download, FileOutput, FolderOpen, Trash2, Upload } from 'lucide-react';
-import { diffProjects, duplicateProject, type Project, type ProjectDiff } from '@enterarch/archimate-core';
-import { countBySeverity, validateProject } from '@enterarch/archimate-rules';
-import { exportBackup, importBackup, type RestoreResult } from '@enterarch/repository';
+import { diffProjects, duplicateProject, type Project, type ProjectDiff } from '@hexarch/archimate-core';
+import { countBySeverity, validateProject } from '@hexarch/archimate-rules';
+import { exportBackup, importBackup, type RestoreResult } from '@hexarch/repository';
 import { useStudio } from '../state/store.ts';
 import { downloadText, slug } from '../lib/util.ts';
 import { Dialog } from '../components/Overlay.tsx';
@@ -11,7 +11,7 @@ import { PageHeader } from './common.tsx';
 import { RevisionDiff } from '../components/RevisionDiff.tsx';
 import { ExchangeImport } from './projects/ExchangeImport.tsx';
 import { ExportForArchi } from './projects/ExportForArchi.tsx';
-import { isArchiModel, isExchangeXml, isZipArchive, parseArchiFile, type ParseResult } from '@enterarch/io';
+import { isArchiModel, isExchangeXml, isZipArchive, parseArchiFile, type ParseResult } from '@hexarch/io';
 
 function StagedImport({ fileName, result, onCommit, onCancel }: { fileName: string; result: RestoreResult; onCommit: (p: Project) => void; onCancel: () => void }) {
   const diagnostics = result.ok ? validateProject(result.project) : [];
@@ -42,7 +42,7 @@ function StagedImport({ fileName, result, onCommit, onCancel }: { fileName: stri
         <span>File</span>
         <span>{fileName}</span>
         <span>Format</span>
-        <span>EnterArch JSON (native)</span>
+        <span>HEXarch JSON (native)</span>
         {result.ok && (
           <>
             <span>Edition</span>
@@ -146,7 +146,7 @@ function History({ project }: { project: Project }) {
         </p>
       )}
       <p className="hint">
-        To continue in Archi, use <strong>Export for Archi</strong> in the project list: it writes the model as ArchiMate 3.2 and lists every type change. The EnterArch backup (.enterarch.json) keeps everything, including ArchiMate 4 types, scenarios and runs.
+        To continue in Archi, use <strong>Export for Archi</strong> in the project list: it writes the model as ArchiMate 3.2 and lists every type change. The HEXarch backup (.hexarch.json) keeps everything, including ArchiMate 4 types, scenarios and runs.
       </p>
       <div className="table-wrap" style={{ maxHeight: 260 }}>
         <table className="table table--compact">
@@ -228,7 +228,7 @@ export function ProjectsPage() {
     const loaded = await repo?.load(id);
     if (!loaded) return;
     const runs = await repo!.listRuns(id);
-    downloadText(`${slug(loaded.project.name)}.enterarch.json`, exportBackup(loaded.project, runs), 'application/json');
+    downloadText(`${slug(loaded.project.name)}.hexarch.json`, exportBackup(loaded.project, runs), 'application/json');
   };
 
   const exportForArchi = async (id: string) => {
@@ -332,7 +332,7 @@ export function ProjectsPage() {
                         <button type="button" className="btn btn--sm btn--ghost btn--icon" onClick={() => void duplicate(p.id)} aria-label={`Duplicate ${p.name}`} title="Duplicate">
                           <Copy size={14} />
                         </button>
-                        <button type="button" className="btn btn--sm btn--ghost btn--icon" onClick={() => void backup(p.id)} aria-label={`Export backup of ${p.name}`} title="Export backup (.enterarch.json)">
+                        <button type="button" className="btn btn--sm btn--ghost btn--icon" onClick={() => void backup(p.id)} aria-label={`Export backup of ${p.name}`} title="Export backup (.hexarch.json)">
                           <Download size={14} />
                         </button>
                         <button type="button" className="btn btn--sm btn--ghost btn--icon" onClick={() => void exportForArchi(p.id)} aria-label={`Export ${p.name} for Archi`} title="Export for Archi: an .archimate file, or exchange XML (ArchiMate 3.2)">

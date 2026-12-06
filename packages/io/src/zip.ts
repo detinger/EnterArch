@@ -46,13 +46,13 @@ export function listZipEntries(bytes: Uint8Array): ZipEntry[] {
   }
   if (end < 0) throw damaged('no end of central directory');
   if (view.getUint16(end + 4, true) !== 0 || view.getUint16(end + 6, true) !== 0) {
-    throw new ZipError('archive-unsupported', 'The archive is split over several files, which EnterArch does not read.');
+    throw new ZipError('archive-unsupported', 'The archive is split over several files, which HEXarch does not read.');
   }
   const count = view.getUint16(end + 10, true);
   const cdSize = view.getUint32(end + 12, true);
   const cdOffset = view.getUint32(end + 16, true);
   if (count === 0xffff || cdSize === 0xffffffff || cdOffset === 0xffffffff) {
-    throw new ZipError('archive-unsupported', 'The archive uses the zip64 format, which EnterArch does not read.');
+    throw new ZipError('archive-unsupported', 'The archive uses the zip64 format, which HEXarch does not read.');
   }
   if (cdOffset + cdSize > end) throw damaged('central directory out of range');
   const decoder = new TextDecoder('utf-8');
@@ -135,7 +135,7 @@ async function inflateRaw(data: Uint8Array, limit: number): Promise<Uint8Array> 
 
 /** Unpacks one entry and checks its CRC-32. `limit` caps the unpacked size in bytes. */
 export async function readZipEntry(bytes: Uint8Array, entry: ZipEntry, limit: number): Promise<Uint8Array> {
-  if (entry.flags & 1) throw new ZipError('archive-unsupported', 'The archive is encrypted, which EnterArch does not read.');
+  if (entry.flags & 1) throw new ZipError('archive-unsupported', 'The archive is encrypted, which HEXarch does not read.');
   if (entry.size > limit) throw new ZipError('too-large', 'The model inside the archive is larger than the import limit.');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const at = entry.localOffset;
@@ -146,7 +146,7 @@ export async function readZipEntry(bytes: Uint8Array, entry: ZipEntry, limit: nu
   let out: Uint8Array;
   if (entry.method === 0) out = raw;
   else if (entry.method === 8) out = await inflateRaw(raw, limit);
-  else throw new ZipError('archive-unsupported', `${entry.name} uses compression method ${entry.method}, which EnterArch does not read.`);
+  else throw new ZipError('archive-unsupported', `${entry.name} uses compression method ${entry.method}, which HEXarch does not read.`);
   if (out.length !== entry.size || crc32(out) !== entry.crc32) throw damaged(`checksum of ${entry.name} does not match`);
   return out;
 }

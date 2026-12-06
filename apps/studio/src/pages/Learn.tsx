@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CircleCheck, CircleX, FolderOpen, RotateCcw } from 'lucide-react';
-import { legacy32TypeFor, typeLabel, type Project } from '@enterarch/archimate-core';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
+import { legacy32TypeFor, typeLabel, type Project } from '@hexarch/archimate-core';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
 import { useStudio } from '../state/store.ts';
 import { useNotationTheme } from '../lib/util.ts';
 import { LESSONS, isCorrect, type LessonDef, type QuestionDef } from '../learn/lessons.ts';
@@ -10,7 +10,7 @@ import { PageHeader } from './common.tsx';
 
 /* Learn (PLAN.md 2.11, STYLE.md 14): a sticky unit index and a readable lesson column. */
 
-const PROGRESS_KEY = 'enterarch.learn.completed';
+const PROGRESS_KEY = 'hexarch.learn.completed';
 
 function useCompleted(): [Set<string>, (id: string) => void] {
   const [done, setDone] = useState<Set<string>>(() => {
@@ -42,7 +42,7 @@ export function LearnPage() {
     <div className="page page--wide">
       <PageHeader
         title="Learn"
-        description="Six units, from notation to moving a model into Archi. Each has an explanation, an example you can open as your own copy, an activity checked by EnterArch’s engines, and a debrief."
+        description="Six units, from notation to moving a model into Archi. Each has an explanation, an example you can open as your own copy, an activity checked by HEXarch’s engines, and a debrief."
       />
       <div className="learn-layout">
         <nav className="learn-index card" aria-label="Lessons">
@@ -106,7 +106,7 @@ function Lesson({ lesson, onComplete, completed }: { lesson: LessonDef; onComple
         {lesson.title}
       </h2>
       <p className="prose">{lesson.summary}</p>
-      <p className="hint prose">Explanations are EnterArch’s own wording and follow its provisional ArchiMate 4 inventory and rules, which have not been checked against the licensed specification.</p>
+      <p className="hint prose">Explanations are HEXarch’s own wording and follow its provisional ArchiMate 4 inventory and rules, which have not been checked against the licensed specification.</p>
 
       <section className="card learn-section">
         <h3>You will</h3>
@@ -139,7 +139,7 @@ function Lesson({ lesson, onComplete, completed }: { lesson: LessonDef; onComple
             {right.size} of {lesson.questions.length} correct
           </span>
         </div>
-        <p className="hint">Answers are worked out from the example by EnterArch’s rule, analysis, simulation and export code. Try again as often as you like; nothing is saved to your projects.</p>
+        <p className="hint">Answers are worked out from the example by HEXarch’s rule, analysis, simulation and export code. Try again as often as you like; nothing is saved to your projects.</p>
         {facts === null && <p className="muted">Preparing the activity…</p>}
         {facts && !facts.ok && (
           <div className="callout callout--error" role="alert">
@@ -270,7 +270,7 @@ function Example({ project, caption }: { project: Project; caption: string }) {
           <FolderOpen size={14} /> Open as my copy
         </button>
       </div>
-      <p className="hint">{caption} The example passes EnterArch’s validation; opening it creates your own project, so changes never affect the lesson.</p>
+      <p className="hint">{caption} The example passes HEXarch’s validation; opening it creates your own project, so changes never affect the lesson.</p>
       <div className="diagram-frame">
         <ViewDiagram project={project} view={view} theme={theme} naturalSize />
       </div>

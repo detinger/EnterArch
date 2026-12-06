@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
-import { JUNCTION_TYPE, typeLabel, type Project } from '@enterarch/archimate-core';
-import { describeDistribution, mean, type DelaySpec, type Distribution, type EventBounds } from '@enterarch/simulation';
+import { JUNCTION_TYPE, typeLabel, type Project } from '@hexarch/archimate-core';
+import { describeDistribution, mean, type DelaySpec, type Distribution, type EventBounds } from '@hexarch/simulation';
 
 export const nameOf = (project: Project, id: string) => project.elements[id]?.name || (project.elements[id] ? `(unnamed ${typeLabel(project.edition, project.elements[id].type)})` : id);
 

@@ -1,10 +1,10 @@
-import { JUNCTION_TYPE, type Project, type RelationshipTypeId } from '@enterarch/archimate-core';
+import { JUNCTION_TYPE, type Project, type RelationshipTypeId } from '@hexarch/archimate-core';
 import { compareIds } from './graph.ts';
 
 /**
  * Architecture states (PLAN.md 2.5: architecture-state comparison).
  *
- * EnterArch convention, not a claim about the ArchiMate specification: an element belongs
+ * HEXarch convention, not a claim about the ArchiMate specification: an element belongs
  * to the architecture state of a plateau when the plateau is the SOURCE of a membership
  * relationship (by default composition or aggregation) whose target is that element.
  * Membership is not transitive: a plateau that aggregates another plateau lists that
@@ -21,7 +21,7 @@ export const STATE_MEMBERSHIP: RelationshipTypeId[] = ['composition', 'aggregati
 
 /** Plain-language statement of the membership convention, for display next to results. */
 export const STATE_MEMBERSHIP_NOTE =
-  'EnterArch convention: an element is part of a plateau’s architecture state when the plateau is composed of or aggregates it directly. Membership is not transitive and is not inferred from other relationships.';
+  'HEXarch convention: an element is part of a plateau’s architecture state when the plateau is composed of or aggregates it directly. Membership is not transitive and is not inferred from other relationships.';
 
 const collator = new Intl.Collator('en');
 

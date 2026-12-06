@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { crc32 as zlibCrc32, deflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
-import { validateProject } from '@enterarch/archimate-rules';
+import { validateProject } from '@hexarch/archimate-rules';
 import { applyMigration, isArchiModel, isExchangeXml, isZipArchive, parseArchiFile, parseArchiModel, planMigration, type ExchangeModel, type ExchangeNode, type ParseResult } from '../src/index.ts';
 import { FIXTURES as EXCHANGE_FIXTURES, ROOT } from './helpers.ts';
 
@@ -253,7 +253,7 @@ describe('Archi model → exchange staging model', () => {
       'style-not-applied',
       'features-not-carried',
     ]);
-    expect(result.issues.find((i) => i.code === 'sketch-not-imported')).toMatchObject({ severity: 'warning', message: 'Sketch view “Station ideas” was left out: EnterArch has no sketch views.', ids: ['id-sketch'] });
+    expect(result.issues.find((i) => i.code === 'sketch-not-imported')).toMatchObject({ severity: 'warning', message: 'Sketch view “Station ideas” was left out: HEXarch has no sketch views.', ids: ['id-sketch'] });
     expect(result.issues.find((i) => i.code === 'canvas-not-imported')?.message).toContain('Rider journey canvas');
     expect(result.issues.find((i) => i.code === 'image-shapes-dropped')?.severity).toBe('warning');
   });
@@ -427,7 +427,7 @@ describe('refusals and reference checks', () => {
     expect(errorCodes(r)).toEqual(['unsupported-version']);
     expect(r.detected.schemaVersion).toBe('3.1.1');
     expect(r.issues[0].message).toBe(
-      'This Archi model has model version 3.1.1, from Archi 3 or earlier (ArchiMate 2). EnterArch reads model version 4.0.0 and later (ArchiMate 3). Open it in a current Archi (version 4 or later), save it, and import the saved file; Archi converts the model when it saves.',
+      'This Archi model has model version 3.1.1, from Archi 3 or earlier (ArchiMate 2). HEXarch reads model version 4.0.0 and later (ArchiMate 3). Open it in a current Archi (version 4 or later), save it, and import the saved file; Archi converts the model when it saves.',
     );
     const noVersion = parseArchiModel(fixture('bike-share.archimate').replace(' version="5.0.0"', ''));
     expect(errorCodes(noVersion)).toEqual(['unsupported-version']);

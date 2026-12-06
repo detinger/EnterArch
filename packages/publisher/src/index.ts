@@ -1,5 +1,5 @@
 /**
- * @enterarch/publisher — full-model bundle assembly and safe single-file offline HTML
+ * @hexarch/publisher — full-model bundle assembly and safe single-file offline HTML
  * publishing (PLAN.md 2.9, 3.3). UI-independent.
  */
 export * from './types.ts';

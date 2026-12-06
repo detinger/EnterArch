@@ -73,7 +73,7 @@ test('analysis handover publishes the chosen run, and the offline file replays i
 
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Publish HTML' }).click();
-  const file = join(mkdtempSync(join(tmpdir(), 'enterarch-p7-')), (await download).suggestedFilename());
+  const file = join(mkdtempSync(join(tmpdir(), 'hexarch-p7-')), (await download).suggestedFilename());
   await (await download).saveAs(file);
   expect(errors).toEqual([]);
 

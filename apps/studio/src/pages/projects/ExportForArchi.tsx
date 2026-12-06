@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CircleAlert, CircleCheck, Download, Info, TriangleAlert } from 'lucide-react';
-import { getEdition, typeLabel, type Legacy32MappingKind, type Project } from '@enterarch/archimate-core';
-import { exportArchimate3, serializeArchiModel } from '@enterarch/io';
+import { getEdition, typeLabel, type Legacy32MappingKind, type Project } from '@hexarch/archimate-core';
+import { exportArchimate3, serializeArchiModel } from '@hexarch/io';
 import { Dialog } from '../../components/Overlay.tsx';
 import { APP_VERSION, downloadText, slug } from '../../lib/util.ts';
 import { Issues } from './ExchangeImport.tsx';

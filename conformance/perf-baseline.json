@@ -1,5 +1,5 @@
 {
-  "harness": "enterarch-perf/1",
+  "harness": "hexarch-perf/1",
   "generatedAt": "2026-12-04T12:45:59.372Z",
   "note": "Code state: before the Phase 7 tuning (validator.ts and metrics.ts as committed before it), same fixtures and harness.",
   "seed": 20261204,

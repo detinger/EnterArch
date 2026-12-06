@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import { POLICIES } from '@enterarch/analysis';
-import type { Distribution, RiskParams } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import { POLICIES } from '@hexarch/analysis';
+import type { Distribution, RiskParams } from '@hexarch/simulation';
 import { DistributionInput, ElementSelect, Num, NumberList, nameOf } from './fields.tsx';
 
 const DEFAULT_IMPACT: Distribution = { kind: 'triangular', min: 1, mode: 2, max: 5 };

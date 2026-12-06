@@ -1,6 +1,6 @@
-import { NOTATION_THEMES, type NotationTheme } from '@enterarch/archimate-notation';
-import { renderViewSvg } from '@enterarch/archimate-renderer';
-import type { Project, View } from '@enterarch/archimate-core';
+import { NOTATION_THEMES, type NotationTheme } from '@hexarch/archimate-notation';
+import { renderViewSvg } from '@hexarch/archimate-renderer';
+import type { Project, View } from '@hexarch/archimate-core';
 import { useStudio } from '../state/store.ts';
 
 export function useNotationTheme(): NotationTheme {
@@ -26,7 +26,7 @@ export function downloadBlob(filename: string, blob: Blob): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function slug(text: string, fallback = 'enterarch'): string {
+export function slug(text: string, fallback = 'hexarch'): string {
   const s = text
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')

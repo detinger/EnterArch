@@ -13,9 +13,9 @@ import {
   type LayoutOptionsInput,
   type Project,
   type RelationshipType,
-} from '@enterarch/archimate-core';
-import { RELATIONSHIP_LETTERS } from '@enterarch/archimate-rules';
-import { layoutView, routeViewConnections } from '@enterarch/archimate-views';
+} from '@hexarch/archimate-core';
+import { RELATIONSHIP_LETTERS } from '@hexarch/archimate-rules';
+import { layoutView, routeViewConnections } from '@hexarch/archimate-views';
 
 /** Creation time of every example project, so builds are reproducible. */
 export const EXAMPLE_TIME = '2026-12-04T00:00:00.000Z';

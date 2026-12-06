@@ -1,11 +1,11 @@
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 
 /**
  * Publish bundle contract (PLAN.md 3.3, 2.9). The bundle is the only data the offline
  * viewer reads. Everything in it is readable by every recipient of the HTML file.
  *
  * This module holds types and the schema version only, so the viewer can import the
- * reader (`@enterarch/publisher/read`) without pulling the validator or the template
+ * reader (`@hexarch/publisher/read`) without pulling the validator or the template
  * placeholders into its bundle.
  */
 
@@ -27,7 +27,7 @@ export interface PublishOptions {
 }
 
 export interface PublishGenerator {
-  app: 'EnterArch';
+  app: 'HEXarch';
   version: string;
   rendererRevision: string;
   notationRevision: string;
@@ -68,7 +68,7 @@ export interface PublishBundle {
   runs: unknown[];
 }
 
-/** Third-party license notice embedded in the viewer template (`#enterarch-notices`). */
+/** Third-party license notice embedded in the viewer template (`#hexarch-notices`). */
 export interface LicenseNotice {
   name: string;
   version: string;

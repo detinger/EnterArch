@@ -1,5 +1,5 @@
 {
-  "name": "@enterarch/simulation",
+  "name": "@hexarch/simulation",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -10,7 +10,7 @@
     "./replay": "./src/replay.ts"
   },
   "dependencies": {
-    "@enterarch/archimate-core": "*",
-    "@enterarch/analysis": "*"
+    "@hexarch/archimate-core": "*",
+    "@hexarch/analysis": "*"
   }
 }

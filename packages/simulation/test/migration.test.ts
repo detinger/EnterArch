@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getEdition } from '@enterarch/archimate-core';
+import { getEdition } from '@hexarch/archimate-core';
 import {
   createMigrationRun,
   createRun,
@@ -10,7 +10,7 @@ import {
   validateMigrationParams,
   type MigrationParams,
   type MigrationRunRecord,
-} from '@enterarch/simulation';
+} from '@hexarch/simulation';
 import { fixture, META, type El, type Rel } from './fixtures.ts';
 
 /**
@@ -131,7 +131,7 @@ describe('migration engine', () => {
       'final-plateau-reached': [9, 'week'], 'work-end': [9, 'week'], critical: [2, 'work packages'], conflicts: [0, 'conflicts'], events: [11, 'events'],
     });
     expect(rec.conventions!.some((c) => c.startsWith('Default transition rule'))).toBe(true);
-    expect(rec.conventions!.some((c) => c.startsWith('EnterArch convention: an element is part of a plateau’s architecture state'))).toBe(true);
+    expect(rec.conventions!.some((c) => c.startsWith('HEXarch convention: an element is part of a plateau’s architecture state'))).toBe(true);
   });
 
   it('explicit transition requirements replace the default rule', () => {

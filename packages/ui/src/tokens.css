@@ -1,5 +1,5 @@
 /*
- * EnterArch theme layer (STYLE.md section 16). Palette values live here only; components
+ * HEXarch theme layer (STYLE.md section 16). Palette values live here only; components
  * use semantic variables. Notation colours come from the notation registry, not from here.
  */
 :root,
@@ -23,6 +23,7 @@
   --primary-hover: #184d72;
   --primary-soft: #e3eef7;
   --primary-strong: #123b59;
+  --brand: #3e9686;
   --accent: #d9822b;
   --accent-hover: #c47320;
   --accent-soft: #fbeedd;
@@ -117,6 +118,7 @@
   --primary-hover: #7ab9e3;
   --primary-soft: #16314a;
   --primary-strong: #a8d3ef;
+  --brand: #5bb5a4;
   --accent: #f0a457;
   --accent-hover: #f4b673;
   --accent-soft: #3a2a17;

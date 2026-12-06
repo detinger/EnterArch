@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Download, Info, PencilRuler, Save, Trash2, TriangleAlert } from 'lucide-react';
-import { GeneratedViewQuerySchema, LayoutOptionsSchema, createId, type GeneratedViewQueryInput, type LayoutOptions, type LayoutOptionsInput, type Project } from '@enterarch/archimate-core';
-import { plateaus } from '@enterarch/analysis';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
-import { LAYOUT_CONVENTIONS, OFFICIAL_VIEWPOINTS_NOTE, VIEW_CATALOGUE, instantiate, materializeView, type CatalogueEntry, type CatalogueFamily } from '@enterarch/archimate-views';
+import { GeneratedViewQuerySchema, LayoutOptionsSchema, createId, type GeneratedViewQueryInput, type LayoutOptions, type LayoutOptionsInput, type Project } from '@hexarch/archimate-core';
+import { plateaus } from '@hexarch/analysis';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
+import { LAYOUT_CONVENTIONS, OFFICIAL_VIEWPOINTS_NOTE, VIEW_CATALOGUE, instantiate, materializeView, type CatalogueEntry, type CatalogueFamily } from '@hexarch/archimate-views';
 import { useStudio } from '../../state/store.ts';
 import { exportViewSvg, useNotationTheme } from '../../lib/util.ts';
 import { ElementPicker } from '../Analysis.tsx';
@@ -95,7 +95,7 @@ export function GeneratedViews({ project, initial }: { project: Project; initial
     if ('error' in definition) return;
     const viewId = createId('view');
     const m = materializeView(project, { ...definition, name: `${definition.name} (generated)` }, viewId);
-    const view = { ...m.view, viewpoint: `enterarch:${saved?.catalogueId ?? entry?.id ?? 'generated'}`, documentation: `Created from the EnterArch generated view “${definition.name}”. Later model changes are not applied to this copy.` };
+    const view = { ...m.view, viewpoint: `hexarch:${saved?.catalogueId ?? entry?.id ?? 'generated'}`, documentation: `Created from the HEXarch generated view “${definition.name}”. Later model changes are not applied to this copy.` };
     if (commit('Create view from generated view', (p) => ({ ...p, views: [...p.views, view] }))) {
       setActiveView(view.id);
       navigate('/modeler');
@@ -147,7 +147,7 @@ export function GeneratedViews({ project, initial }: { project: Project; initial
               <p className="muted" style={{ margin: '4px 0 0' }}>{saved ? 'Saved definition (query and layout), resolved against the current model.' : entry?.purpose}</p>
             </div>
             <span className="badge" title="Source and review status">
-              EnterArch-generated · {entry?.status ?? 'provisional'}
+              HEXarch-generated · {entry?.status ?? 'provisional'}
             </span>
           </div>
           <div className="field-row">

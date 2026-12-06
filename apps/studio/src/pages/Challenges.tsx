@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { TriangleAlert } from 'lucide-react';
-import { RULES_PACKAGE } from '@enterarch/archimate-rules';
+import { RULES_PACKAGE } from '@hexarch/archimate-rules';
 import { PageHeader } from './common.tsx';
 import { PROVISIONAL_NOTE } from '../challenges/check.ts';
 import { CHALLENGE_TYPES, type ChallengeTypeId } from '../challenges/tasks.ts';
@@ -20,7 +20,7 @@ const SECTIONS: Record<ChallengeTypeId, { ids: string[]; intro: ReactNode; note:
   selection: {
     ids: SELECTION_IDS,
     intro: 'Read a short description from university life and pick the element type that fits. Where two types are both reasonable, both are accepted and the feedback says why.',
-    note: 'Checked against EnterArch’s provisional ArchiMate 4 inventory, not the licensed specification. Explanations use its meanings and give the ArchiMate 3.2 name Archi uses.',
+    note: 'Checked against HEXarch’s provisional ArchiMate 4 inventory, not the licensed specification. Explanations use its meanings and give the ArchiMate 3.2 name Archi uses.',
     render: (r) => <SelectionTasks reportFor={r} />,
   },
   connect: {
@@ -37,20 +37,20 @@ const SECTIONS: Record<ChallengeTypeId, { ids: string[]; intro: ReactNode; note:
   },
   viewpoint: {
     ids: VIEW_IDS,
-    intro: 'A view shows one stakeholder the part of a model that answers their concern. Select the elements that belong in each generated view. The expected answer comes from running EnterArch’s view query on the model, so you are checked against exactly what EnterArch would generate.',
-    note: 'Checked against EnterArch’s provisional view catalogue on a model that passes its provisional rules. EnterArch-generated views are EnterArch conventions, not the C260 viewpoints.',
+    intro: 'A view shows one stakeholder the part of a model that answers their concern. Select the elements that belong in each generated view. The expected answer comes from running HEXarch’s view query on the model, so you are checked against exactly what HEXarch would generate.',
+    note: 'Checked against HEXarch’s provisional view catalogue on a model that passes its provisional rules. HEXarch-generated views are HEXarch conventions, not the C260 viewpoints.',
     render: (r) => <ViewFilterTasks reportFor={r} />,
   },
   impact: {
     ids: IMPACT_IDS,
     intro: 'An impact propagation run answers “if this fails, what is affected, and when?”. Predict what the engine reports, then compare. The feedback explains each answer with the path the impact takes.',
-    note: 'Checked against the run of EnterArch’s impact engine on a model that passes EnterArch’s provisional rules, under EnterArch’s impact convention v1 (not a rule of the ArchiMate specification).',
+    note: 'Checked against the run of HEXarch’s impact engine on a model that passes HEXarch’s provisional rules, under HEXarch’s impact convention v1 (not a rule of the ArchiMate specification).',
     render: (r) => <ImpactTasks reportFor={r} />,
   },
   comparison: {
     ids: COMPARISON_IDS,
     intro: 'Two runs of the same model differ in one parameter. Read the results side by side and choose the statement that is true. The correct statement is computed from the two runs, and the feedback explains it with the numbers.',
-    note: 'Checked against seeded runs of EnterArch’s capacity and Monte Carlo risk engines, on models that pass EnterArch’s provisional rules. The figures are synthetic.',
+    note: 'Checked against seeded runs of HEXarch’s capacity and Monte Carlo risk engines, on models that pass HEXarch’s provisional rules. The figures are synthetic.',
     render: (r) => <ComparisonTasks reportFor={r} />,
   },
 };
@@ -95,7 +95,7 @@ export function ChallengesPage() {
       <div className="callout callout--warning ch-warning">
         <TriangleAlert aria-hidden="true" />
         <div>
-          Answers are checked against <strong>EnterArch’s provisional rules</strong> ({RULES_PACKAGE.revision}), which are not C260 Appendix B. Professional tools such as Archi use ArchiMate 3.2; where names differ, the feedback gives the 3.2 name.
+          Answers are checked against <strong>HEXarch’s provisional rules</strong> ({RULES_PACKAGE.revision}), which are not C260 Appendix B. Professional tools such as Archi use ArchiMate 3.2; where names differ, the feedback gives the 3.2 name.
         </div>
       </div>
       <div className="ch-layout">

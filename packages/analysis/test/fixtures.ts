@@ -1,4 +1,4 @@
-import { addElement, addRelationship, createProject, type Project, type Relationship } from '@enterarch/archimate-core';
+import { addElement, addRelationship, createProject, type Project, type Relationship } from '@hexarch/archimate-core';
 
 /** Element: bare id (application component named after its id) or [id, type, name?]. */
 export type El = string | [id: string, type: string, name?: string];

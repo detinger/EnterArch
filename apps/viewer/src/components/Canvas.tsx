@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Funnel, Maximize, Minus, Plus } from 'lucide-react';
-import { getEdition, isEditionSupported, type DomainId, type Project, type RelationshipTypeId, type View } from '@enterarch/archimate-core';
-import type { NotationTheme } from '@enterarch/archimate-notation';
-import { BandUnderlay, ViewDiagram, buildScene, type OverlayMark, type Scene } from '@enterarch/archimate-renderer';
-import { applyViewFilter } from '@enterarch/archimate-views';
+import { getEdition, isEditionSupported, type DomainId, type Project, type RelationshipTypeId, type View } from '@hexarch/archimate-core';
+import type { NotationTheme } from '@hexarch/archimate-notation';
+import { BandUnderlay, ViewDiagram, buildScene, type OverlayMark, type Scene } from '@hexarch/archimate-renderer';
+import { applyViewFilter } from '@hexarch/archimate-views';
 import { domainName, elementDomain, safeTypeLabel } from '../model-index.ts';
 
 export interface Filters {

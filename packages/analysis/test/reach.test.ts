@@ -6,7 +6,7 @@ import {
   POLICIES,
   reach,
   relationshipDirection,
-} from '@enterarch/analysis';
+} from '@hexarch/analysis';
 import { fixture, J, type Rel } from './fixtures.ts';
 
 const ids = (r: ReturnType<typeof reach>) => r.reached.map((x) => [x.elementId, x.depth]);
@@ -16,7 +16,7 @@ describe('policies', () => {
     expect(POLICIES.map((p) => p.id)).toEqual(['enterarch-impact-v1', 'enterarch-structural-v1']);
     expect(getPolicy('enterarch-impact-v1')).toBe(IMPACT_POLICY);
     expect(getPolicy('nope')).toBeUndefined();
-    expect(IMPACT_POLICY.description).toMatch(/EnterArch convention/);
+    expect(IMPACT_POLICY.description).toMatch(/HEXarch convention/);
     expect(IMPACT_POLICY.description).toMatch(/composition/);
   });
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CircleAlert, Download, Trash2, TriangleAlert } from 'lucide-react';
-import { snapshotHash, type Project } from '@enterarch/archimate-core';
-import { MODE_LABELS, runToCsv, type RunRecord } from '@enterarch/simulation';
+import { snapshotHash, type Project } from '@hexarch/archimate-core';
+import { MODE_LABELS, runToCsv, type RunRecord } from '@hexarch/simulation';
 import { useStudio } from '../state/store.ts';
 import { downloadText, formatNumber, slug } from '../lib/util.ts';
 import { runHeadline } from './results/summary.ts';

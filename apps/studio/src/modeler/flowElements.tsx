@@ -1,9 +1,9 @@
 import { memo, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Handle, NodeResizer, NodeToolbar, Position, useInternalNode, useReactFlow, type Edge, type EdgeProps, type Node, type NodeProps } from '@xyflow/react';
 import { CircleHelp, Link, Plus, Unlink } from 'lucide-react';
-import { JUNCTION_TYPE, typeLabel, type DomainId, type RelationshipType } from '@enterarch/archimate-core';
-import { allowedRelationships } from '@enterarch/archimate-rules';
-import { ElementSymbol, elementSilhouette, relationshipPrimitive, routeConnection, toReact, type Pt } from '@enterarch/archimate-renderer';
+import { JUNCTION_TYPE, typeLabel, type DomainId, type RelationshipType } from '@hexarch/archimate-core';
+import { allowedRelationships } from '@hexarch/archimate-rules';
+import { ElementSymbol, elementSilhouette, relationshipPrimitive, routeConnection, toReact, type Pt } from '@hexarch/archimate-renderer';
 import { useStudio } from '../state/store.ts';
 import { useNotationTheme } from '../lib/util.ts';
 

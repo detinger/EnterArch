@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CAPABILITIES, capabilityProblems, coverageMarkdown, coverageReport } from '@enterarch/conformance';
+import { CAPABILITIES, capabilityProblems, coverageMarkdown, coverageReport } from '@hexarch/conformance';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const outDir = join(root, 'conformance', 'reports');

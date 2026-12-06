@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CircleCheck, CircleX, FolderOpen, RotateCcw, TriangleAlert } from 'lucide-react';
-import { elementType, type Project } from '@enterarch/archimate-core';
-import { ViewDiagram, type OverlayMark } from '@enterarch/archimate-renderer';
-import type { ScenarioSpec } from '@enterarch/simulation';
+import { elementType, type Project } from '@hexarch/archimate-core';
+import { ViewDiagram, type OverlayMark } from '@hexarch/archimate-renderer';
+import type { ScenarioSpec } from '@hexarch/simulation';
 import { revealInMain, useNotationTheme } from '../lib/util.ts';
 import { useStudio } from '../state/store.ts';
 import { archiName, describeRelationship, label, type Feedback, type FeedbackItem } from './check.ts';

@@ -20,10 +20,10 @@ import {
   type Property,
   type Relationship,
   type View,
-} from '@enterarch/archimate-core';
-import { ELEMENT_NOTATION_4, RELATIONSHIP_NOTATION_4, relationshipEnds } from '@enterarch/archimate-notation';
-import { checkRelationship, connectFromOptions, connectToOptions, countBySeverity, type Diagnostic, type Repair } from '@enterarch/archimate-rules';
-import { TypePreview } from '@enterarch/archimate-renderer';
+} from '@hexarch/archimate-core';
+import { ELEMENT_NOTATION_4, RELATIONSHIP_NOTATION_4, relationshipEnds } from '@hexarch/archimate-notation';
+import { checkRelationship, connectFromOptions, connectToOptions, countBySeverity, type Diagnostic, type Repair } from '@hexarch/archimate-rules';
+import { TypePreview } from '@hexarch/archimate-renderer';
 import { useStudio } from '../state/store.ts';
 import { useNotationTheme } from '../lib/util.ts';
 
@@ -278,7 +278,7 @@ function ViewProperties({ project, view }: { project: Project; view: View }) {
     <div key={view.id}>
       <p className="hint">Nothing selected. These are the properties of the current view.</p>
       <CommitInput id="view-name" label="View name" value={view.name} onCommit={(name) => commit('Rename view', (p) => updateView(p, view.id, { name: name.trim() || view.name }))} />
-      <CommitInput id="view-vp" label="Viewpoint / concern (EnterArch, free text)" value={view.viewpoint ?? ''} onCommit={(viewpoint) => commit('Set viewpoint', (p) => updateView(p, view.id, { viewpoint: viewpoint.trim() || undefined }))} />
+      <CommitInput id="view-vp" label="Viewpoint / concern (HEXarch, free text)" value={view.viewpoint ?? ''} onCommit={(viewpoint) => commit('Set viewpoint', (p) => updateView(p, view.id, { viewpoint: viewpoint.trim() || undefined }))} />
       <CommitInput id="view-doc" label="Documentation" multiline value={view.documentation} onCommit={(documentation) => commit('Edit view documentation', (p) => updateView(p, view.id, { documentation }))} />
       <div className="kv">
         <span>Elements shown</span>

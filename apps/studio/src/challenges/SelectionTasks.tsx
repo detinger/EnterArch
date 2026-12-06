@@ -1,4 +1,4 @@
-import { TypePreview } from '@enterarch/archimate-renderer';
+import { TypePreview } from '@hexarch/archimate-renderer';
 import { useNotationTheme } from '../lib/util.ts';
 import { checkSelection, label } from './check.ts';
 import { SELECTION_TASKS, type SelectionTask } from './tasks.ts';

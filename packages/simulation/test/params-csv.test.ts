@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createImpactRun, runToCsv, validateParams } from '@enterarch/simulation';
+import { createImpactRun, runToCsv, validateParams } from '@hexarch/simulation';
 import { fixture, J, META, params } from './fixtures.ts';
 
 const project = fixture(['A', 'B', J('J1')], [['r1', 'serving', 'A', 'B']]);

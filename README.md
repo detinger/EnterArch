@@ -1,10 +1,19 @@
-# EnterArch
+<p align="center">
+  <img src="apps/studio/public/icon.svg" alt="" width="96" height="96" />
+</p>
 
-EnterArch is a browser-based workspace for ArchiMate modelling, analysis, simulation and offline publishing. It runs locally: projects are stored in the browser (IndexedDB), and a model can be published as a single HTML file that opens from disk without a server or network.
+<h1 align="center">HEXarch</h1>
+
+<p align="center">
+  <strong>Enterprise Architecture Studio</strong><br />
+  <em>Model complexity. Design clarity.</em>
+</p>
+
+HEXarch is an interactive modeling and learning environment for ArchiMate® 4: modelling, analysis, simulation and offline publishing in the browser. It runs locally: projects are stored in the browser (IndexedDB), and a model can be published as a single HTML file that opens from disk without a server or network.
 
 > **Pre-release: incomplete scope.** The ArchiMate 4 (C260) inventory, rules and notation in this build come from public sources and are **not reviewed against the licensed specification**. Every record carries a review status. The P0 release gate (PLAN.md 4.4) is closed, and the app, the published files and `npm run coverage:report` all say so. This build makes no conformance claim; do not present it as conformant.
 
-> **Non-profit, for education only.** EnterArch is a non-profit project made solely for teaching and learning enterprise architecture modelling. It is not sold or offered as a commercial product or service. It has not been tested against the licensed ArchiMate® specification or certified by The Open Group, and it is not intended for production use.
+> **Non-profit, for education only.** HEXarch is a non-profit project made solely for teaching and learning enterprise architecture modelling. It is not sold or offered as a commercial product or service. It has not been tested against the licensed ArchiMate® specification or certified by The Open Group, and it is not intended for production use.
 
 ## Quick start
 
@@ -62,7 +71,7 @@ Each item below is backed by tests listed in `packages/conformance` (`CAPABILITI
   - Cross-tab conflict banner; recovery to the last valid revision.
   - Native backup with staged restore; revision history with a field-level comparison of any revision with the current model.
 - **Views (Explorer):**
-  - Generated views: a catalogue of 13 EnterArch-generated views (domains, network, capability map, motivation, landscapes, services, organization, information, migration, dependency and impact trees, architecture state).
+  - Generated views: a catalogue of 13 HEXarch-generated views (domains, network, capability map, motivation, landscapes, services, organization, information, migration, dependency and impact trees, architecture state).
     - Each is a saved query plus a layout, resolved against the current model and explained element by element.
     - Can be saved as a definition or turned into an editable view.
     - Not the C260 example viewpoints, which need the licensed text.
@@ -82,7 +91,7 @@ Each item below is backed by tests listed in `packages/conformance` (`CAPABILITI
   - Migration: plateau order, work-package schedule, critical path, transition rules and conflicts.
   - Monte Carlo risk: seeded sampling, quantiles, exceedance and convergence, tested against analytic baselines.
   - Capacity: queueing through a chain of stations with utilization, backlog, latency and a conservation check, tested against queueing formulas.
-  - Each run record stores the snapshot hash, parameters, engine version, seed, trace or samples summary, and the conventions the engine applied. The semantics are EnterArch conventions, stated with every run, not normative ArchiMate semantics.
+  - Each run record stores the snapshot hash, parameters, engine version, seed, trace or samples summary, and the conventions the engine applied. The semantics are HEXarch conventions, stated with every run, not normative ArchiMate semantics.
 - **Results:**
   - Provenance, conventions, metrics and per-mode views: affected elements, activations, schedules, loss distributions and station tables, each chart with a table of its data.
   - Replay on any view, timelines, and run-to-run comparison of parameters and metrics. Runs on different model revisions also show the model differences.
@@ -118,9 +127,9 @@ Each item below is backed by tests listed in `packages/conformance` (`CAPABILITI
   | Notation | all unresolved |
   | Junction | unresolved |
 
-  The rules are EnterArch-authored patterns, **not** C260 Appendix B.
-- **Interchange:** Import and export (exchange XML and Archi `.archimate` files) are tested with original fixtures, the schemas and Archi 5.12's format names, and an exported `.archimate` file has been opened in Archi 5 by hand, but no automated test opens files in Archi; Archi files older than model version 4 (ArchiMate 2) are refused. EnterArch has no ArchiMate 3.2 rule set, so exported relationships are not checked against 3.2; Archi's validator lists any it does not allow. The 3.x → 4 mappings are provisional.
-- **Content:** lesson explanations are EnterArch's own wording on the provisional inventory and have not been reviewed against the licensed specification.
+  The rules are HEXarch-authored patterns, **not** C260 Appendix B.
+- **Interchange:** Import and export (exchange XML and Archi `.archimate` files) are tested with original fixtures, the schemas and Archi 5.12's format names, and an exported `.archimate` file has been opened in Archi 5 by hand, but no automated test opens files in Archi; Archi files older than model version 4 (ArchiMate 2) are refused. HEXarch has no ArchiMate 3.2 rule set, so exported relationships are not checked against 3.2; Archi's validator lists any it does not allow. The 3.x → 4 mappings are provisional.
+- **Content:** lesson explanations are HEXarch's own wording on the provisional inventory and have not been reviewed against the licensed specification.
 - **Sign-offs:** the standards reviewer and distribution owner have not signed off (see `conformance/rights-inventory.md`).
 
 ## Repository layout
@@ -164,6 +173,6 @@ Facts only (concept names, removals, merges). No specification prose or figures 
 
 ## License and trademarks
 
-EnterArch is released under the [MIT License](LICENSE). The license covers EnterArch's own code and content only; it grants no rights to The Open Group's ArchiMate specification or trademarks.
+HEXarch is released under the [MIT License](LICENSE). The license covers HEXarch's own code and content only; it grants no rights to The Open Group's ArchiMate specification or trademarks.
 
-ArchiMate® is a registered trademark of The Open Group. EnterArch is not affiliated with or endorsed by The Open Group.
+ArchiMate® is a registered trademark of The Open Group. HEXarch is not affiliated with or endorsed by The Open Group.

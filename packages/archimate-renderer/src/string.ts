@@ -1,5 +1,5 @@
-import { h, type NotationTheme, type SvgNode } from '@enterarch/archimate-notation';
-import type { Project, View } from '@enterarch/archimate-core';
+import { h, type NotationTheme, type SvgNode } from '@hexarch/archimate-notation';
+import type { Project, View } from '@hexarch/archimate-core';
 import { buildScene } from './scene.ts';
 import { elementPrimitive, markerDefs, relationshipPrimitive } from './primitives.ts';
 

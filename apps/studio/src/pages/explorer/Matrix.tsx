@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Download, Info } from 'lucide-react';
-import { JUNCTION_TYPE, getEdition, type Project, type RelationshipTypeId } from '@enterarch/archimate-core';
-import { DOMAIN_BAND_ORDER, classify, matrixToCsv, relationshipMatrixFull } from '@enterarch/archimate-views';
-import { LetterMatrix, RelChip } from '@enterarch/archimate-renderer';
+import { JUNCTION_TYPE, getEdition, type Project, type RelationshipTypeId } from '@hexarch/archimate-core';
+import { DOMAIN_BAND_ORDER, classify, matrixToCsv, relationshipMatrixFull } from '@hexarch/archimate-views';
+import { LetterMatrix, RelChip } from '@hexarch/archimate-renderer';
 import { useStudio } from '../../state/store.ts';
 import { downloadText } from '../../lib/util.ts';
 import { Evidence } from './Evidence.tsx';

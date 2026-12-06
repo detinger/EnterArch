@@ -6,7 +6,7 @@ import {
   type EditionId,
   type ElementTypeDef,
   type RelationshipTypeId,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 import { connectFromOptions, connectToOptions } from './engine.ts';
 import { RELATIONSHIP_ORDER } from './patterns.ts';
 
@@ -46,7 +46,7 @@ export function searchPalette(edition: EditionId, query: string): PaletteHit[] {
   return hits.sort((a, b) => b.score - a.score || a.type.name.localeCompare(b.type.name));
 }
 
-/** Relationship preference by source aspect, used only for ranking (EnterArch heuristic). */
+/** Relationship preference by source aspect, used only for ranking (HEXarch heuristic). */
 const PREFERENCE: Record<string, RelationshipTypeId[]> = {
   'active-structure': ['assignment', 'serving', 'composition', 'realization', 'access'],
   behavior: ['realization', 'triggering', 'serving', 'flow', 'access'],

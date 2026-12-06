@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import type { NotationTheme } from '@enterarch/archimate-notation';
-import { TypePreview } from '@enterarch/archimate-renderer';
-import { PROJECTION_NOTE, domainAspectMatrix, type MatrixCell } from '@enterarch/archimate-views';
+import type { Project } from '@hexarch/archimate-core';
+import type { NotationTheme } from '@hexarch/archimate-notation';
+import { TypePreview } from '@hexarch/archimate-renderer';
+import { PROJECTION_NOTE, domainAspectMatrix, type MatrixCell } from '@hexarch/archimate-views';
 import { conceptName, safeTypeLabel } from '../model-index.ts';
 
 /** Domain × aspect projection (STYLE.md 11) as an accessible table; cells list their elements. */

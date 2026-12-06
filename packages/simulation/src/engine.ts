@@ -1,5 +1,5 @@
-import { JUNCTION_TYPE, snapshotHash, type Project, type RelationshipType } from '@enterarch/archimate-core';
-import { buildPropagationGraph, compareIds, getPolicy, type PropagationEdge, type PropagationGraph } from '@enterarch/analysis';
+import { JUNCTION_TYPE, snapshotHash, type Project, type RelationshipType } from '@hexarch/archimate-core';
+import { buildPropagationGraph, compareIds, getPolicy, type PropagationEdge, type PropagationGraph } from '@hexarch/analysis';
 import { MinHeap, mulberry32 } from './random.ts';
 import {
   ENGINE_VERSION,

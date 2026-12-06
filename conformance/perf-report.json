@@ -1,5 +1,5 @@
 {
-  "harness": "enterarch-perf/1",
+  "harness": "hexarch-perf/1",
   "generatedAt": "2026-12-04T18:48:32.601Z",
   "seed": 20261204,
   "runs": 5,

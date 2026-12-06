@@ -1,5 +1,5 @@
 import { type CSSProperties } from 'react';
-import { typeLabel, type Project } from '@enterarch/archimate-core';
+import { typeLabel, type Project } from '@hexarch/archimate-core';
 
 /** Single-letter code per relationship type, as shown in the matrix cells and the legend. */
 const LETTERS: Record<string, string> = {

@@ -1,5 +1,5 @@
-import { JUNCTION_TYPE, type Project } from '@enterarch/archimate-core';
-import { architectureStateMembers, compareElementNames, compareIds, PLATEAU_TYPE, plateaus as modelPlateaus, STATE_MEMBERSHIP_NOTE } from '@enterarch/analysis';
+import { JUNCTION_TYPE, type Project } from '@hexarch/archimate-core';
+import { architectureStateMembers, compareElementNames, compareIds, PLATEAU_TYPE, plateaus as modelPlateaus, STATE_MEMBERSHIP_NOTE } from '@hexarch/analysis';
 import { csvField, provenanceLines } from './csv.ts';
 import { MinHeap } from './random.ts';
 import type { MigrationConflict, MigrationParams, MigrationRunRecord, RunMeta, RunMetric, SimulationRun, Termination } from './types.ts';
@@ -12,7 +12,7 @@ import type { MigrationConflict, MigrationParams, MigrationRunRecord, RunMeta, R
  * convention applied is returned verbatim in the record's `conventions`.
  * No random draws and no wall-clock reads except meta.now (startedAt / finishedAt).
  */
-export const MIGRATION_ENGINE_VERSION = 'enterarch-migration-engine/0.1.0';
+export const MIGRATION_ENGINE_VERSION = 'hexarch-migration-engine/0.1.0';
 
 const WORK_PACKAGE_TYPE = 'work-package';
 const DELIVERABLE_TYPE = 'deliverable';

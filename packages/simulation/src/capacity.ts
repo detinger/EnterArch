@@ -1,5 +1,5 @@
-import { JUNCTION_TYPE, type Project, type Relationship } from '@enterarch/archimate-core';
-import { compareElementNames, compareIds } from '@enterarch/analysis';
+import { JUNCTION_TYPE, type Project, type Relationship } from '@hexarch/archimate-core';
+import { compareElementNames, compareIds } from '@hexarch/analysis';
 import { csvField, provenanceLines } from './csv.ts';
 import { describeDistribution, mean as distributionMean, sample } from './distributions.ts';
 import { MinHeap, mulberry32 } from './random.ts';
@@ -18,6 +18,7 @@ import type { CapacityParams, CapacityRunRecord, Distribution, RunMeta, RunMetri
  * - Per-request statistics count the cohort that arrived at the first station at or after the
  *   warm-up; time-weighted statistics integrate over [warm-up, end] and include everyone.
  */
+/** Keeps the former product name, like ENGINE_VERSION in types.ts. */
 export const CAPACITY_ENGINE_VERSION = 'enterarch-capacity-engine/0.1.0';
 
 const DEFAULT_STEP = 1000;

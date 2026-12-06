@@ -7,11 +7,11 @@ import {
   addRelationship,
   createProject,
   getEdition,
-} from '@enterarch/archimate-core';
-import type { PublishBundle } from '@enterarch/publisher/read';
+} from '@hexarch/archimate-core';
+import type { PublishBundle } from '@hexarch/publisher/read';
 
 /**
- * DEVELOPMENT ONLY: a tiny bundle for `npm run dev -w @enterarch/viewer`, used when the
+ * DEVELOPMENT ONLY: a tiny bundle for `npm run dev -w @hexarch/viewer`, used when the
  * page still holds the unreplaced template placeholder. Production builds drop this
  * module because its only caller sits behind `import.meta.env.DEV`.
  */
@@ -33,7 +33,7 @@ export function demoBundle(): PublishBundle {
   const edition = getEdition('archimate-4');
   return {
     bundleSchemaVersion: 1,
-    generator: { app: 'EnterArch', version: 'dev', rendererRevision: 'dev', notationRevision: NOTATION_REVISION, rulesRevision: RULES_REVISION, inventoryRevision: edition.revision },
+    generator: { app: 'HEXarch', version: 'dev', rendererRevision: 'dev', notationRevision: NOTATION_REVISION, rulesRevision: RULES_REVISION, inventoryRevision: edition.revision },
     publishedAt: new Date().toISOString(),
     scope: 'full-model',
     snapshot: { projectId: p.id, projectName: p.name, revision: p.revision, hash: 'dev0000000000000', edition: p.edition, editionName: edition.name },

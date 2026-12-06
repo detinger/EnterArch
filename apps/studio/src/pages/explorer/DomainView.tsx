@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
-import { JUNCTION_TYPE, getEdition, type DomainId, type GeneratedViewQueryInput, type Project } from '@enterarch/archimate-core';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
-import { DOMAIN_BAND_ORDER, classify, materializeView } from '@enterarch/archimate-views';
+import { JUNCTION_TYPE, getEdition, type DomainId, type GeneratedViewQueryInput, type Project } from '@hexarch/archimate-core';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
+import { DOMAIN_BAND_ORDER, classify, materializeView } from '@hexarch/archimate-views';
 import { useStudio } from '../../state/store.ts';
 import { useNotationTheme } from '../../lib/util.ts';
 import { DataTable } from '../../components/DataTable.tsx';
@@ -21,7 +21,7 @@ interface CrossRow {
 
 /**
  * Domain view (PLAN.md 2.8): every element in its domain band, with isolate, collapse,
- * cross-domain-only and dependency expansion. Bands are an EnterArch projection.
+ * cross-domain-only and dependency expansion. Bands are a HEXarch projection.
  */
 export function DomainView({ project }: { project: Project }) {
   const theme = useNotationTheme();

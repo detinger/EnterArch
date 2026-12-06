@@ -1,7 +1,7 @@
 import {
   ARCHIMATE_32_TYPES,
   ASPECT_LABELS,
-  SRC_ENTERARCH_MEANING,
+  SRC_HEXARCH_MEANING,
   SRC_BIZZDESIGN,
   SRC_C226_IMPLEMENTER,
   SRC_C260_SUMMARY,
@@ -14,19 +14,19 @@ import {
   type Project,
   type RelationshipTypeId,
   type SourceRef,
-} from '@enterarch/archimate-core';
-import { checkRelationship, RELATIONSHIP_ORDER } from '@enterarch/archimate-rules';
-import { IMPACT_POLICY, candidateBottlenecks, reach } from '@enterarch/analysis';
-import { runScenario, type ImpactRunRecord, type ImpactScenarioParams } from '@enterarch/simulation';
-import { exportArchimate3, type Archimate3Export } from '@enterarch/io';
-import { buildBundle } from '@enterarch/publisher';
+} from '@hexarch/archimate-core';
+import { checkRelationship, RELATIONSHIP_ORDER } from '@hexarch/archimate-rules';
+import { IMPACT_POLICY, candidateBottlenecks, reach } from '@hexarch/analysis';
+import { runScenario, type ImpactRunRecord, type ImpactScenarioParams } from '@hexarch/simulation';
+import { exportArchimate3, type Archimate3Export } from '@hexarch/io';
+import { buildBundle } from '@hexarch/publisher';
 import { assemble, type El, type Rel } from '../examples/build.ts';
 
 /**
- * Learn (PLAN.md 2.11): six units, each with an explanation in EnterArch's own words, a canvas
+ * Learn (PLAN.md 2.11): six units, each with an explanation in HEXarch's own words, a canvas
  * example that the rule engine validates, an activity and a debrief. Activity answers are not
  * typed in: each is computed from the example by the same rule, analysis, simulation and export
- * code Studio uses, and lessons.test.ts pins them. Explanations follow EnterArch's provisional
+ * code Studio uses, and lessons.test.ts pins them. Explanations follow HEXarch's provisional
  * ArchiMate 4 inventory, which has not been checked against the licensed specification.
  */
 
@@ -66,10 +66,10 @@ export interface LessonDef<F = unknown> {
 
 const define = <F>(l: LessonDef<F>): LessonDef<unknown> => l as unknown as LessonDef<unknown>;
 
-const SRC_ENTERARCH_CONVENTION: SourceRef = {
-  kind: 'enterarch',
-  title: 'EnterArch analysis and simulation conventions (stated with every result)',
-  note: 'packages/analysis policy.ts and packages/simulation; EnterArch conventions, not ArchiMate semantics.',
+const SRC_HEXARCH_CONVENTION: SourceRef = {
+  kind: 'hexarch',
+  title: 'HEXarch analysis and simulation conventions (stated with every result)',
+  note: 'packages/analysis policy.ts and packages/simulation; HEXarch conventions, not ArchiMate semantics.',
 };
 const SRC_EXCHANGE: SourceRef = {
   kind: 'publisher-summary',
@@ -158,7 +158,7 @@ const unit1 = define<null>({
       heading: 'Domains and the Common Domain',
       paragraphs: [
         'ArchiMate 4 groups element types into domains: Strategy, Business, Application, Technology, Motivation, and Implementation and migration. Behaviour and roles that look the same everywhere (Role, Collaboration, Process, Function, Event, Service, plus Path, Grouping and Location) sit in a Common Domain. You use one Process type everywhere and declare its domain context, for example business or application.',
-        'In this build each element type has a box symbol with a small icon, and some have an icon-only form. The symbols are EnterArch placeholders: they have not been compared with the official figures.',
+        'In this build each element type has a box symbol with a small icon, and some have an icon-only form. The symbols are HEXarch placeholders: they have not been compared with the official figures.',
       ],
     },
   ],
@@ -204,7 +204,7 @@ const unit1 = define<null>({
     'Archi (ArchiMate 3.2) has separate types per layer: Lending clerk is a Business Role, Lend a book a Business Process, Book lending a Business Service.',
     'Archi calls the domains “layers”. Its palette groups Strategy, Business, Application, Technology & Physical, Motivation, Implementation & Migration, and Other.',
   ],
-  sources: [SRC_C260_SUMMARY, SRC_BIZZDESIGN, SRC_LINKED_ARCHI, SRC_ENTERARCH_MEANING],
+  sources: [SRC_C260_SUMMARY, SRC_BIZZDESIGN, SRC_LINKED_ARCHI, SRC_HEXARCH_MEANING],
   practise: [
     { label: 'Reference: element types', to: '/reference' },
     { label: 'Challenge: selection', to: '/challenges' },
@@ -250,14 +250,14 @@ const unit2 = define<null>({
       heading: 'Read from source to target',
       paragraphs: [
         'A relationship has a direction, and the sentence it makes only works one way: “Catalogue search serves Lend a book”, not the reverse. Before drawing a line, say the sentence aloud with the source first.',
-        'Not every relationship is allowed between every pair of types. EnterArch checks each line against its rules when you draw it, and the “why not?” explanation names the types that would be allowed instead. These rules are EnterArch’s provisional patterns, not the specification’s tables.',
+        'Not every relationship is allowed between every pair of types. HEXarch checks each line against its rules when you draw it, and the “why not?” explanation names the types that would be allowed instead. These rules are HEXarch’s provisional patterns, not the specification’s tables.',
       ],
     },
     {
       heading: 'Views and viewpoints',
       paragraphs: [
         'A model holds everything; a view shows the part that answers one stakeholder’s question. A viewpoint is a reusable recipe for such views: which element and relationship types to show, for whom and why. A good view leaves things out on purpose.',
-        'EnterArch offers its own generated views (Views page), such as an information view or a services view. They are EnterArch definitions, not the ArchiMate 4 example viewpoints, which need the licensed text.',
+        'HEXarch offers its own generated views (Views page), such as an information view or a services view. They are HEXarch definitions, not the ArchiMate 4 example viewpoints, which need the licensed text.',
       ],
     },
   ],
@@ -288,11 +288,11 @@ const unit2 = define<null>({
     'A view is an answer to a question. Decide the question before choosing what to show.',
   ],
   archi: [
-    'The relationship names are the same in Archi. Archi’s Magic Connector offers only the relationships its rules allow, much like EnterArch’s connect menu.',
-    'ArchiMate 3.2 counts association among the dependency relationships; EnterArch lists it with specialization.',
+    'The relationship names are the same in Archi. Archi’s Magic Connector offers only the relationships its rules allow, much like HEXarch’s connect menu.',
+    'ArchiMate 3.2 counts association among the dependency relationships; HEXarch lists it with specialization.',
     'In Archi a view’s viewpoint (Properties → Viewpoint) greys out types the viewpoint does not include.',
   ],
-  sources: [SRC_C260_SUMMARY, SRC_C226_IMPLEMENTER, SRC_ENTERARCH_MEANING],
+  sources: [SRC_C260_SUMMARY, SRC_C226_IMPLEMENTER, SRC_HEXARCH_MEANING],
   practise: [
     { label: 'Challenges: connect from and to', to: '/challenges' },
     { label: 'Reference: relationship matrix', to: '/reference' },
@@ -401,7 +401,7 @@ const unit3 = define<null>({
     'In Archi, Hosting is a Technology Service, File upload an Application Service, and the two processes Business Processes. Export for Archi writes them that way from the domain context.',
     'In Archi, the Layered viewpoint allows all of these element types in one view.',
   ],
-  sources: [SRC_C260_SUMMARY, SRC_BIZZDESIGN, SRC_C226_IMPLEMENTER, SRC_ENTERARCH_MEANING],
+  sources: [SRC_C260_SUMMARY, SRC_BIZZDESIGN, SRC_C226_IMPLEMENTER, SRC_HEXARCH_MEANING],
   practise: [
     { label: 'Example: campus service outage', to: '/examples' },
     { label: 'Views: domain projection', to: '/views' },
@@ -427,13 +427,13 @@ const unit4 = define<AnalysisFacts>({
       heading: 'Questions with a direction',
       paragraphs: [
         '“What is affected if the LMS server fails?” and “What does Submit coursework depend on?” are the same graph walked in opposite directions. Downstream follows impact away from a cause; upstream follows dependencies back from an element.',
-        'Which relationships carry impact, and in which direction, is a convention. EnterArch’s impact convention lets impact flow from source to target along serving, realization, assignment, triggering and flow, from a part to its whole along composition and aggregation, and along access depending on whether data is read or written. Influence and association carry nothing. The convention is shown next to every result because another convention gives another answer.',
+        'Which relationships carry impact, and in which direction, is a convention. HEXarch’s impact convention lets impact flow from source to target along serving, realization, assignment, triggering and flow, from a part to its whole along composition and aggregation, and along access depending on whether data is read or written. Influence and association carry nothing. The convention is shown next to every result because another convention gives another answer.',
       ],
     },
     {
       heading: 'Paths, cycles and bottlenecks',
       paragraphs: [
-        'For every element reached, EnterArch keeps the path that reached it, so you can check the reasoning. Cycles are listed separately. A candidate bottleneck is an element with a large downstream impact set: a reason to look closer, not a finding about the real system.',
+        'For every element reached, HEXarch keeps the path that reached it, so you can check the reasoning. Cycles are listed separately. A candidate bottleneck is an element with a large downstream impact set: a reason to look closer, not a finding about the real system.',
       ],
     },
   ],
@@ -445,7 +445,7 @@ const unit4 = define<AnalysisFacts>({
   questions: [
     {
       id: 'server-impact',
-      prompt: 'Under EnterArch’s impact convention, which elements are affected if the LMS server fails? Select all.',
+      prompt: 'Under HEXarch’s impact convention, which elements are affected if the LMS server fails? Select all.',
       multiple: true,
       options: (p) => elementOptions(p, (id) => id !== 'node-server'),
       correct: (_p, f) => f.impacted,
@@ -477,7 +477,7 @@ const unit4 = define<AnalysisFacts>({
   archi: [
     'Archi has no reachability analysis built in. Its Navigator shows an element’s incoming and outgoing relationships one step at a time; scripts (jArchi) can walk further.',
   ],
-  sources: [SRC_ENTERARCH_CONVENTION],
+  sources: [SRC_HEXARCH_CONVENTION],
   practise: [{ label: 'Analysis workspace', to: '/analyze?tab=analysis' }],
 });
 
@@ -531,8 +531,8 @@ const unit5 = define<SimFacts>({
     {
       heading: 'A model plus assumptions',
       paragraphs: [
-        'An ArchiMate model has no clock. To ask “how fast does an outage spread?” you add assumptions: where it starts, how long each kind of relationship takes to pass it on, and which elements absorb it. EnterArch keeps these assumptions in a scenario next to the model, never inside it, and records them with every run.',
-        'The semantics are EnterArch’s: impact follows the same convention as the analysis in lesson 4, with a delay drawn for each relationship it crosses.',
+        'An ArchiMate model has no clock. To ask “how fast does an outage spread?” you add assumptions: where it starts, how long each kind of relationship takes to pass it on, and which elements absorb it. HEXarch keeps these assumptions in a scenario next to the model, never inside it, and records them with every run.',
+        'The semantics are HEXarch’s: impact follows the same convention as the analysis in lesson 4, with a delay drawn for each relationship it crosses.',
       ],
     },
     {
@@ -598,8 +598,8 @@ const unit5 = define<SimFacts>({
     'Keep the seed when you compare scenarios, so differences come from the change you made, not from chance.',
     'Resilience cuts every path that passes through an element.',
   ],
-  archi: ['Archi does not simulate. Scenarios and runs stay in EnterArch; Export for Archi leaves them out and says so.'],
-  sources: [SRC_ENTERARCH_CONVENTION],
+  archi: ['Archi does not simulate. Scenarios and runs stay in HEXarch; Export for Archi leaves them out and says so.'],
+  sources: [SRC_HEXARCH_CONVENTION],
   practise: [
     { label: 'Simulation workspace', to: '/analyze?tab=simulation' },
     { label: 'Example: campus service outage', to: '/examples' },
@@ -648,18 +648,18 @@ const unit6 = define<ExchangeFacts>({
   unit: 6,
   title: 'Publication and interchange',
   summary: 'Offline HTML publishing, the exchange format, and moving a model into Archi.',
-  objectives: ['Publish a model that others can read without EnterArch', 'Explain what changes when an ArchiMate 4 model is written as 3.2', 'Prepare a model so the Archi export needs no guesses'],
+  objectives: ['Publish a model that others can read without HEXarch', 'Explain what changes when an ArchiMate 4 model is written as 3.2', 'Prepare a model so the Archi export needs no guesses'],
   sections: [
     {
       heading: 'Publishing for readers',
       paragraphs: [
-        'Publish writes one HTML file with the model, its views and an explorer, which opens from disk without a server or internet connection. You can leave out documentation and properties, and choose whether to include scenarios. EnterArch refuses to publish a model that has validation errors, so readers never get a broken model.',
+        'Publish writes one HTML file with the model, its views and an explorer, which opens from disk without a server or internet connection. You can leave out documentation and properties, and choose whether to include scenarios. HEXarch refuses to publish a model that has validation errors, so readers never get a broken model.',
       ],
     },
     {
       heading: 'The exchange format',
       paragraphs: [
-        'Modelling tools exchange models through the Open Group Model Exchange File Format, an XML format with published schemas. The published schemas carry ArchiMate 3.x content, and EnterArch has no verified ArchiMate 4 exchange schema. EnterArch therefore writes ArchiMate 3.2 when it exports for Archi, and converts 3.x to ArchiMate 4 when it imports.',
+        'Modelling tools exchange models through the Open Group Model Exchange File Format, an XML format with published schemas. The published schemas carry ArchiMate 3.x content, and HEXarch has no verified ArchiMate 4 exchange schema. HEXarch therefore writes ArchiMate 3.2 when it exports for Archi, and converts 3.x to ArchiMate 4 when it imports.',
       ],
     },
     {
@@ -718,7 +718,7 @@ const unit6 = define<ExchangeFacts>({
         if (!xml.includes('propertyDefinitionRef="specialization"') && !xml.includes('xsi:type="Contract"')) out.push('specialization');
         return out;
       },
-      explain: () => 'Only the scenario is left out: it is EnterArch-only. Views, documentation and specializations are written (the Contract specialization becomes the Contract type itself).',
+      explain: () => 'Only the scenario is left out: it is HEXarch-only. Views, documentation and specializations are written (the Contract specialization becomes the Contract type itself).',
     },
     {
       id: 'publish-errors',
@@ -733,13 +733,13 @@ const unit6 = define<ExchangeFacts>({
     },
   ],
   debrief: [
-    'Publish for readers, export for tools, and keep the EnterArch backup for everything else.',
+    'Publish for readers, export for tools, and keep the HEXarch backup for everything else.',
     'Before exporting for Archi, set the domain context of every Common Domain element.',
     'Read the export dialog’s list of type changes; it is what changes in Archi.',
   ],
   archi: [
     'Export for Archi downloads an .archimate file: open it in Archi 5 with File → Open… or a double-click. The exchange XML download is for other tools and Archi 4; Archi reads it only through File → Import → Model From Open Exchange File…. Run Tools → Validate Model afterwards to check the relationships against 3.2.',
-    'To bring an Archi model into EnterArch, use File → Export → Model to Open Exchange File in Archi, then Projects → Import file here.',
+    'To bring an Archi model into HEXarch, use File → Export → Model to Open Exchange File in Archi, then Projects → Import file here.',
   ],
   sources: [SRC_EXCHANGE, SRC_C260_SUMMARY, SRC_LINKED_ARCHI],
   practise: [
@@ -776,7 +776,7 @@ const unit7 = define<null>({
       heading: 'Nesting is a relationship, not a new element',
       paragraphs: [
         'Placing one element inside another — a box in a box — is not a new kind of element. It is a shorthand for a relationship between the two, exactly the same model as drawing a line between them. ArchiMate lets a nested layout stand for any of the four structural relationships (composition, aggregation, assignment, realization) and for access.',
-        'Because the nesting and the line mean the same thing, you can switch between them freely: in EnterArch, dragging a construct out of its container keeps the relationship and draws it as a line instead.',
+        'Because the nesting and the line mean the same thing, you can switch between them freely: in HEXarch, dragging a construct out of its container keeps the relationship and draws it as a line instead.',
       ],
     },
     {
@@ -820,7 +820,7 @@ const unit7 = define<null>({
     'Archi (ArchiMate 3.2) supports the same nested notation and the same relationship rules; it draws composition and aggregation with a diamond, assignment with a ball-and-line.',
     'In Archi you nest by dragging one element onto another on a view; the underlying relationship is created in the model, exactly as here.',
   ],
-  sources: [SRC_C260_SUMMARY, SRC_LINKED_ARCHI, SRC_ENTERARCH_MEANING],
+  sources: [SRC_C260_SUMMARY, SRC_LINKED_ARCHI, SRC_HEXARCH_MEANING],
   practise: [
     { label: 'Open the modeler', to: '/modeler' },
     { label: 'Reference: relationships', to: '/reference' },

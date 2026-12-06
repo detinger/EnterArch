@@ -1,4 +1,4 @@
-import { JUNCTION_TYPE, type Project } from '@enterarch/archimate-core';
+import { JUNCTION_TYPE, type Project } from '@hexarch/archimate-core';
 import { buildPropagationGraph, compareIds, type PropagationGraph } from './graph.ts';
 import { IMPACT_POLICY } from './policy.ts';
 

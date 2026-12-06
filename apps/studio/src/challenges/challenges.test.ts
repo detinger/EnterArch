@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { elementType, parseProject, type Project } from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
-import { VIEW_CATALOGUE } from '@enterarch/archimate-views';
-import { validateScenario, type CapacityRunRecord, type RiskRunRecord } from '@enterarch/simulation';
+import { elementType, parseProject, type Project } from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
+import { VIEW_CATALOGUE } from '@hexarch/archimate-views';
+import { validateScenario, type CapacityRunRecord, type RiskRunRecord } from '@hexarch/simulation';
 import {
   applyFixes,
   archiName,
@@ -233,7 +233,7 @@ describe('model repair', () => {
   });
 });
 
-describe('view filtering (EnterArch-generated views)', () => {
+describe('view filtering (HEXarch-generated views)', () => {
   it('uses catalogue entries that need no extra input', () => {
     for (const t of VIEW_TASKS) {
       const entry = VIEW_CATALOGUE.find((e) => e.id === t.catalogueId);

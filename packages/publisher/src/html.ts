@@ -6,12 +6,12 @@ import type { PublishBundle } from './types.ts';
  * non-executable <script type="application/json"> block.
  */
 
-/** Replaced by the escaped bundle JSON inside `<script type="application/json" id="enterarch-bundle">`. */
-export const BUNDLE_PLACEHOLDER = '__ENTERARCH_BUNDLE__';
+/** Replaced by the escaped bundle JSON inside `<script type="application/json" id="hexarch-bundle">`. */
+export const BUNDLE_PLACEHOLDER = '__HEXARCH_BUNDLE__';
 /** Replaced by the HTML-escaped project name inside `<title>`. */
-export const TITLE_PLACEHOLDER = '__ENTERARCH_TITLE__';
+export const TITLE_PLACEHOLDER = '__HEXARCH_TITLE__';
 /** Filled by scripts/inline-viewer.mjs at build time; must not survive into a template. */
-export const CSP_PLACEHOLDER = '__ENTERARCH_CSP__';
+export const CSP_PLACEHOLDER = '__HEXARCH_CSP__';
 
 const JSON_HTML_ESCAPES: Record<string, string> = {
   '<': '\\u003c',
@@ -42,7 +42,7 @@ function occurrences(haystack: string, needle: string): number[] {
   return at;
 }
 
-const BUNDLE_BLOCK = new RegExp(`<script\\b[^>]*\\bid="enterarch-bundle"[^>]*>${BUNDLE_PLACEHOLDER}</script>`);
+const BUNDLE_BLOCK = new RegExp(`<script\\b[^>]*\\bid="hexarch-bundle"[^>]*>${BUNDLE_PLACEHOLDER}</script>`);
 const TITLE_BLOCK = new RegExp(`<title>${TITLE_PLACEHOLDER}</title>`);
 
 /**
@@ -61,7 +61,7 @@ export function assembleHtml(template: string, bundle: PublishBundle): string {
     throw new Error(`Viewer template must contain ${TITLE_PLACEHOLDER} exactly once (found ${titleAt.length}).`);
   }
   if (!BUNDLE_BLOCK.test(template)) {
-    throw new Error(`Viewer template must place ${BUNDLE_PLACEHOLDER} directly inside <script type="application/json" id="enterarch-bundle">.`);
+    throw new Error(`Viewer template must place ${BUNDLE_PLACEHOLDER} directly inside <script type="application/json" id="hexarch-bundle">.`);
   }
   if (!TITLE_BLOCK.test(template)) {
     throw new Error(`Viewer template must place ${TITLE_PLACEHOLDER} directly inside <title>.`);
@@ -96,5 +96,5 @@ export function publishFileName(projectName: string, date: Date): string {
     .slice(0, 60)
     .replace(/-+$/, '');
   const pad = (v: number) => String(v).padStart(2, '0');
-  return `${slug || 'enterarch-model'}-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.html`;
+  return `${slug || 'hexarch-model'}-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.html`;
 }
