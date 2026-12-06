@@ -1,5 +1,4 @@
 import { parseProject, type Project } from '@hexarch/archimate-core';
-import { LEGACY_BACKUP_FORMAT, LEGACY_DB_NAME, migrateLegacyProject, migrateLegacyRun } from './legacy.ts';
 
 /**
  * Revisioned local project storage (PLAN.md 2.13).
@@ -17,8 +16,6 @@ export const DB_VERSION = 1;
 export const REVISIONS_KEPT = 60;
 export const BACKUP_FORMAT = 'hexarch-backup';
 export const BACKUP_FORMAT_VERSION = 1;
-
-export { RENAMED_IDS, migrateLegacySettings } from './legacy.ts';
 
 export interface ProjectSummary {
   id: string;
@@ -237,72 +234,10 @@ export class Repository {
   }
 }
 
-interface StoredData {
-  projects: ProjectRecord[];
-  revisions: RevisionRecord[];
-  runs: StoredRun[];
-}
-
-/**
- * Open the database only if it exists. Opening without a version creates a missing database,
- * so that upgrade is aborted, which leaves nothing behind.
- */
-function openExisting(factory: IDBFactory, name: string): Promise<IDBDatabase | null> {
-  return new Promise((resolve, reject) => {
-    const open = factory.open(name);
-    let missing = false;
-    open.onupgradeneeded = (e) => {
-      if (e.oldVersion === 0) {
-        missing = true;
-        open.transaction?.abort();
-      }
-    };
-    open.onsuccess = () => resolve(open.result);
-    open.onerror = (e) => {
-      if (missing) {
-        e.preventDefault();
-        resolve(null);
-      } else reject(open.error);
-    };
-  });
-}
-
-/** Everything in a database from an earlier name, under the current identifiers. */
-async function readLegacy(factory: IDBFactory, name: string): Promise<StoredData | null> {
-  const db = await openExisting(factory, name);
-  if (!db) return null;
-  try {
-    const all = async <T>(store: string): Promise<T[]> =>
-      db.objectStoreNames.contains(store) ? ((await req(db.transaction(store, 'readonly').objectStore(store).getAll())) as T[]) : [];
-    const projects = await all<ProjectRecord>('projects');
-    const revisions = await all<RevisionRecord>('revisions');
-    const runs = await all<StoredRun>('runs');
-    return {
-      projects: projects.map((r) => ({ ...r, head: migrateLegacyProject(r.head) })),
-      revisions: revisions.map((r) => ({ ...r, snapshot: migrateLegacyProject(r.snapshot) })),
-      runs: runs.map(migrateLegacyRun),
-    };
-  } finally {
-    db.close();
-  }
-}
-
-/**
- * Open (or create) the project database. When the default database does not exist yet, the
- * one used under the product's former name is copied into it inside the creating upgrade, so
- * the copy is all or nothing, and is then deleted. `legacyName: null` skips that.
- */
-export async function openRepository(name = DB_NAME, factory: IDBFactory = globalThis.indexedDB, opts: { legacyName?: string | null } = {}): Promise<Repository> {
+export async function openRepository(name = DB_NAME, factory: IDBFactory = globalThis.indexedDB): Promise<Repository> {
   if (!factory) throw new Error('IndexedDB is not available in this browser; projects cannot be stored locally.');
-  const legacyName = opts.legacyName === undefined ? (name === DB_NAME ? LEGACY_DB_NAME : null) : opts.legacyName;
-  let legacy: StoredData | null = null;
-  if (legacyName) {
-    const existing = await openExisting(factory, name);
-    existing?.close();
-    if (!existing) legacy = await readLegacy(factory, legacyName);
-  }
   const open = factory.open(name, DB_VERSION);
-  open.onupgradeneeded = (e) => {
+  open.onupgradeneeded = () => {
     const db = open.result;
     if (!db.objectStoreNames.contains('projects')) db.createObjectStore('projects', { keyPath: 'id' });
     if (!db.objectStoreNames.contains('revisions')) {
@@ -313,19 +248,8 @@ export async function openRepository(name = DB_NAME, factory: IDBFactory = globa
       const s = db.createObjectStore('runs', { keyPath: 'id' });
       s.createIndex('projectId', 'projectId');
     }
-    if (legacy && e.oldVersion === 0 && open.transaction) {
-      const tx = open.transaction;
-      for (const r of legacy.projects) tx.objectStore('projects').put(r);
-      for (const r of legacy.revisions) tx.objectStore('revisions').put(r);
-      for (const r of legacy.runs) tx.objectStore('runs').put(r);
-    }
   };
   const db = await req(open);
-  if (legacy && legacyName) {
-    // Copied: remove the old database. If another tab still holds it open, deletion waits for it.
-    const del = factory.deleteDatabase(legacyName);
-    del.onerror = (ev) => ev.preventDefault();
-  }
   return new Repository(db);
 }
 
@@ -363,17 +287,16 @@ export function importBackup(text: string): RestoreResult {
   const warnings: string[] = [];
   let projectInput: unknown = data;
   let runs: StoredRun[] = [];
-  const format: unknown = obj?.format;
-  if (format === BACKUP_FORMAT || format === LEGACY_BACKUP_FORMAT) {
+  if (obj && obj.format === BACKUP_FORMAT) {
     if (obj.formatVersion !== BACKUP_FORMAT_VERSION) {
       return { ok: false, issues: [`Unsupported backup format version ${String(obj.formatVersion)}.`], original: text };
     }
     projectInput = obj.project;
-    runs = Array.isArray(obj.runs) ? (obj.runs as StoredRun[]).map(migrateLegacyRun) : [];
+    runs = Array.isArray(obj.runs) ? (obj.runs as StoredRun[]) : [];
   } else {
     warnings.push('File is a bare project, not a backup; no simulation runs were restored.');
   }
-  const parsed = parseProject(migrateLegacyProject(projectInput));
+  const parsed = parseProject(projectInput);
   if (!parsed.ok) return { ok: false, issues: parsed.issues, original: text };
   return { ok: true, project: parsed.project, runs: runs.filter((r) => r && r.projectId === parsed.project.id), warnings };
 }
