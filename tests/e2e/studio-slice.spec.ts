@@ -46,11 +46,12 @@ test('example → modeler → simulation → results → offline HTML', async ({
 
   // The run record carries provenance and the expected affected elements, shown inline.
   await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
-  await expect(page.locator('.provenance')).toContainText('enterarch-impact-engine/');
-  const affected = page.getByRole('tabpanel');
+  await expect(page.getByRole('region', { name: 'Run provenance' })).toContainText('enterarch-impact-engine/');
+  // The run's result views are tab panels inside the Analyze page's Simulation panel.
+  const affected = page.getByRole('tabpanel', { name: 'Simulation' }).getByRole('tabpanel');
   for (const name of ['Campus data centre', 'Submit coursework']) await expect(affected).toContainText(name);
   await page.getByRole('tab', { name: 'Replay on view' }).click();
-  await expect(page.getByRole('tabpanel').locator('svg g.am-node').first()).toBeVisible();
+  await expect(page.getByRole('tabpanel', { name: 'Replay on view' }).locator('svg g.am-node').first()).toBeVisible();
 
   // Publish downloads one self-contained HTML file.
   await page.goto(`${STUDIO}#/publish`);
@@ -117,8 +118,12 @@ test('editing: drop from palette, connect by keyboard, undo/redo, reload keeps t
   const search = palette.getByLabel('Search constructs');
   await search.fill('business actor');
   await palette.getByRole('button', { name: 'Business Actor' }).dragTo(pane, { targetPosition: { x: 80, y: 120 } });
+  // The first element on an empty canvas brings the view to it (fitView), centring it in the
+  // pane; drop the second one well below the centre so the two never overlap, whatever the
+  // pane's size.
+  const paneBox = (await pane.boundingBox())!;
   await search.fill('process');
-  await palette.getByRole('button', { name: 'Process', exact: true }).dragTo(pane, { targetPosition: { x: 260, y: 300 } });
+  await palette.getByRole('button', { name: 'Process', exact: true }).dragTo(pane, { targetPosition: { x: paneBox.width / 2, y: Math.min(paneBox.height - 40, paneBox.height / 2 + 140) } });
   await expect(page.locator('.react-flow__node')).toHaveCount(2);
 
   // Keyboard connection flow: the dialog lists only targets and relationships the rules permit.

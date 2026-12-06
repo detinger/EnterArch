@@ -34,8 +34,9 @@ async function runExampleScenario(page: Page, title: string) {
 test('Monte Carlo risk example: worker run, charts with tables, conventions and CSV provenance', async ({ page }) => {
   const errors = watchErrors(page);
   await runExampleScenario(page, 'Supplier risk');
-  await expect(page.locator('.provenance')).toContainText('enterarch-risk-engine/');
-  await expect(page.locator('.provenance')).toContainText('Monte Carlo risk');
+  const provenance = page.getByRole('region', { name: 'Run provenance' });
+  await expect(provenance).toContainText('enterarch-risk-engine/');
+  await expect(provenance).toContainText('Monte Carlo risk');
   await expect(page.getByRole('tab', { name: 'Loss distribution' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('img', { name: /Total loss per sample/ })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Quantiles' })).toContainText('P95');
@@ -61,7 +62,7 @@ test('migration example reports the pinned cut-over conflict and draws the sched
   await expect(page.getByRole('img', { name: /Work package schedule/ })).toBeVisible();
   await expect(page.getByRole('table', { name: 'Schedule' })).toContainText('Re-platform the LMS');
   await page.getByRole('tab', { name: 'Conflicts (1)' }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('Fixed start before prerequisite');
+  await expect(page.getByRole('tabpanel', { name: 'Conflicts (1)' })).toContainText('Fixed start before prerequisite');
   expect(errors).toEqual([]);
 });
 
@@ -87,9 +88,11 @@ test('revision comparison: project history and runs on different model revisions
   // A second run on the new revision; Compare runs loads both snapshots and shows the difference.
   await page.goto(`${STUDIO}#/analyze?tab=simulation`);
   await page.getByRole('button', { name: 'Run simulation' }).click();
+  // The first run's details are already on the page; wait for the new run on the current revision.
+  await expect(page.getByRole('row', { name: /rev 1 Current/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
   await page.getByRole('tab', { name: 'Compare runs' }).click();
-  await expect(page.getByRole('tabpanel')).toContainText('different model snapshots');
+  await expect(page.getByRole('tabpanel', { name: 'Compare runs' })).toContainText('different model snapshots');
   await page.getByRole('button', { name: 'Show model differences' }).click();
   await expect(page.getByTestId('revision-diff')).toContainText('Submit coursework online');
   expect(errors).toEqual([]);
