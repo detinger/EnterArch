@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, FileDown, Pencil, Play } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
-import { MODE_LABELS } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
+import { MODE_LABELS } from '@hexarch/simulation';
 import { EXAMPLES, type ExampleDef } from '../examples/examples.ts';
 import { useNotationTheme } from '../lib/util.ts';
 import { useStudio } from '../state/store.ts';

@@ -1,5 +1,5 @@
 /*
- * Standalone viewer shell (STYLE.md 13). Builds on @enterarch/ui tokens and recipes;
+ * Standalone viewer shell (STYLE.md 13). Builds on @hexarch/ui tokens and recipes;
  * only layout and viewer-specific density live here. No external fonts or images.
  */
 
@@ -41,14 +41,13 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: var(--primary);
-  color: var(--text-on-primary);
+  color: var(--brand);
   flex: none;
 }
-.vw-mark svg { width: 20px; height: 20px; display: block; }
+.vw-mark svg { width: 30px; height: 30px; display: block; }
 .vw-wordmark { display: flex; flex-direction: column; line-height: 1.2; }
 .vw-wordmark__name { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+.vw-wordmark__hex { color: var(--brand); }
 .vw-wordmark__sub { font-size: 11px; color: var(--text-subtle); }
 .vw-title {
   flex: 1;

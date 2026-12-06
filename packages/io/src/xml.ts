@@ -221,7 +221,7 @@ export function parseXmlDocument(text: string, opts: { maxBytes: number; domPars
   }
   const source = stripBom(text);
   if (/<!DOCTYPE/i.test(source) || /<!ENTITY/i.test(source)) {
-    return fail('doctype-forbidden', `The file contains a DOCTYPE or entity declaration. EnterArch refuses these for security (entity expansion, external resources); ${opts.kind} never need them.`);
+    return fail('doctype-forbidden', `The file contains a DOCTYPE or entity declaration. HEXarch refuses these for security (entity expansion, external resources); ${opts.kind} never need them.`);
   }
   if (source.trim() === '') return fail('not-xml', 'The file is empty.');
   let parser = opts.domParser;

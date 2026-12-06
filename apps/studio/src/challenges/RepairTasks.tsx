@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import type { Project, RelationshipTypeId } from '@enterarch/archimate-core';
-import type { OverlayMark } from '@enterarch/archimate-renderer';
-import { RELATIONSHIP_ORDER, validateProject, type Diagnostic } from '@enterarch/archimate-rules';
+import type { Project, RelationshipTypeId } from '@hexarch/archimate-core';
+import type { OverlayMark } from '@hexarch/archimate-renderer';
+import { RELATIONSHIP_ORDER, validateProject, type Diagnostic } from '@hexarch/archimate-rules';
 import { checkRepair, defaultFixes, describeRelationship, fixLabel, label, type Feedback, type RepairFix } from './check.ts';
 import { REPAIR_TASKS, type RepairTask } from './tasks.ts';
 import { FixtureFigure, OpenCopyButton, TaskCard, useTaskState, type Report } from './ui.tsx';

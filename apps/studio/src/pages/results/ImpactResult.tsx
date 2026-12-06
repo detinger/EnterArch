@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Crosshair, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
-import { typeLabel, type EditionId, type Project } from '@enterarch/archimate-core';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
-import { replayOf, type AffectedRow, type ImpactRunRecord, type TraceEvent } from '@enterarch/simulation';
+import { typeLabel, type EditionId, type Project } from '@hexarch/archimate-core';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
+import { replayOf, type AffectedRow, type ImpactRunRecord, type TraceEvent } from '@hexarch/simulation';
 import { formatNumber, slug, useNotationTheme } from '../../lib/util.ts';
 import { useRevealInModeler, viewsShowing } from '../common.tsx';
 import { DataTable } from '../../components/DataTable.tsx';

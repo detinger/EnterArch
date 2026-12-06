@@ -28,7 +28,7 @@ export default defineConfig({
   ],
   /** Studio dev server for the rendering-to-publishing slice (studio-slice.spec.ts). */
   webServer: {
-    command: 'npm run dev --workspace @enterarch/studio -- --port 5181 --strictPort',
+    command: 'npm run dev --workspace @hexarch/studio -- --port 5181 --strictPort',
     cwd: fileURLToPath(new URL('../../', import.meta.url)),
     url: 'http://localhost:5181/',
     reuseExistingServer: !process.env.CI,

@@ -12,7 +12,7 @@ const TEMPLATE = fileURLToPath(new URL('../viewer/dist/viewer-template.html', im
 function viewerTemplate(): Plugin {
   const id = 'virtual:viewer-template';
   return {
-    name: 'enterarch-viewer-template',
+    name: 'hexarch-viewer-template',
     resolveId: (source) => (source === id ? `\0${id}` : null),
     load(resolved) {
       if (resolved !== `\0${id}`) return null;

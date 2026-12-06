@@ -1,5 +1,5 @@
-import { JUNCTION_TYPE, type Project } from '@enterarch/archimate-core';
-import { compareElementNames, compareIds } from '@enterarch/analysis';
+import { JUNCTION_TYPE, type Project } from '@hexarch/archimate-core';
+import { compareElementNames, compareIds } from '@hexarch/analysis';
 import { csvField, provenanceLines } from './csv.ts';
 import { delayToDistribution, describeDistribution, sample } from './distributions.ts';
 import { MinHeap, mulberry32 } from './random.ts';
@@ -26,7 +26,7 @@ import type {
  *   choice at split, link delay per sent token in relationship-id order).
  * - No wall-clock reads except meta.now (startedAt / finishedAt).
  */
-export const BEHAVIOUR_ENGINE_VERSION = 'enterarch-behaviour-engine/0.1.0';
+export const BEHAVIOUR_ENGINE_VERSION = 'hexarch-behaviour-engine/0.1.0';
 
 type FlowType = 'triggering' | 'flow';
 const FLOW_TYPES: readonly string[] = ['triggering', 'flow'];

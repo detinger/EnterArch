@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { ChevronDown, ChevronRight, TriangleAlert } from 'lucide-react';
-import type { PublishBundle } from '@enterarch/publisher/read';
+import type { PublishBundle } from '@hexarch/publisher/read';
 
 /** Always-visible statement of pre-release scope (PLAN.md 4.4 item 5). */
 export function PrereleaseNotice({ prerelease }: { prerelease: PublishBundle['prerelease'] }) {

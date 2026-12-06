@@ -10,9 +10,9 @@ import {
   type ImpactRunRecord,
   type MigrationRunRecord,
   type RunRecord,
-} from '@enterarch/simulation';
-import { MODE_LABELS as LIGHT_LABELS, replayOf as lightReplayOf } from '@enterarch/simulation/replay';
-import { MODE_LABELS } from '@enterarch/simulation';
+} from '@hexarch/simulation';
+import { MODE_LABELS as LIGHT_LABELS, replayOf as lightReplayOf } from '@hexarch/simulation/replay';
+import { MODE_LABELS } from '@hexarch/simulation';
 import { fixture, META, params } from './fixtures.ts';
 
 /** A → B → C (serving), so a disruption at A reaches B at t=1 and C at t=2. */

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import type { RunReplay } from '@enterarch/simulation';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
+import type { Project } from '@hexarch/archimate-core';
+import type { RunReplay } from '@hexarch/simulation';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
 import { formatNumber, useNotationTheme } from '../../lib/util.ts';
 import { viewsShowing } from '../common.tsx';
 
@@ -57,7 +57,7 @@ export function Conventions({ items }: { items?: string[] }) {
 }
 
 /**
- * Time scrubber over a view: the shared replay (@enterarch/simulation, also used by the offline
+ * Time scrubber over a view: the shared replay (@hexarch/simulation, also used by the offline
  * viewer) colours concepts for the state at time t. The overlay is simulation output, not
  * ArchiMate notation.
  */

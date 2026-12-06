@@ -1,6 +1,6 @@
 /**
- * @enterarch/archimate-views — canonical view projections, view filters, generated-view
- * queries, deterministic layout, the EnterArch view catalogue and relationship matrices
+ * @hexarch/archimate-views — canonical view projections, view filters, generated-view
+ * queries, deterministic layout, the HEXarch view catalogue and relationship matrices
  * (PLAN.md 2.4, 2.8).
  */
 export * from './projection.ts';

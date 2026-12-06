@@ -1,6 +1,6 @@
-import { typeLabel, type Project, type RelationshipType } from '@enterarch/archimate-core';
-import { POLICIES, getPolicy } from '@enterarch/analysis';
-import type { ImpactScenarioParams } from '@enterarch/simulation';
+import { typeLabel, type Project, type RelationshipType } from '@hexarch/archimate-core';
+import { POLICIES, getPolicy } from '@hexarch/analysis';
+import type { ImpactScenarioParams } from '@hexarch/simulation';
 import { ElementPicker } from '../Analysis.tsx';
 import { BoundsFields, DelayInput, Num, nameOf } from './fields.tsx';
 

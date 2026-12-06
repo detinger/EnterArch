@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { X } from 'lucide-react';
-import { getEdition, type DomainId, type PropertyFilter, type Project } from '@enterarch/archimate-core';
-import { plateaus, propertyKeys } from '@enterarch/analysis';
-import type { FilterResult, HiddenNodeReason, ViewFilter } from '@enterarch/archimate-views';
+import { getEdition, type DomainId, type PropertyFilter, type Project } from '@hexarch/archimate-core';
+import { plateaus, propertyKeys } from '@hexarch/analysis';
+import type { FilterResult, HiddenNodeReason, ViewFilter } from '@hexarch/archimate-views';
 
 const REASON_LABELS: Record<HiddenNodeReason, string> = {
   domain: 'domain',

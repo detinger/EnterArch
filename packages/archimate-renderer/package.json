@@ -1,5 +1,5 @@
 {
-  "name": "@enterarch/archimate-renderer",
+  "name": "@hexarch/archimate-renderer",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -9,8 +9,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@enterarch/archimate-core": "*",
-    "@enterarch/archimate-notation": "*"
+    "@hexarch/archimate-core": "*",
+    "@hexarch/archimate-notation": "*"
   },
   "peerDependencies": {
     "react": "^19.0.0"

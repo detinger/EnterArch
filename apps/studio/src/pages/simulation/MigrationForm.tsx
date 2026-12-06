@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import type { MigrationParams } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import type { MigrationParams } from '@hexarch/simulation';
 import { ElementPicker } from '../Analysis.tsx';
 import { BoundsFields, ElementSelect, Num, OptNum, OrderedIds, nameOf } from './fields.tsx';
 

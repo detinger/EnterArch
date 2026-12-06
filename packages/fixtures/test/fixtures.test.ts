@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { JUNCTION_TYPE, parseProject, type Project } from '@enterarch/archimate-core';
-import { checkRelationship, validateProject } from '@enterarch/archimate-rules';
-import { IMPACT_POLICY, reach } from '@enterarch/analysis';
+import { JUNCTION_TYPE, parseProject, type Project } from '@hexarch/archimate-core';
+import { checkRelationship, validateProject } from '@hexarch/archimate-rules';
+import { IMPACT_POLICY, reach } from '@hexarch/analysis';
 import { DEFAULT_FIXTURE_SEED, FIXTURE_PROFILES, fixtureStats, generateFixture, largestView, type FixtureProfileId } from '../src/index.ts';
 
 /** Profiles checked here; XL is measured by the perf harness only. */

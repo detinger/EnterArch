@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_NODE_SIZE, JUNCTION_NODE_SIZE, type LayoutOptionsInput, type Project, type View } from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
+import { DEFAULT_NODE_SIZE, JUNCTION_NODE_SIZE, type LayoutOptionsInput, type Project, type View } from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
 import {
   ASPECT_ORDER,
   BAND_HEADER_HEIGHT,

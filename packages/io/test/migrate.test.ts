@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { ARCHIMATE_32_TYPES, MAPPING_32_TO_4, ProjectSchema, elementType } from '@enterarch/archimate-core';
+import { ARCHIMATE_32_TYPES, MAPPING_32_TO_4, ProjectSchema, elementType } from '@hexarch/archimate-core';
 import { describe, expect, it } from 'vitest';
 import {
   applyMigration,

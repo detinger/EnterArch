@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CircleAlert, CircleCheck, FileDown, Info, TriangleAlert } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import { countBySeverity, validateProject } from '@enterarch/archimate-rules';
-import { assembleHtml, buildBundle, matchPreset, previewManifest, publishFileName, PUBLISH_PRESETS, type PublishBundle, type PublishOptions } from '@enterarch/publisher';
-import { REPLAY_MODES, runLabel, type RunRecord } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import { countBySeverity, validateProject } from '@hexarch/archimate-rules';
+import { assembleHtml, buildBundle, matchPreset, previewManifest, publishFileName, PUBLISH_PRESETS, type PublishBundle, type PublishOptions } from '@hexarch/publisher';
+import { REPLAY_MODES, runLabel, type RunRecord } from '@hexarch/simulation';
 import template, { available } from 'virtual:viewer-template';
 import { useStudio } from '../state/store.ts';
 import { APP_VERSION, downloadText } from '../lib/util.ts';
@@ -26,7 +26,7 @@ interface PublishSettings {
   runIds: string[];
 }
 
-const settingsKey = (projectId: string) => `enterarch.publish.${projectId}`;
+const settingsKey = (projectId: string) => `hexarch.publish.${projectId}`;
 
 /** The last settings used for this project, limited to views and runs that still exist. */
 function loadSettings(project: Project, runIds: string[]): PublishSettings {
@@ -220,7 +220,7 @@ function Publish({ project }: { project: Project }) {
               </div>
             )}
             <p className="hint">
-              The file records EnterArch {APP_VERSION}, the notation, rules and inventory revisions, project revision {project.revision} and a snapshot hash. It states the provisional ArchiMate 4 scope and makes no conformance claim.
+              The file records HEXarch {APP_VERSION}, the notation, rules and inventory revisions, project revision {project.revision} and a snapshot hash. It states the provisional ArchiMate 4 scope and makes no conformance claim.
             </p>
             <button type="button" className="btn btn--primary" disabled={!available || blocked || busy || (scope === 'selected-content' && viewIds.length === 0)} onClick={() => void publish()}>
               <FileDown size={16} /> {busy ? 'Publishing…' : 'Publish HTML'}

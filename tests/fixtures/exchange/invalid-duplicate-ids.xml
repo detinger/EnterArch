@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original negative fixture: one identifier used by two elements and by a node. -->
+<!-- HEXarch original negative fixture: one identifier used by two elements and by a node. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        identifier="model-dup">

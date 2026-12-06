@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original test schema for a made-up extension namespace. Used only to validate
+<!-- HEXarch original test schema for a made-up extension namespace. Used only to validate
      tests/fixtures/exchange/extensions.xml, whose extension content the exchange XSDs accept
      through strict ##other wildcards. -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="urn:x-enterarch:test-extension"
-           xmlns="urn:x-enterarch:test-extension"
+           targetNamespace="urn:x-hexarch:test-extension"
+           xmlns="urn:x-hexarch:test-extension"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified">
   <xs:element name="note">

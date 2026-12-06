@@ -1,6 +1,6 @@
 import { createElement, useId, useMemo, type ReactNode } from 'react';
-import { typeLabel, type Project, type View } from '@enterarch/archimate-core';
-import type { NotationTheme, SvgNode } from '@enterarch/archimate-notation';
+import { typeLabel, type Project, type View } from '@hexarch/archimate-core';
+import type { NotationTheme, SvgNode } from '@hexarch/archimate-notation';
 import { elementPrimitive, markerDefs, relationshipPrimitive, type ElementPrimitiveInput } from './primitives.ts';
 import { buildScene, type Scene } from './scene.ts';
 

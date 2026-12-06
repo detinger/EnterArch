@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
-import { typeLabel, type EditionId, type Project } from '@enterarch/archimate-core';
-import { activationIntervals, replayOf, type BehaviourEvent, type BehaviourRunRecord } from '@enterarch/simulation';
+import { typeLabel, type EditionId, type Project } from '@hexarch/archimate-core';
+import { activationIntervals, replayOf, type BehaviourEvent, type BehaviourRunRecord } from '@hexarch/simulation';
 import { formatNumber, slug } from '../../lib/util.ts';
 import { DataTable } from '../../components/DataTable.tsx';
 import { Gantt, type GanttRow } from '../../components/charts.tsx';

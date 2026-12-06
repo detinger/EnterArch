@@ -1,4 +1,4 @@
-# EnterArch — PLAN.md
+# HEXarch — PLAN.md
 
 > Product and engineering specification. Pair with [STYLE.md](STYLE.md). ArchiMate visual and semantic conformance is P0 and blocks every public release.
 
@@ -6,15 +6,15 @@
 
 ## 1.1 Identity and purpose
 
-EnterArch is a browser-based workspace for enterprise architecture modelling, analysis, simulation, and teaching. Build one architecture repository, explore it through synchronized views, test explicit scenarios, and publish the full model as one interactive offline HTML file.
+HEXarch is a browser-based workspace for enterprise architecture modelling, analysis, simulation, and teaching. Build one architecture repository, explore it through synchronized views, test explicit scenarios, and publish the full model as one interactive offline HTML file.
 
 **Core cycle** · Create or import → validate → model with guidance → explore across views → analyse and simulate → publish.
 
 ## 1.2 Methodology boundaries
 
 - **Default authoring edition** · ArchiMate 4, The Open Group document C260, adopted and published 27 April 2026. C260 supersedes C226 (3.2). The prior conversation’s 3.2 examples inform UX only. New projects use 4. Legacy 3.2 preservation and migration use separately reviewed compatibility rules. [Official publication record](https://publications.opengroup.org/c260)
-- Pure ArchiMate concept and relationship model. Exclude BPMN notation, engines, dependencies, and interchange. Implement command history, context actions, and simulation controls in EnterArch.
-- Analytical metrics, scenarios, execution conventions, workspace state, and projections are EnterArch features. Persist them outside the standard semantic graph. Label their assumptions and effects wherever presented.
+- Pure ArchiMate concept and relationship model. Exclude BPMN notation, engines, dependencies, and interchange. Implement command history, context actions, and simulation controls in HEXarch.
+- Analytical metrics, scenarios, execution conventions, workspace state, and projections are HEXarch features. Persist them outside the standard semantic graph. Label their assumptions and effects wherever presented.
 - Product conformance is an internal, edition-specific release decision. Formal certification and brand approval follow The Open Group’s program if pursued. [Tool certification register](https://training.opengroup.org/tool-register/archimate/)
 
 ## 1.3 Product navigation
@@ -33,7 +33,7 @@ Use custom React Flow nodes/edges backed by the central SVG primitive registry. 
 
 Import into a staging snapshot with schema/version detection, ID and reference checks, semantic validation and a loss report for unsupported constructs, properties, geometry, views and extensions. Invalid or unknown data remains available for repair and original-file download. Publish and editing commits require a valid graph. Preserve round-trippable opaque extension data as inert, bounded data where safe.
 
-Pin each XML adapter to a verified schema and test fixture. Treat model-only and diagram-capable interchange as explicit capabilities. Use Open Group Model Exchange XML where edition/schema support is verified. For 3.2, verify the supported subset against C19C-era XSDs and actual tool fixtures, and keep native Archi .archimate support as a separate compatibility adapter with its own loss report. A current ArchiMate 4 exchange schema and coverage were not established in this review. EnterArch JSON and standalone HTML must support the complete C260 model regardless. Disable XML export for unverified edition/schema combinations.
+Pin each XML adapter to a verified schema and test fixture. Treat model-only and diagram-capable interchange as explicit capabilities. Use Open Group Model Exchange XML where edition/schema support is verified. For 3.2, verify the supported subset against C19C-era XSDs and actual tool fixtures, and keep native Archi .archimate support as a separate compatibility adapter with its own loss report. A current ArchiMate 4 exchange schema and coverage were not established in this review. HEXarch JSON and standalone HTML must support the complete C260 model regardless. Disable XML export for unverified edition/schema combinations.
 
 Migrate 3.2 with a preview based on C260’s change appendix and edition-specific tests. Preserve the source snapshot. Surface ambiguous and removed types, changed relationships and layout consequences for review. Require destination validation before committing a new edition.
 
@@ -53,7 +53,7 @@ The edition rules package supplies an ordered source × relationship × target l
 
 Guided mode adds inline next steps and examples. Standard mode keeps autocomplete and contextual help. Expert mode emphasizes shortcuts and space. Every mode enforces the same rules. Rank candidates deterministically using context and viewpoint relevance after semantic filtering. Distinguish **Error**, **Warning**, **Recommendation** and **Info**. Resolve each message to source rule, affected items and a concrete repair when available.
 
-Construct reference entries include edition, source pointer, reviewed definition or licensed quotation, plain-language meaning, official representation variants, examples, likely confusions, usage, generated incoming/outgoing options, related constructs and supported EnterArch simulation use. Use local rule-based knowledge for first release.
+Construct reference entries include edition, source pointer, reviewed definition or licensed quotation, plain-language meaning, official representation variants, examples, likely confusions, usage, generated incoming/outgoing options, related constructs and supported HEXarch simulation use. Use local rule-based knowledge for first release.
 
 ## 2.4 Module D — MultiView Engine
 
@@ -69,9 +69,9 @@ Use one model with stable concept IDs. Manual views store occurrences and layout
 | Service, Organization and Information | Providers/consumers, responsibilities and information access |
 | Migration, Timeline, Heatmap, Impact and Simulation | States, schedules, metrics, affected paths and scenario results |
 
-Use the official edition vocabulary. ArchiMate 4’s framework reference follows its domain-based depiction; the domain × aspect table is an EnterArch exploration affordance. Use the official 3.2 framework classification for 3.2 compatibility. Resolve Common Domain constructs through edition-aware classification and explicitly declared instance context. Support unclassified items and repeated contextual appearances without inflating distinct-element counts.
+Use the official edition vocabulary. ArchiMate 4’s framework reference follows its domain-based depiction; the domain × aspect table is a HEXarch exploration affordance. Use the official 3.2 framework classification for 3.2 compatibility. Resolve Common Domain constructs through edition-aware classification and explicitly declared instance context. Support unclassified items and repeated contextual appearances without inflating distinct-element counts.
 
-Filter by construct and relationship type, domain/layer, aspect, properties, tags, architecture state and dependency depth. Explain whether filtering hides a relationship or its endpoint. Implement deterministic layout with manual locks and explicit apply/undo. Identify official example viewpoints and EnterArch-generated views by source and purpose.
+Filter by construct and relationship type, domain/layer, aspect, properties, tags, architecture state and dependency depth. Explain whether filtering hides a relationship or its endpoint. Implement deterministic layout with manual locks and explicit apply/undo. Identify official example viewpoints and HEXarch-generated views by source and purpose.
 
 ## 2.5 Module E — Architecture Analysis
 
@@ -228,7 +228,7 @@ Land shared contracts first. Require source-linked review for notation and editi
 
 ## 6.3 Master implementation brief
 
-> Build EnterArch following PLAN.md and STYLE.md. Start with the licensed C260 review, coverage manifest and one validated rendering-to-publishing slice. Implement the full edition inventory from the approved sources. Reuse one notation registry and rule engine everywhere. Keep scenario semantics in a versioned overlay and require evidence for each advertised capability.
+> Build HEXarch following PLAN.md and STYLE.md. Start with the licensed C260 review, coverage manifest and one validated rendering-to-publishing slice. Implement the full edition inventory from the approved sources. Reuse one notation registry and rule engine everywhere. Keep scenario semantics in a versioned overlay and require evidence for each advertised capability.
 
 # 7. References and Verification Sources
 

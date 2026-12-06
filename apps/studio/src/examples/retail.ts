@@ -1,4 +1,4 @@
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 import { assembleModel, chain, fan, into, rel, type El, type Prop, type Rel, type ViewDef } from './build.ts';
 import type { ExampleScenario } from './types.ts';
 

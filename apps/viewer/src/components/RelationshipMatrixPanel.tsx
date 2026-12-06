@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
-import { JUNCTION_TYPE, typeLabel, type Project } from '@enterarch/archimate-core';
-import { LetterMatrix, RelChip, type MatrixCellRef } from '@enterarch/archimate-renderer';
-import { relationshipMatrixFull } from '@enterarch/archimate-views';
+import { JUNCTION_TYPE, typeLabel, type Project } from '@hexarch/archimate-core';
+import { LetterMatrix, RelChip, type MatrixCellRef } from '@hexarch/archimate-renderer';
+import { relationshipMatrixFull } from '@hexarch/archimate-views';
 
 const CAP = 80;
 

@@ -6,7 +6,7 @@ import {
   addView,
   createProject,
   type Project,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 
 export const NASTY = {
   script: '</script><script>alert(1)</script>',
@@ -76,11 +76,11 @@ export function fixtureProject(opts: { name?: string; documentation?: string; la
 }
 
 export const TEMPLATE =
-  '<!doctype html><html><head><meta charset="utf-8"><title>__ENTERARCH_TITLE__</title>' +
-  '<script type="application/json" id="enterarch-bundle">__ENTERARCH_BUNDLE__</script>' +
+  '<!doctype html><html><head><meta charset="utf-8"><title>__HEXARCH_TITLE__</title>' +
+  '<script type="application/json" id="hexarch-bundle">__HEXARCH_BUNDLE__</script>' +
   '<script type="module">console.log("viewer")</script></head><body><div id="root"></div></body></html>';
 
-export const BLOCK_OPEN = '<script type="application/json" id="enterarch-bundle">';
+export const BLOCK_OPEN = '<script type="application/json" id="hexarch-bundle">';
 
 /** Extract the bundle block the way an HTML parser would: up to the first `</script`. */
 export function extractBlock(html: string): string {

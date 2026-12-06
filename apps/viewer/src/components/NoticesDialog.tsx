@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
-import type { LicenseNotice, PublishBundle } from '@enterarch/publisher/read';
+import type { LicenseNotice, PublishBundle } from '@hexarch/publisher/read';
 import { formatDate } from './Header.tsx';
 
 /** Third-party notices embedded at build time, plus the bundle's generator provenance. */
@@ -34,7 +34,7 @@ export function NoticesDialog(props: { open: boolean; onClose: () => void; notic
         <section className="vw-section">
           <h3 className="vw-section__title">About this file</h3>
           <p className="prose">
-            A read-only, self-contained EnterArch publication. It works offline and makes no network requests. Everything embedded in it is readable by anyone who has the file.
+            A read-only, self-contained HEXarch publication. It works offline and makes no network requests. Everything embedded in it is readable by anyone who has the file.
           </p>
           <dl className="vw-fields">
             <dt>Generator</dt>
@@ -57,7 +57,7 @@ export function NoticesDialog(props: { open: boolean; onClose: () => void; notic
             <dd className="mono vw-break">{props.bundle.snapshot.hash}</dd>
           </dl>
           <p className="hint">
-            Made with EnterArch, a non-profit project for educational use only. ArchiMate® is a registered trademark of The Open Group. This file is not
+            Made with HEXarch, a non-profit project for educational use only. ArchiMate® is a registered trademark of The Open Group. This file is not
             certified by The Open Group and is not a conformance claim.
           </p>
         </section>

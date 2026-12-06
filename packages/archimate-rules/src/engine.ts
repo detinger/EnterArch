@@ -7,7 +7,7 @@ import {
   type EditionId,
   type RelationshipTypeId,
   type ReviewStatus,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 import {
   ARCHIMATE_4_PATTERNS,
   JUNCTION_RULE,
@@ -27,7 +27,7 @@ export const RULES_PACKAGE = {
   revision: 'rules-4.0.0-provisional.1',
   status: 'provisional' as ReviewStatus,
   basis:
-    'EnterArch-authored metamodel patterns. Not a transcription of C260 Appendix B; requires licensed review (PLAN.md Phase 2).',
+    'HEXarch-authored metamodel patterns. Not a transcription of C260 Appendix B; requires licensed review (PLAN.md Phase 2).',
 };
 
 function patternsFor(edition: EditionId): RulePattern[] {

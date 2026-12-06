@@ -13,11 +13,11 @@ import {
   type Project,
   type Relationship,
   type RelationshipTypeId,
-} from '@enterarch/archimate-core';
-import { RELATIONSHIP_ORDER, RULES_PACKAGE, checkRelationship, explainExclusion, validateProject, type Diagnostic } from '@enterarch/archimate-rules';
-import { catalogueEntry, instantiate, runQuery, type CatalogueEntry, type QueryResult } from '@enterarch/archimate-views';
-import { IMPACT_POLICY, relationshipDirection } from '@enterarch/analysis';
-import { createRun, type CapacityRunRecord, type ImpactRunRecord, type RiskRunRecord, type RunRecord, type ScenarioSpec } from '@enterarch/simulation';
+} from '@hexarch/archimate-core';
+import { RELATIONSHIP_ORDER, RULES_PACKAGE, checkRelationship, explainExclusion, validateProject, type Diagnostic } from '@hexarch/archimate-rules';
+import { catalogueEntry, instantiate, runQuery, type CatalogueEntry, type QueryResult } from '@hexarch/archimate-views';
+import { IMPACT_POLICY, relationshipDirection } from '@hexarch/analysis';
+import { createRun, type CapacityRunRecord, type ImpactRunRecord, type RiskRunRecord, type RunRecord, type ScenarioSpec } from '@hexarch/simulation';
 import {
   COMPARISONS,
   IMPACT_MODEL,
@@ -62,7 +62,7 @@ export interface Feedback {
 }
 
 /** Shown with every rule-based answer: the rules are provisional. */
-export const PROVISIONAL_NOTE = `Checked against EnterArch’s provisional rules (${RULES_PACKAGE.revision}), not against the licensed ArchiMate 4 specification (C260).`;
+export const PROVISIONAL_NOTE = `Checked against HEXarch’s provisional rules (${RULES_PACKAGE.revision}), not against the licensed ArchiMate 4 specification (C260).`;
 
 export const label = (typeId: string): string => typeLabel(ED, typeId);
 
@@ -426,7 +426,7 @@ export function checkViewFilter(task: ViewFilterTask, selected: string[]): Feedb
   return {
     outcome: extra.length ? 'incorrect' : 'partial',
     title: `${expected.size - missing.length} of ${expected.size} found${extra.length ? `, ${extra.length} that do not belong` : ''}`,
-    message: missing.length && !extra.length ? 'Everything you selected belongs in the view, but some elements are missing.' : 'Compare your selection with how EnterArch builds this view.',
+    message: missing.length && !extra.length ? 'Everything you selected belongs in the view, but some elements are missing.' : 'Compare your selection with how HEXarch builds this view.',
     items: [
       ...missing.map((id): FeedbackItem => ({ kind: 'missing', text: `${nameOf(project, id)}: ${whyIncluded(project, entry, result, id)}.` })),
       ...extra.map((id): FeedbackItem => ({ kind: 'extra', text: `${nameOf(project, id)} is not in the view: ${whyExcluded(project, entry, expected, id)}.` })),

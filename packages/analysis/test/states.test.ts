@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { STATE_MEMBERSHIP, STATE_MEMBERSHIP_NOTE, architectureStateMembers, compareStates, plateaus } from '@enterarch/analysis';
+import { STATE_MEMBERSHIP, STATE_MEMBERSHIP_NOTE, architectureStateMembers, compareStates, plateaus } from '@hexarch/analysis';
 import { fixture, J, type Rel } from './fixtures.ts';
 
 // Names are chosen so that name order differs from id order.

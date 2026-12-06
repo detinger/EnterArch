@@ -8,7 +8,7 @@ import type {
   SubAspect,
 } from '../edition.ts';
 import {
-  SRC_ENTERARCH_MEANING,
+  SRC_HEXARCH_MEANING,
   SRC_BIZZDESIGN,
   SRC_C226_IMPLEMENTER,
   SRC_C260_SUMMARY,
@@ -43,14 +43,14 @@ const el = (
   meaning,
   aliases: [],
   status: 'provisional',
-  sources: [SRC_DERIVED_42, SRC_C260_SUMMARY, SRC_ENTERARCH_MEANING],
+  sources: [SRC_DERIVED_42, SRC_C260_SUMMARY, SRC_HEXARCH_MEANING],
   ...extra,
 });
 
-const common: SourceRef[] = [SRC_C260_SUMMARY, SRC_BIZZDESIGN, SRC_LINKED_ARCHI, SRC_VISUAL_PARADIGM, SRC_ENTERARCH_MEANING];
+const common: SourceRef[] = [SRC_C260_SUMMARY, SRC_BIZZDESIGN, SRC_LINKED_ARCHI, SRC_VISUAL_PARADIGM, SRC_HEXARCH_MEANING];
 const inferredDomain: SourceRef = {
-  kind: 'enterarch',
-  title: 'Domain placement inferred by EnterArch',
+  kind: 'hexarch',
+  title: 'Domain placement inferred by HEXarch',
   note: 'Public sources do not state this placement. Confirm in C260 Chapter 4 during Phase 0.',
 };
 
@@ -76,13 +76,13 @@ export const ARCHIMATE_4_ELEMENTS: ElementTypeDef[] = [
     { aliases: ['business service', 'application service', 'technology service', 'offering'], sources: common, acceptsDomainContext: true }),
   el('path', 'Path', 'common', 'active-structure', 'internal',
     'A link between active structure elements through which they can exchange data, energy or material.',
-    { aliases: ['link', 'connection', 'channel'], sources: [SRC_C260_SUMMARY, SRC_VISUAL_PARADIGM, SRC_ENTERARCH_MEANING], acceptsDomainContext: true }),
+    { aliases: ['link', 'connection', 'channel'], sources: [SRC_C260_SUMMARY, SRC_VISUAL_PARADIGM, SRC_HEXARCH_MEANING], acceptsDomainContext: true }),
   el('grouping', 'Grouping', 'common', 'composite', 'none',
     'A composition of concepts that belong together for some reason, such as a theme or concern.',
-    { aliases: ['group', 'cluster'], sources: [SRC_DERIVED_42, inferredDomain, SRC_ENTERARCH_MEANING] }),
+    { aliases: ['group', 'cluster'], sources: [SRC_DERIVED_42, inferredDomain, SRC_HEXARCH_MEANING] }),
   el('location', 'Location', 'common', 'composite', 'none',
     'A conceptual or physical place where concepts are situated or performed.',
-    { aliases: ['site', 'place', 'region'], sources: [SRC_DERIVED_42, inferredDomain, SRC_ENTERARCH_MEANING] }),
+    { aliases: ['site', 'place', 'region'], sources: [SRC_DERIVED_42, inferredDomain, SRC_HEXARCH_MEANING] }),
 
   // ── Strategy ─────────────────────────────────────────────────────────────
   el('resource', 'Resource', 'strategy', 'structure', 'none',
@@ -104,7 +104,7 @@ export const ARCHIMATE_4_ELEMENTS: ElementTypeDef[] = [
     { aliases: ['actor', 'person', 'organization', 'department', 'unit'] }),
   el('business-interface', 'Business Interface', 'business', 'active-structure', 'external',
     'A channel or access point through which business services are offered.',
-    { aliases: ['channel', 'desk', 'portal', 'interface'], sources: [SRC_DERIVED_42, inferredDomain, SRC_ENTERARCH_MEANING] }),
+    { aliases: ['channel', 'desk', 'portal', 'interface'], sources: [SRC_DERIVED_42, inferredDomain, SRC_HEXARCH_MEANING] }),
   el('business-object', 'Business Object', 'business', 'passive-structure', 'none',
     'An information concept that matters to the business. Also covers 3.2 contracts through specialization.',
     { aliases: ['information', 'document', 'record', 'contract', 'agreement'] }),
@@ -118,7 +118,7 @@ export const ARCHIMATE_4_ELEMENTS: ElementTypeDef[] = [
     { aliases: ['application', 'system', 'software', 'module', 'microservice'] }),
   el('application-interface', 'Application Interface', 'application', 'active-structure', 'external',
     'An access point where application functionality is offered to users or other applications.',
-    { aliases: ['api', 'user interface', 'ui', 'endpoint', 'interface'], sources: [SRC_DERIVED_42, inferredDomain, SRC_ENTERARCH_MEANING] }),
+    { aliases: ['api', 'user interface', 'ui', 'endpoint', 'interface'], sources: [SRC_DERIVED_42, inferredDomain, SRC_HEXARCH_MEANING] }),
   el('data-object', 'Data Object', 'application', 'passive-structure', 'none',
     'Data structured for automated processing.',
     { aliases: ['data', 'dataset', 'table', 'entity', 'message'] }),
@@ -135,7 +135,7 @@ export const ARCHIMATE_4_ELEMENTS: ElementTypeDef[] = [
     { aliases: ['operating system', 'database', 'middleware', 'runtime', 'dbms'] }),
   el('technology-interface', 'Technology Interface', 'technology', 'active-structure', 'external',
     'An access point where technology services are offered to applications or other nodes.',
-    { aliases: ['port', 'protocol endpoint', 'interface'], sources: [SRC_DERIVED_42, inferredDomain, SRC_ENTERARCH_MEANING] }),
+    { aliases: ['port', 'protocol endpoint', 'interface'], sources: [SRC_DERIVED_42, inferredDomain, SRC_HEXARCH_MEANING] }),
   el('communication-network', 'Communication Network', 'technology', 'active-structure', 'internal',
     'A set of structures that connects nodes for transmission, routing and reception of data.',
     { aliases: ['network', 'lan', 'wan', 'vpn'] }),
@@ -214,7 +214,7 @@ const rel = (
   attributes: [...attributes, 'multiplicity'],
   junctionEligible,
   status: 'provisional',
-  sources: [SRC_C226_IMPLEMENTER, SRC_C260_SUMMARY, SRC_ENTERARCH_MEANING],
+  sources: [SRC_C226_IMPLEMENTER, SRC_C260_SUMMARY, SRC_HEXARCH_MEANING],
   ...extra,
 });
 

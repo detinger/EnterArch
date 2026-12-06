@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original negative fixture: not well-formed (mismatched end tag, bare ampersand). -->
+<!-- HEXarch original negative fixture: not well-formed (mismatched end tag, bare ampersand). -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" identifier="model-broken">
   <name>Fish & Chips Ferry</name>
   <elements>

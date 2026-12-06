@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play, SkipBack, SkipForward, TriangleAlert } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import type { NotationTheme } from '@enterarch/archimate-notation';
-import type { PublishBundle } from '@enterarch/publisher/read';
-import { MODE_LABELS, REPLAY_MODES, replayOf, runLabel } from '@enterarch/simulation/replay';
-import type { RunRecord } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import type { NotationTheme } from '@hexarch/archimate-notation';
+import type { PublishBundle } from '@hexarch/publisher/read';
+import { MODE_LABELS, REPLAY_MODES, replayOf, runLabel } from '@hexarch/simulation/replay';
+import type { RunRecord } from '@hexarch/simulation';
 import { Canvas, type Filters, type FocusRequest } from './Canvas.tsx';
 import type { ModelIndex } from '../model-index.ts';
 

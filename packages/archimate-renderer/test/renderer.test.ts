@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ARCHIMATE_4_ELEMENTS, addConnectionToView, addElement, addNodeToView, addRelationship, createProject, type Project } from '@enterarch/archimate-core';
-import { NOTATION_THEMES, RELATIONSHIP_NOTATION_4, type SvgNode } from '@enterarch/archimate-notation';
+import { ARCHIMATE_4_ELEMENTS, addConnectionToView, addElement, addNodeToView, addRelationship, createProject, type Project } from '@hexarch/archimate-core';
+import { NOTATION_THEMES, RELATIONSHIP_NOTATION_4, type SvgNode } from '@hexarch/archimate-notation';
 import { buildScene, clipAtBox, elementPrimitive, markerDefs, relationshipPrimitive, renderViewSvg, routeConnection, textWidth, toSvgString, wrapText } from '../src/index.ts';
 
 /**
- * Vector structural assertions (PLAN.md 4.1). These pin EnterArch's own drawing contract.
+ * Vector structural assertions (PLAN.md 4.1). These pin HEXarch's own drawing contract.
  * They do not establish conformity with official figures; that needs human review.
  */
 const theme = NOTATION_THEMES.light;

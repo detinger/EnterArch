@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original synthetic fixture: extension elements and attributes from another
+<!-- HEXarch original synthetic fixture: extension elements and attributes from another
      namespace, kept inert and written back in place. Validated together with
-     ext/enterarch-test-extension.xsd. -->
+     ext/hexarch-test-extension.xsd. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xmlns:ext="urn:x-enterarch:test-extension"
+       xmlns:ext="urn:x-hexarch:test-extension"
        identifier="model-ext" ext:owner="Modelling guild">
   <name xml:lang="en">Extension round trip</name>
   <ext:note kind="model">Model-level extension.</ext:note>
@@ -19,7 +19,7 @@
     </element>
     <element identifier="x-service" xsi:type="BusinessService">
       <name xml:lang="en">Berth Allocation</name>
-      <note xmlns="urn:x-enterarch:test-extension" kind="default-namespace">Declared with a default namespace.</note>
+      <note xmlns="urn:x-hexarch:test-extension" kind="default-namespace">Declared with a default namespace.</note>
     </element>
   </elements>
   <relationships>

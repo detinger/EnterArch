@@ -7,17 +7,17 @@ import {
   type DomainId,
   type Element,
   type Project,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 import { classify } from './filter.ts';
 
 /**
  * Canonical view projections (PLAN.md 2.4, 2.8). The Domain × aspect matrix is an
- * EnterArch exploration affordance, NOT the official C260 framework depiction (which is
+ * HEXarch exploration affordance, NOT the official C260 framework depiction (which is
  * a concentric “hexagon” per the publisher's public summary and is pending review).
  */
 
 export const PROJECTION_NOTE =
-  'Domain × aspect is an EnterArch projection for exploration. The official ArchiMate 4 framework is depicted differently; see Reference.';
+  'Domain × aspect is a HEXarch projection for exploration. The official ArchiMate 4 framework is depicted differently; see Reference.';
 
 export const ASPECT_COLUMNS: AspectId[] = ['active-structure', 'behavior', 'passive-structure', 'structure', 'motivation', 'composite'];
 

@@ -1,5 +1,5 @@
 {
-  "name": "@enterarch/publisher",
+  "name": "@hexarch/publisher",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -10,7 +10,7 @@
     "./read": "./src/read.ts"
   },
   "dependencies": {
-    "@enterarch/archimate-core": "*",
-    "@enterarch/archimate-rules": "*"
+    "@hexarch/archimate-core": "*",
+    "@hexarch/archimate-rules": "*"
   }
 }

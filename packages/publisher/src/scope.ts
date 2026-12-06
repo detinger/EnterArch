@@ -1,4 +1,4 @@
-import type { Element, Project, Relationship, Scenario, View } from '@enterarch/archimate-core';
+import type { Element, Project, Relationship, Scenario, View } from '@hexarch/archimate-core';
 import type { PublishIncludes, PublishOptions } from './types.ts';
 
 /**

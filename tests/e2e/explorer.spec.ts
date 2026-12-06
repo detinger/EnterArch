@@ -28,7 +28,7 @@ test('generated views: catalogue, focus input, save definition, create an editab
 
   const diagram = page.getByRole('region', { name: 'Generated view' });
   await expect(diagram.locator('svg g.am-node')).toHaveCount(20);
-  await expect(page.getByText('EnterArch-generated · provisional')).toBeVisible();
+  await expect(page.getByText('HEXarch-generated · provisional')).toBeVisible();
 
   // A focus view explains what it needs, then resolves once a focus is chosen.
   await page.getByRole('navigation', { name: 'View catalogue' }).getByRole('button', { name: /Impact tree/ }).click();

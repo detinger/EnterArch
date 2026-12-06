@@ -1,14 +1,14 @@
 # Rights inventory
 
-PLAN.md 4.3 and 4.4 item 3. This file lists every item whose rights must be cleared before distribution, and its status as of 4 December 2026. The **distribution owner has not signed off** (`SIGN_OFFS.distributionOwner = false` in `packages/conformance/src/index.ts`). Until they do, EnterArch is internal pre-release software.
+PLAN.md 4.3 and 4.4 item 3. This file lists every item whose rights must be cleared before distribution, and its status as of 4 December 2026. The **distribution owner has not signed off** (`SIGN_OFFS.distributionOwner = false` in `packages/conformance/src/index.ts`). Until they do, HEXarch is internal pre-release software.
 
 ## Standards material
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| ArchiMate 4 Specification (The Open Group C260) | **Not acquired** | The publisher's options include member access, a 90-day evaluation licence (no redistribution) and internal or commercial licences. Choose one that fits the intended distribution. The catalogue page restricts automated (AI) processing, so only the facts in its public change list were recorded: concept names, removals and merges. All prose in EnterArch is original. |
-| C260 figures and notation summary | **Not used** | Every symbol is drawn by EnterArch and marked `unresolved` until a reviewer compares it with the official figures under licence. |
-| C260 Appendix B (relationship tables) | **Not used** | The rules are EnterArch-authored patterns marked `provisional`; they are not transcriptions. |
+| ArchiMate 4 Specification (The Open Group C260) | **Not acquired** | The publisher's options include member access, a 90-day evaluation licence (no redistribution) and internal or commercial licences. Choose one that fits the intended distribution. The catalogue page restricts automated (AI) processing, so only the facts in its public change list were recorded: concept names, removals and merges. All prose in HEXarch is original. |
+| C260 figures and notation summary | **Not used** | Every symbol is drawn by HEXarch and marked `unresolved` until a reviewer compares it with the official figures under licence. |
+| C260 Appendix B (relationship tables) | **Not used** | The rules are HEXarch-authored patterns marked `provisional`; they are not transcriptions. |
 | ArchiMate Model Exchange File Format 3.1 XSDs (`archimate3_Model.xsd`, `archimate3_View.xsd`, `archimate3_Diagram.xsd`, public at https://www.opengroup.org/xsd/archimate/3.1/) | **Fetched locally, not distributed** | `npm run fetch:xsd` downloads them into `conformance/cache/xsd/3.1/` (gitignored) and refuses any file whose SHA-256 differs from the pins in `packages/io/src/schema-pin.ts` (also in `conformance/fixtures/manifest.json`). Used only for local `xmllint` validation in `packages/io/test/xsd.test.ts`. The files carry no redistribution grant and their terms are **unverified**: do not commit, bundle or publish them. Status provisional. |
 | W3C `xml.xsd` (https://www.w3.org/2001/xml.xsd, imported by the exchange XSDs) | **Fetched locally, not distributed** | Fetched and pinned with the exchange XSDs and resolved through a local XML catalog so validation runs with `--nonet`. W3C licence terms not reviewed for this use. |
 | ArchiMate 3.2 Specification (C226) | **Not reproduced** | The 60-type list and the mapping record type names only, from implementer knowledge. They are marked as derived and provisional. |
@@ -19,9 +19,9 @@ PLAN.md 4.3 and 4.4 item 3. This file lists every item whose rights must be clea
 | Item | Status | Notes |
 | --- | --- | --- |
 | ArchiSurance, ArchiMetal, Y190M test model | **Not used** | Their file-level terms need checking before any of them is copied (PLAN.md 4.2). |
-| Campus service outage example | Original | Written for EnterArch. |
+| Campus service outage example | Original | Written for HEXarch. |
 | Test fixtures (`packages/*/test`, `tests/e2e`) | Original | Synthetic. |
-| Exchange-format fixtures (`tests/fixtures/exchange/`, including the test extension schema `ext/enterarch-test-extension.xsd`) | Original | Synthetic models written for EnterArch; not copied or derived from Open Group, Archi or case-study files. Type and attribute names follow the exchange-format vocabulary. |
+| Exchange-format fixtures (`tests/fixtures/exchange/`, including the test extension schema `ext/hexarch-test-extension.xsd`) | Original | Synthetic models written for HEXarch; not copied or derived from Open Group, Archi or case-study files. Type and attribute names follow the exchange-format vocabulary. |
 
 ## Software bundled into the exported offline viewer
 

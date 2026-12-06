@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original negative fixture: well-formed and fully referenced, but not schema-valid:
+<!-- HEXarch original negative fixture: well-formed and fully referenced, but not schema-valid:
      relationships before elements, an element without a name, an unknown access type,
      a negative and a fractional coordinate, and an element that is not part of the format. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"

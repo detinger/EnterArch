@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { CircleAlert, CircleCheck } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import type { CapacityRunRecord } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import type { CapacityRunRecord } from '@hexarch/simulation';
 import { formatNumber, slug } from '../../lib/util.ts';
 import { DataTable } from '../../components/DataTable.tsx';
 import { Legend, LineChart } from '../../components/charts.tsx';

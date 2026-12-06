@@ -1,4 +1,4 @@
-import { snapshotHash, type Project, type SimulationMode } from '@enterarch/archimate-core';
+import { snapshotHash, type Project, type SimulationMode } from '@hexarch/archimate-core';
 import { impactRunToCsv } from './csv.ts';
 import { createImpactRun } from './engine.ts';
 import { validateParams } from './validate.ts';

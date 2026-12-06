@@ -1,10 +1,10 @@
-import type { Point, Project, View } from '@enterarch/archimate-core';
-import { compareIds } from '@enterarch/analysis';
+import type { Point, Project, View } from '@hexarch/archimate-core';
+import { compareIds } from '@hexarch/analysis';
 
 /**
  * Connection routing around elements (STYLE.md 270: detect blocked routes, keep view-local
  * routes when possible). A connection is drawn from the centre of its source, through its
- * bendpoints, to the centre of its target, clipped at both borders, as EnterArch and Archi both
+ * bendpoints, to the centre of its target, clipped at both borders, as HEXarch and Archi both
  * draw it. It is blocked when that line runs through another element. A blocked connection gets
  * right-angled bendpoints that keep ROUTE_CLEARANCE away from every other element; connections
  * that are not blocked stay as they are. Groupings, and boxes that contain or sit inside either
@@ -316,7 +316,7 @@ function searchRoute(ends: { s: RouteBox; t: RouteBox; source: string; target: s
   const { s, t } = ends;
   const m = ROUTE_CLEARANCE;
   // Archi's integer centre (x + width / 2, rounded down): the first and last stretches are then
-  // exactly straight in Archi too; EnterArch's half-pixel centre differs by less than a pixel.
+  // exactly straight in Archi too; HEXarch's half-pixel centre differs by less than a pixel.
   const archiCentre = (b: RouteBox): Pt => ({ x: Math.floor(b.x + b.w / 2), y: Math.floor(b.y + b.h / 2) });
   const sc = archiCentre(s);
   const tc = archiCentre(t);

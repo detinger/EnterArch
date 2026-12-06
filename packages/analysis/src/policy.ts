@@ -1,8 +1,8 @@
-import type { Relationship, RelationshipType } from '@enterarch/archimate-core';
+import type { Relationship, RelationshipType } from '@hexarch/archimate-core';
 
 /**
  * Traversal policies (PLAN.md 2.5): graph traversal rules are chosen per question and
- * stated explicitly. These are EnterArch conventions, not claims about the ArchiMate
+ * stated explicitly. These are HEXarch conventions, not claims about the ArchiMate
  * specification; the `description` text is meant to be shown next to every result.
  */
 
@@ -20,10 +20,11 @@ export interface TraversalPolicy {
 }
 
 export const IMPACT_POLICY: TraversalPolicy = {
+  // Ids keep the product's former name (EnterArch): saved scenarios, views and runs refer to them.
   id: 'enterarch-impact-v1',
-  name: 'Impact (EnterArch convention v1)',
+  name: 'Impact (HEXarch convention v1)',
   description:
-    'EnterArch convention for "if X fails, what is affected?". Impact flows source → target along ' +
+    'HEXarch convention for "if X fails, what is affected?". Impact flows source → target along ' +
     'serving, realization, assignment, triggering and flow. It flows target → source along composition ' +
     'and aggregation (a failed part impairs the whole). Access depends on the access mode: read and ' +
     'unspecified access flow from the data object to the reader (unavailable data impairs the behaviour ' +
@@ -49,9 +50,9 @@ export const IMPACT_POLICY: TraversalPolicy = {
 
 export const DEPENDENCY_POLICY: TraversalPolicy = {
   id: 'enterarch-structural-v1',
-  name: 'Structural dependency (EnterArch convention v1)',
+  name: 'Structural dependency (HEXarch convention v1)',
   description:
-    'EnterArch convention restricted to structural and serving relationships. Downstream answers ' +
+    'HEXarch convention restricted to structural and serving relationships. Downstream answers ' +
     '"what depends on X?"; upstream answers "what does X depend on?". Dependency flows source → target ' +
     'along serving, realization and assignment (the served, realized or performed concept depends on ' +
     'its provider) and target → source along composition and aggregation (a whole depends on its parts). ' +

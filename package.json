@@ -1,9 +1,9 @@
 {
-  "name": "enterarch",
+  "name": "hexarch",
   "version": "0.1.0-pre",
   "private": true,
   "license": "MIT",
-  "description": "EnterArch: browser-based ArchiMate modelling, analysis, simulation and offline publishing workspace.",
+  "description": "HEXarch — Enterprise Architecture Studio. An interactive modeling and learning environment for ArchiMate® 4.",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -13,9 +13,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "npm run build:viewer && npm run dev --workspace @enterarch/studio",
-    "build:viewer": "npm run build --workspace @enterarch/viewer",
-    "build": "npm run build:viewer && npm run build --workspace @enterarch/studio",
+    "dev": "npm run build:viewer && npm run dev --workspace @hexarch/studio",
+    "build:viewer": "npm run build --workspace @hexarch/viewer",
+    "build": "npm run build:viewer && npm run build --workspace @hexarch/studio",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "coverage:report": "node --experimental-strip-types scripts/coverage-report.ts",

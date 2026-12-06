@@ -3,15 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="EnterArch — ArchiMate modelling, analysis, simulation and offline publishing workspace (pre-release)." />
-    <title>EnterArch</title>
+    <meta name="description" content="HEXarch — Enterprise Architecture Studio. An interactive modeling and learning environment for ArchiMate® 4 (pre-release)." />
+    <title>HEXarch — Enterprise Architecture Studio</title>
     <!-- Same mark as the sidebar (BrandMark in src/shell/Shell.tsx). -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
       try {
-        var p = localStorage.getItem('enterarch.theme') || 'system';
+        // Move settings saved under the product's former name (enterarch.*) to hexarch.* once.
+        var legacy = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf('enterarch.') === 0) legacy.push(k);
+        }
+        legacy.forEach(function (k) {
+          var next = 'hexarch.' + k.slice('enterarch.'.length);
+          if (localStorage.getItem(next) === null) localStorage.setItem(next, localStorage.getItem(k));
+          localStorage.removeItem(k);
+        });
+      } catch (e) {}
+      try {
+        var p = localStorage.getItem('hexarch.theme') || 'system';
         var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch (e) {}

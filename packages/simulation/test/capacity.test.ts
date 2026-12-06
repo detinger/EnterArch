@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 import {
   CAPACITY_ENGINE_VERSION,
   capacityRunToCsv,
@@ -11,7 +11,7 @@ import {
   type CapacityParams,
   type CapacityRunRecord,
   type Distribution,
-} from '@enterarch/simulation';
+} from '@hexarch/simulation';
 import { fixture, J, META, type El, type Rel } from './fixtures.ts';
 
 type StationSpec = CapacityParams['stations'][number];

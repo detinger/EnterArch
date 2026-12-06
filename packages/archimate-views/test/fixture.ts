@@ -1,7 +1,7 @@
-import { addElement, addRelationship, createProject, type DomainId, type Element, type Project, type Relationship } from '@enterarch/archimate-core';
+import { addElement, addRelationship, createProject, type DomainId, type Element, type Project, type Relationship } from '@hexarch/archimate-core';
 
 /**
- * Realistic EnterArch-authored fixture: a public library moving its lending system to a
+ * Realistic HEXarch-authored fixture: a public library moving its lending system to a
  * hosted platform. Covers every domain, Common Domain instances with and without a declared
  * context, an and-junction, two plateaus with overlapping members, numeric / non-numeric /
  * missing properties with units, and a serving cycle (app-ils ⇄ app-portal).

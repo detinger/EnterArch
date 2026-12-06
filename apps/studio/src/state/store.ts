@@ -10,10 +10,10 @@ import {
   undo as undoTx,
   type HistoryState,
   type Project,
-} from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
-import { openRepository, type ProjectSummary, type Repository, type StoredRun } from '@enterarch/repository';
-import { applyTheme, type ThemePreference } from '@enterarch/ui';
+} from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
+import { openRepository, type ProjectSummary, type Repository, type StoredRun } from '@hexarch/repository';
+import { applyTheme, type ThemePreference } from '@hexarch/ui';
 
 export type SaveState = 'saved' | 'pending' | 'saving' | 'conflict' | 'error';
 export type ToastKind = 'info' | 'success' | 'warning' | 'error';
@@ -81,7 +81,7 @@ const SAVE_DELAY_MS = 600;
 
 function readThemePref(): ThemePreference {
   try {
-    const v = localStorage.getItem('enterarch.theme');
+    const v = localStorage.getItem('hexarch.theme');
     return v === 'light' || v === 'dark' ? v : 'system';
   } catch {
     return 'system';
@@ -224,7 +224,7 @@ export const useStudio = create<StudioState>((set, get) => {
       // appearance preferences (theme, sidebar, modeler widths) are left alone.
       try {
         for (const k of Object.keys(localStorage)) {
-          if (k === LAST_PROJECT_KEY || k === 'enterarch.learn.completed' || k.startsWith('enterarch.publish.')) localStorage.removeItem(k);
+          if (k === LAST_PROJECT_KEY || k === 'hexarch.learn.completed' || k.startsWith('hexarch.publish.')) localStorage.removeItem(k);
         }
       } catch {
         /* storage may be unavailable */
@@ -322,7 +322,7 @@ export const useStudio = create<StudioState>((set, get) => {
 
     setThemePref(pref) {
       try {
-        localStorage.setItem('enterarch.theme', pref);
+        localStorage.setItem('hexarch.theme', pref);
       } catch {
         /* storage unavailable */
       }
@@ -402,7 +402,7 @@ export const useActiveView = () =>
     return p.views.find((v) => v.id === s.activeViewId) ?? p.views[0] ?? null;
   });
 
-const LAST_PROJECT_KEY = 'enterarch.lastProject';
+const LAST_PROJECT_KEY = 'hexarch.lastProject';
 
 function readLastProject(): string | null {
   try {

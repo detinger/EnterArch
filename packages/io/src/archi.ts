@@ -350,7 +350,7 @@ function readFolderEntry(ctx: Ctx, model: ExchangeModel, el: Element): string | 
     if (t.local === 'SketchModel') {
       register(ctx, raw, 'sketch view');
       ctx.diagrams.set(exId(raw), name);
-      issue(ctx, 'warning', 'sketch-not-imported', `Sketch view “${name || exId(raw)}” was left out: EnterArch has no sketch views.`, [exId(raw)]);
+      issue(ctx, 'warning', 'sketch-not-imported', `Sketch view “${name || exId(raw)}” was left out: HEXarch has no sketch views.`, [exId(raw)]);
       return null;
     }
     if (t.local === 'Junction') {
@@ -375,7 +375,7 @@ function readFolderEntry(ctx: Ctx, model: ExchangeModel, el: Element): string | 
   if (t.ns === CANVAS_NAMESPACE && t.local === 'CanvasModel') {
     register(ctx, raw, 'canvas view');
     ctx.diagrams.set(exId(raw), name);
-    issue(ctx, 'warning', 'canvas-not-imported', `Canvas view “${name || exId(raw)}” was left out: EnterArch has no canvas views.`, [exId(raw)]);
+    issue(ctx, 'warning', 'canvas-not-imported', `Canvas view “${name || exId(raw)}” was left out: HEXarch has no canvas views.`, [exId(raw)]);
     return null;
   }
   issue(ctx, 'warning', 'unsupported-content', `${exId(raw)}${name ? ` “${name.slice(0, 80)}”` : ''} has type “${t.raw.slice(0, 80) || 'none'}”, which this importer does not know; it was left out.`, [exId(raw)]);
@@ -844,7 +844,7 @@ function summarize(ctx: Ctx, archive: ArchiArchiveInfo | undefined): void {
   if (t.propertyWithoutKey) issue(ctx, 'warning', 'property-without-key', `${plural(t.propertyWithoutKey, 'property has', 'properties have')} no key and ${t.propertyWithoutKey === 1 ? 'was' : 'were'} left out.`);
   if (t.extraProfiles) issue(ctx, 'warning', 'extra-specializations', `${plural(t.extraProfiles, 'concept has', 'concepts have')} more than one specialization; only the first is kept.`);
   if (t.folderProperties) issue(ctx, 'info', 'folder-properties-not-carried', `Properties on ${plural(t.folderProperties, 'folder', 'folders')} were not imported.`);
-  if (t.imageShapes) issue(ctx, 'warning', 'image-shapes-dropped', `${plural(t.imageShapes, 'image shape was', 'image shapes were')} left out of views: EnterArch views do not show pictures.`);
+  if (t.imageShapes) issue(ctx, 'warning', 'image-shapes-dropped', `${plural(t.imageShapes, 'image shape was', 'image shapes were')} left out of views: HEXarch views do not show pictures.`);
   if (archive) {
     const others = archive.otherEntries ? ` It also holds ${plural(archive.otherEntries, 'other file', 'other files')}, which ${archive.otherEntries === 1 ? 'was' : 'were'} ignored.` : '';
     issue(ctx, 'info', 'images-not-imported', `The file is an Archi archive with ${plural(archive.images, 'image', 'images')}. Images are not imported.${others}`);
@@ -853,10 +853,10 @@ function summarize(ctx: Ctx, archive: ArchiArchiveInfo | undefined): void {
   if (t.detachedConnections) issue(ctx, 'warning', 'connections-dropped', `${plural(t.detachedConnections, 'connection was', 'connections were')} left out because ${t.detachedConnections === 1 ? 'it was' : 'they were'} attached to a shape that was left out.`);
   if (t.nestedConnections) issue(ctx, 'info', 'nested-connections-hidden', `${plural(t.nestedConnections, 'connection between a shape and a shape nested directly inside it was', 'connections between a shape and a shape nested directly inside it were')} left out of the views, as Archi’s exchange export does. The relationships are kept.`);
   if (t.viewReferences) issue(ctx, 'info', 'view-reference-as-label', `${plural(t.viewReferences, 'view reference is', 'view references are')} read as a label with the name of the view ${t.viewReferences === 1 ? 'it opens' : 'they open'}, as Archi’s exchange export does.`);
-  if (t.appearance) issue(ctx, 'info', 'style-not-applied', `${plural(t.appearance, 'shape or connection has', 'shapes or connections have')} their own colours, fonts, line or figure settings. EnterArch draws views with its notation theme.`);
+  if (t.appearance) issue(ctx, 'info', 'style-not-applied', `${plural(t.appearance, 'shape or connection has', 'shapes or connections have')} their own colours, fonts, line or figure settings. HEXarch draws views with its notation theme.`);
   if (t.features) issue(ctx, 'info', 'features-not-carried', `${plural(t.features, 'Archi feature setting', 'Archi feature settings')} (such as label expressions) ${t.features === 1 ? 'was' : 'were'} not imported.`);
   if (t.viewDetails) issue(ctx, 'info', 'view-details-not-carried', `Documentation or properties on ${plural(t.viewDetails, 'group, note or connection', 'groups, notes or connections')} in views ${t.viewDetails === 1 ? 'was' : 'were'} not imported.`);
-  if (t.routing) issue(ctx, 'info', 'routing-not-carried', `${plural(t.routing, 'view uses', 'views use')} Archi’s automatic connection routing; EnterArch uses the bendpoints stored in the file.`);
+  if (t.routing) issue(ctx, 'info', 'routing-not-carried', `${plural(t.routing, 'view uses', 'views use')} Archi’s automatic connection routing; HEXarch uses the bendpoints stored in the file.`);
   for (const [code, n] of ctx.perCode) {
     if (n > MAX_ISSUES_PER_CODE) ctx.issues.push({ severity: 'info', code: 'issues-truncated', message: `${n - MAX_ISSUES_PER_CODE} more “${code}” issue(s) are not listed.`, ids: [] });
   }
@@ -905,9 +905,9 @@ export function parseArchiModel(text: string, opts: ArchiParseOptions = {}): Par
     detected.schemaVersion = version || null;
     const reopen = 'Open it in a current Archi (version 4 or later), save it, and import the saved file; Archi converts the model when it saves.';
     if (!version) return fail('unsupported-version', `This Archi model has no model version, so it was saved by a very old Archi (ArchiMate 1 or 2 era). ${reopen}`);
-    if (!/^\d+(\.\d+)*$/.test(version)) return fail('unsupported-version', `This Archi model has model version “${version.slice(0, 20)}”, which EnterArch cannot read. ${reopen}`);
+    if (!/^\d+(\.\d+)*$/.test(version)) return fail('unsupported-version', `This Archi model has model version “${version.slice(0, 20)}”, which HEXarch cannot read. ${reopen}`);
     if (compareVersions(version, MIN_VERSION) < 0) {
-      return fail('unsupported-version', `This Archi model has model version ${version}, from Archi 3 or earlier (ArchiMate 2). EnterArch reads model version 4.0.0 and later (ArchiMate 3). ${reopen}`);
+      return fail('unsupported-version', `This Archi model has model version ${version}, from Archi 3 or earlier (ArchiMate 2). HEXarch reads model version 4.0.0 and later (ArchiMate 3). ${reopen}`);
     }
 
     const ctx: Ctx = {

@@ -1,16 +1,27 @@
 import { Monitor, Moon, ScrollText, Sun } from 'lucide-react';
-import type { ThemePreference } from '@enterarch/ui';
-import type { PublishBundle } from '@enterarch/publisher/read';
+import type { ThemePreference } from '@hexarch/ui';
+import type { PublishBundle } from '@hexarch/publisher/read';
 
-/** The EnterArch mark, as in Studio's sidebar (BrandMark) and the favicon. */
+/** The HEXarch mark, as in Studio's sidebar (BrandMark) and the favicon. */
 export function ProductMark() {
   return (
     <span className="vw-mark" aria-hidden="true">
-      <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false">
-        <rect x="2" y="2.5" width="11" height="4" rx="1" />
-        <rect x="7" y="8" width="11" height="4" rx="1" />
-        <rect x="2" y="13.5" width="11" height="4" rx="1" />
+      <svg viewBox="0 0 100 100" width="30" height="30" focusable="false">
+        <g fill="none" stroke="currentColor">
+          <polygon points="50,6.2 87.9,28.1 87.9,71.9 50,93.8 12.1,71.9 12.1,28.1" strokeWidth="7.4" />
+          <polygon points="50,24.6 72,37.3 72,62.7 50,75.4 28,62.7 28,37.3" strokeWidth="6" />
+        </g>
+        <polygon points="50,36.4 61.8,43.2 61.8,56.8 50,63.6 38.2,56.8 38.2,43.2" fill="currentColor" />
       </svg>
+    </span>
+  );
+}
+
+/** “HEXarch” with “HEX” in the brand colour, as in the logo. */
+export function Wordmark() {
+  return (
+    <span className="vw-wordmark__name">
+      <span className="vw-wordmark__hex">HEX</span>arch
     </span>
   );
 }
@@ -43,7 +54,7 @@ export function Header(props: {
       <div className="vw-brand">
         <ProductMark />
         <span className="vw-wordmark">
-          <span className="vw-wordmark__name">EnterArch</span>
+          <Wordmark />
           <span className="vw-wordmark__sub">Offline viewer</span>
         </span>
       </div>

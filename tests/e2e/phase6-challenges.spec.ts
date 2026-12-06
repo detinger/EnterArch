@@ -24,7 +24,7 @@ test('every challenge type: wrong answer, feedback, retry, right answer', async 
   const errors = watchErrors(page);
   await page.goto(`${STUDIO}#/challenges`);
   await expect(page.getByRole('heading', { level: 1, name: 'Challenges' })).toBeVisible();
-  await expect(page.getByText(/Answers are checked against EnterArch’s provisional rules/)).toBeVisible();
+  await expect(page.getByText(/Answers are checked against HEXarch’s provisional rules/)).toBeVisible();
   const index = page.getByRole('navigation', { name: 'Challenge types' });
   for (const name of ['Selection', 'Connect from and to', 'Model repair', 'View filtering', 'Impact interpretation', 'Scenario comparison']) {
     await expect(index.getByRole('link', { name: new RegExp(`^${name}`) })).toBeVisible();

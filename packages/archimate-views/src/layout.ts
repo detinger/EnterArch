@@ -10,8 +10,8 @@ import {
   type LayoutOptionsInput,
   type Project,
   type View,
-} from '@enterarch/archimate-core';
-import { compareElementNames, compareIds } from '@enterarch/analysis';
+} from '@hexarch/archimate-core';
+import { compareElementNames, compareIds } from '@hexarch/analysis';
 import { classify } from './filter.ts';
 import { ASPECT_ORDER, DOMAIN_BAND_ORDER, queryOrderComparator } from './order.ts';
 
@@ -638,7 +638,7 @@ export function layoutView(project: Project, view: View, options: LayoutOptionsI
 }
 
 /**
- * Legacy domain-band arrangement of a manual view, kept unchanged for compatibility (EnterArch
+ * Legacy domain-band arrangement of a manual view, kept unchanged for compatibility (HEXarch
  * itself now uses layoutView and routeViewConnections): one horizontal band per domain (Common Domain instances use
  * their declared context), ordered by aspect, then name, then id. Locked nodes and groupings
  * keep their position. Coordinates are not snapped. Returns new positions only; callers

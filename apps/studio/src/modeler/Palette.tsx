@@ -1,13 +1,13 @@
 import { memo, useMemo, useState } from 'react';
 import { Plus } from 'lucide-react';
-import { JUNCTION_TYPE, getEdition, legacy32NamesFor, typeLabel, type Element, type Project, type View } from '@enterarch/archimate-core';
-import { searchPalette } from '@enterarch/archimate-rules';
-import type { NotationTheme } from '@enterarch/archimate-notation';
-import { TypePreview } from '@enterarch/archimate-renderer';
+import { JUNCTION_TYPE, getEdition, legacy32NamesFor, typeLabel, type Element, type Project, type View } from '@hexarch/archimate-core';
+import { searchPalette } from '@hexarch/archimate-rules';
+import type { NotationTheme } from '@hexarch/archimate-notation';
+import { TypePreview } from '@hexarch/archimate-renderer';
 import { useNotationTheme } from '../lib/util.ts';
 
-export const DND_TYPE = 'application/x-enterarch-type';
-export const DND_CONCEPT = 'application/x-enterarch-concept';
+export const DND_TYPE = 'application/x-hexarch-type';
+export const DND_CONCEPT = 'application/x-hexarch-concept';
 
 /** Memoized: the Modeler re-renders while nodes are dragged, and the Model tab can list thousands of rows. */
 export const Palette = memo(function Palette(props: {

@@ -4,7 +4,7 @@
   <!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;">
   <!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;">
 ]>
-<!-- EnterArch original negative fixture: a DOCTYPE with nested internal entities (the shape of an
+<!-- HEXarch original negative fixture: a DOCTYPE with nested internal entities (the shape of an
      entity-expansion attack). Import must refuse it before any XML parsing. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

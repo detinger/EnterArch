@@ -20,7 +20,7 @@ describe('readBundleFromDocument', () => {
   });
 
   it('explains a missing block, an unreplaced placeholder and damaged data', () => {
-    expect(() => readBundleFromDocument(parse('<p>nothing</p>'))).toThrow(/no embedded EnterArch model/);
+    expect(() => readBundleFromDocument(parse('<p>nothing</p>'))).toThrow(/no embedded HEXarch model/);
     try {
       readBundleFromDocument(parse(TEMPLATE));
       expect.unreachable();
@@ -29,9 +29,9 @@ describe('readBundleFromDocument', () => {
       expect((err as BundleReadError).placeholder).toBe(true);
       expect((err as Error).message).toMatch(/empty viewer template/);
     }
-    const damaged = TEMPLATE.replace('__ENTERARCH_BUNDLE__', '{"bundleSchemaVersion":1,');
+    const damaged = TEMPLATE.replace('__HEXARCH_BUNDLE__', '{"bundleSchemaVersion":1,');
     expect(() => readBundleFromDocument(parse(damaged))).toThrow(/damaged/);
-    const future = TEMPLATE.replace('__ENTERARCH_BUNDLE__', '{"bundleSchemaVersion":99}');
+    const future = TEMPLATE.replace('__HEXARCH_BUNDLE__', '{"bundleSchemaVersion":99}');
     expect(() => readBundleFromDocument(parse(future))).toThrow(/Unsupported bundle schema version 99/);
   });
 
@@ -39,7 +39,7 @@ describe('readBundleFromDocument', () => {
     expect(readNoticesFromDocument(parse(TEMPLATE))).toEqual([]);
     const html = TEMPLATE.replace(
       '</head>',
-      '<script type="application/json" id="enterarch-notices">[{"name":"react","version":"19.3.1","license":"MIT","text":"MIT License \\u003c3"}]</script></head>',
+      '<script type="application/json" id="hexarch-notices">[{"name":"react","version":"19.3.1","license":"MIT","text":"MIT License \\u003c3"}]</script></head>',
     );
     expect(readNoticesFromDocument(parse(html))).toEqual([{ name: 'react', version: '19.3.1', license: 'MIT', text: 'MIT License <3' }]);
   });

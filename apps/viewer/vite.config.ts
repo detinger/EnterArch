@@ -35,7 +35,7 @@ function packageDir(path: string): { name: string; dir: string } | undefined {
 function bundledPackages(): Plugin {
   const require = createRequire(import.meta.url);
   return {
-    name: 'enterarch-bundled-packages',
+    name: 'hexarch-bundled-packages',
     apply: 'build',
     generateBundle(_options, bundle) {
       const packages = new Map<string, BundledPackage>();
@@ -77,9 +77,9 @@ function bundledPackages(): Plugin {
  */
 function devWithoutCsp(): Plugin {
   return {
-    name: 'enterarch-dev-without-csp',
+    name: 'hexarch-dev-without-csp',
     apply: 'serve',
-    transformIndexHtml: (html) => html.replace(/\s*<meta http-equiv="Content-Security-Policy" content="__ENTERARCH_CSP__" \/>/, ''),
+    transformIndexHtml: (html) => html.replace(/\s*<meta http-equiv="Content-Security-Policy" content="__HEXARCH_CSP__" \/>/, ''),
   };
 }
 

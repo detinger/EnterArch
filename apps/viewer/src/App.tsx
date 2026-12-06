@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Activity, Grid3x3, Network, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Table2 } from 'lucide-react';
-import { NOTATION_THEMES } from '@enterarch/archimate-notation';
-import { applyTheme, type ThemePreference } from '@enterarch/ui';
-import type { LicenseNotice, PublishBundle } from '@enterarch/publisher/read';
-import { readRunRecords } from '@enterarch/simulation/replay';
+import { NOTATION_THEMES } from '@hexarch/archimate-notation';
+import { applyTheme, type ThemePreference } from '@hexarch/ui';
+import type { LicenseNotice, PublishBundle } from '@hexarch/publisher/read';
+import { readRunRecords } from '@hexarch/simulation/replay';
 import { Canvas, type Filters, type FocusRequest } from './components/Canvas.tsx';
 import { DetailsPanel } from './components/DetailsPanel.tsx';
-import { Header, ProductMark } from './components/Header.tsx';
+import { Header, ProductMark, Wordmark } from './components/Header.tsx';
 import { IndexPanel } from './components/IndexPanel.tsx';
 import { MatrixPanel } from './components/MatrixPanel.tsx';
 import { RelationshipMatrixPanel } from './components/RelationshipMatrixPanel.tsx';
@@ -229,7 +229,7 @@ export function LoadError({ message }: { message: string }) {
         <div className="vw-brand">
           <ProductMark />
           <span className="vw-wordmark">
-            <span className="vw-wordmark__name">EnterArch</span>
+            <Wordmark />
             <span className="vw-wordmark__sub">Offline viewer</span>
           </span>
         </div>
@@ -237,7 +237,7 @@ export function LoadError({ message }: { message: string }) {
         <div className="callout callout--error">
           <p>{message}</p>
         </div>
-        <p className="hint">Publish the model again from EnterArch, or ask the sender for a new copy of the file.</p>
+        <p className="hint">Publish the model again from HEXarch, or ask the sender for a new copy of the file.</p>
       </div>
     </div>
   );

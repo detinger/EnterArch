@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
-import type { Project } from '@enterarch/archimate-core';
-import { createRun, type RunRecord, type ScenarioSpec } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import { createRun, type RunRecord, type ScenarioSpec } from '@hexarch/simulation';
 
 /**
  * Scenario job runner (PLAN.md 2.6, 3.2). Runs any mode's engine on an immutable snapshot in a

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original negative fixture: a model in the ArchiMate 2.x exchange namespace. -->
+<!-- HEXarch original negative fixture: a model in the ArchiMate 2.x exchange namespace. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        identifier="model-v2">

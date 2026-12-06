@@ -11,9 +11,9 @@ import {
   addView,
   createProject,
   type Project,
-} from '@enterarch/archimate-core';
-import { assembleHtml, buildBundle, publishFileName, type PublishOptions } from '@enterarch/publisher';
-import { runScenario, type ImpactRunRecord } from '@enterarch/simulation';
+} from '@hexarch/archimate-core';
+import { assembleHtml, buildBundle, publishFileName, type PublishOptions } from '@hexarch/publisher';
+import { runScenario, type ImpactRunRecord } from '@hexarch/simulation';
 import { TEMPLATE_PATH } from './global-setup.ts';
 
 /**
@@ -75,7 +75,7 @@ async function publish(project: Project, options: PublishOptions = FULL): Promis
   const result = await buildBundle(project, options, '2026-12-04T10:00:00.000Z');
   if (!result.ok) throw new Error(`buildBundle refused the fixture:\n${result.errors.join('\n')}`);
   const html = assembleHtml(readFileSync(TEMPLATE_PATH, 'utf8'), result.bundle);
-  const dir = mkdtempSync(join(tmpdir(), 'enterarch-e2e-'));
+  const dir = mkdtempSync(join(tmpdir(), 'hexarch-e2e-'));
   const file = join(dir, publishFileName(project.name, new Date(2026, 11, 4)));
   writeFileSync(file, html, 'utf8');
   return file;
@@ -290,7 +290,7 @@ test('a publication without run records has no Runs tab', async ({ browser }) =>
 });
 
 test('the unpublished template explains itself instead of failing silently', async ({ browser }) => {
-  const dir = mkdtempSync(join(tmpdir(), 'enterarch-e2e-'));
+  const dir = mkdtempSync(join(tmpdir(), 'hexarch-e2e-'));
   const file = join(dir, 'viewer-template.html');
   copyFileSync(TEMPLATE_PATH, file);
   const w = await openOffline(browser, file);

@@ -59,7 +59,7 @@ test('example → modeler → simulation → results → offline HTML', async ({
   await page.getByRole('button', { name: 'Publish HTML' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^campus-service-outage-\d{4}-\d{2}-\d{2}\.html$/);
-  const file = join(mkdtempSync(join(tmpdir(), 'enterarch-slice-')), download.suggestedFilename());
+  const file = join(mkdtempSync(join(tmpdir(), 'hexarch-slice-')), download.suggestedFilename());
   await download.saveAs(file);
   await expect(page.getByRole('status').filter({ hasText: 'Downloaded' })).toBeVisible();
   expect(errors).toEqual([]);

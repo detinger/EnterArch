@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Element, PropertyFilter } from '@enterarch/archimate-core';
+import type { Element, PropertyFilter } from '@hexarch/archimate-core';
 import { applyViewFilter, classify, materializeView, matchesProperty, type HiddenNodeReason } from '../src/index.ts';
 import { library } from './fixture.ts';
 

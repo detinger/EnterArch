@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { parseProject } from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
-import { blockedViewConnections } from '@enterarch/archimate-views';
+import { parseProject } from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
+import { blockedViewConnections } from '@hexarch/archimate-views';
 import { LESSONS, isCorrect } from './lessons.ts';
 
 /**

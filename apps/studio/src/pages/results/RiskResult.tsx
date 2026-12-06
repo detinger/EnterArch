@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { Project } from '@enterarch/archimate-core';
-import type { RiskRunRecord } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import type { RiskRunRecord } from '@hexarch/simulation';
 import { formatNumber, slug } from '../../lib/util.ts';
 import { DataTable } from '../../components/DataTable.tsx';
 import { Histogram, LineChart } from '../../components/charts.tsx';

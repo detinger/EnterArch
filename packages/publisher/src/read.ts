@@ -1,19 +1,19 @@
-import { ProjectSchema } from '@enterarch/archimate-core';
+import { ProjectSchema } from '@hexarch/archimate-core';
 import { BUNDLE_SCHEMA_VERSION, type LicenseNotice, type PublishBundle } from './types.ts';
 
 export type { LicenseNotice, PublishBundle } from './types.ts';
 
 /**
- * Viewer-side reader. Imported by apps/viewer through `@enterarch/publisher/read` so the
+ * Viewer-side reader. Imported by apps/viewer through `@hexarch/publisher/read` so the
  * viewer bundle carries neither the validator nor the literal template placeholders
  * (a second literal placeholder in the inlined script would make assembly ambiguous).
  */
 
-export const BUNDLE_ELEMENT_ID = 'enterarch-bundle';
-export const NOTICES_ELEMENT_ID = 'enterarch-notices';
+export const BUNDLE_ELEMENT_ID = 'hexarch-bundle';
+export const NOTICES_ELEMENT_ID = 'hexarch-notices';
 
-/** Matches any unreplaced `__ENTERARCH_*__` placeholder without spelling one out. */
-const UNREPLACED = /^__ENTERARCH_[A-Z]+__$/;
+/** Matches any unreplaced `__HEXARCH_*__` placeholder without spelling one out. */
+const UNREPLACED = /^__HEXARCH_[A-Z]+__$/;
 
 export class BundleReadError extends Error {
   readonly placeholder: boolean;
@@ -31,7 +31,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** Parse and check the embedded bundle. Throws BundleReadError with a reader-facing message. */
 export function readBundleFromDocument(doc: Document): PublishBundle {
   const el = doc.getElementById(BUNDLE_ELEMENT_ID);
-  if (!el) throw new BundleReadError(`This page has no embedded EnterArch model (#${BUNDLE_ELEMENT_ID} is missing).`);
+  if (!el) throw new BundleReadError(`This page has no embedded HEXarch model (#${BUNDLE_ELEMENT_ID} is missing).`);
   const text = (el.textContent ?? '').trim();
   if (!text || UNREPLACED.test(text)) {
     throw new BundleReadError('This is the empty viewer template: no model has been published into it yet.', true);
@@ -42,7 +42,7 @@ export function readBundleFromDocument(doc: Document): PublishBundle {
   } catch (err) {
     throw new BundleReadError(`The embedded model data is damaged and cannot be read (${err instanceof Error ? err.message : String(err)}).`);
   }
-  if (!isRecord(raw)) throw new BundleReadError('The embedded model data is not an EnterArch publish bundle.');
+  if (!isRecord(raw)) throw new BundleReadError('The embedded model data is not a HEXarch publish bundle.');
   if (raw.bundleSchemaVersion !== BUNDLE_SCHEMA_VERSION) {
     throw new BundleReadError(`Unsupported bundle schema version ${String(raw.bundleSchemaVersion)}; this viewer reads version ${BUNDLE_SCHEMA_VERSION}.`);
   }

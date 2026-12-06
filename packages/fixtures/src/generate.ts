@@ -20,8 +20,8 @@ import {
   type View,
   type ViewConnection,
   type ViewNode,
-} from '@enterarch/archimate-core';
-import { RELATIONSHIP_ORDER, checkRelationship } from '@enterarch/archimate-rules';
+} from '@hexarch/archimate-core';
+import { RELATIONSHIP_ORDER, checkRelationship } from '@hexarch/archimate-rules';
 import { DEFAULT_FIXTURE_SEED, FIXTURE_PROFILES, type FixtureProfile, type FixtureProfileId } from './profiles.ts';
 import { createRng, type Rng } from './random.ts';
 import {
@@ -40,7 +40,7 @@ import {
  * Deterministic generator for larger original fixture projects. Conventions:
  * - The model is a sequence of clusters ("functional areas") built from one blueprint of
  *   element types across every domain, plus model-wide plateaus and locations.
- * - Every relationship triple is chosen from what @enterarch/archimate-rules permits with a
+ * - Every relationship triple is chosen from what @hexarch/archimate-rules permits with a
  *   direct, non-unresolved rule (checkRelationship); association and specialization are not
  *   generated. Most relationships stay inside a cluster; the rest link to neighbouring areas
  *   and to area 0, so propagation crosses areas.
@@ -632,7 +632,7 @@ export function generateFixture(profile: FixtureProfileId | FixtureProfile, opts
   return {
     schemaVersion: PROJECT_SCHEMA_VERSION,
     id: `fixture-${p.id.toLowerCase()}-${seed}`,
-    name: `EnterArch fixture ${p.id} (seed ${seed})`,
+    name: `HEXarch fixture ${p.id} (seed ${seed})`,
     description: `Generated ${p.id} fixture: ${p.description} Original synthetic content; deterministic for the seed.`,
     edition: EDITION,
     rulesRevision: RULES_REVISION,

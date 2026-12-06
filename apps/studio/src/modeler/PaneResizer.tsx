@@ -5,7 +5,7 @@ export const INSPECTOR_DEFAULT_WIDTH = 420;
 /** Largest share of the modeler body the inspector may take, so the canvas keeps room (matches the CSS cap). */
 export const INSPECTOR_MAX_SHARE = 0.6;
 const STEP = 16;
-const KEY = 'enterarch.modeler.inspectorWidth';
+const KEY = 'hexarch.modeler.inspectorWidth';
 
 /** Inspector width in px, persisted per browser; null means the CSS default. */
 export function useInspectorWidth(): [number | null, (w: number | null) => void] {

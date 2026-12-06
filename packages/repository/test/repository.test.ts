@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { addElement, createProject, type Project } from '@enterarch/archimate-core';
+import { addElement, createProject, type Project } from '@hexarch/archimate-core';
 import { exportBackup, importBackup, openRepository } from '../src/index.ts';
 
 let n = 0;
@@ -69,8 +69,21 @@ describe('repository', () => {
       expect(res.project).toEqual(p);
       expect(res.runs).toHaveLength(1);
     }
-    const bad = importBackup('{"format":"enterarch-backup","formatVersion":1,"project":{"name":1}}');
+    const bad = importBackup('{"format":"hexarch-backup","formatVersion":1,"project":{"name":1}}');
     expect(bad.ok).toBe(false);
-    if (!bad.ok) expect(bad.original).toContain('enterarch-backup');
+    if (!bad.ok) expect(bad.original).toContain('hexarch-backup');
+  });
+
+  it('restores runs from a backup written under the former name (EnterArch)', () => {
+    const p = bump(createProject({ name: 'Echo' }), 'Y');
+    const legacy = exportBackup(p, [{ id: 'run-1', projectId: p.id, startedAt: 'now' }]).replace('"hexarch-backup"', '"enterarch-backup"');
+    expect(legacy).toContain('"enterarch-backup"');
+    const res = importBackup(legacy);
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.project).toEqual(p);
+      expect(res.runs).toHaveLength(1);
+      expect(res.warnings).toEqual([]);
+    }
   });
 });

@@ -1,4 +1,4 @@
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 import { assemble, type El, type Rel } from './build.ts';
 import { BANKING_SCENARIOS, buildBanking } from './banking.ts';
 import { buildRetail, RETAIL_SCENARIOS } from './retail.ts';
@@ -9,8 +9,8 @@ export { assemble, type El, type Rel } from './build.ts';
 export type { ExampleDef, ExampleScenario } from './types.ts';
 
 /**
- * Original EnterArch example projects (PLAN.md 2.10). Content is synthetic and written
- * for EnterArch; it is not derived from ArchiSurance, ArchiMetal or other case studies.
+ * Original HEXarch example projects (PLAN.md 2.10). Content is synthetic and written
+ * for HEXarch; it is not derived from ArchiSurance, ArchiMetal or other case studies.
  */
 
 function campusOutage(): Project {

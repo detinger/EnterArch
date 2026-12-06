@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { crc32, deflateRawSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 
-/** Original synthetic Archi model (model version 5.0.0) written for EnterArch's tests. */
+/** Original synthetic Archi model (model version 5.0.0) written for HEXarch's tests. */
 const ARCHI_FIXTURE = fileURLToPath(new URL('../fixtures/archi/bike-share.archimate', import.meta.url));
 const STUDIO = 'http://localhost:5181/';
 

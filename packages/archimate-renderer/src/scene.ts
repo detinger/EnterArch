@@ -1,4 +1,4 @@
-import { JUNCTION_TYPE, type Project, type RelationshipTypeId, type View } from '@enterarch/archimate-core';
+import { JUNCTION_TYPE, type Project, type RelationshipTypeId, type View } from '@hexarch/archimate-core';
 import { boundsOf, routeConnection, type Box, type Pt } from './geometry.ts';
 
 /**

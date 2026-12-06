@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original synthetic fixture: Unicode, long names, multi-language text, escaping and
+<!-- HEXarch original synthetic fixture: Unicode, long names, multi-language text, escaping and
      whitespace edge cases. Not derived from any third-party file. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

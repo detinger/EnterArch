@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
-import { diffProjects, snapshotHash, type Project, type ProjectDiff } from '@enterarch/archimate-core';
-import { MODE_LABELS, type RunRecord } from '@enterarch/simulation';
+import { diffProjects, snapshotHash, type Project, type ProjectDiff } from '@hexarch/archimate-core';
+import { MODE_LABELS, type RunRecord } from '@hexarch/simulation';
 import { useStudio } from '../../state/store.ts';
 import { RevisionDiff } from '../../components/RevisionDiff.tsx';
 import { KeyedCompare } from './parts.tsx';

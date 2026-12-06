@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import type { KeyboardEvent } from 'react';
-import type { Project } from '@enterarch/archimate-core';
+import type { Project } from '@hexarch/archimate-core';
 import { NeedsProject, PageHeader } from './common.tsx';
 import { AnalysisView } from './Analysis.tsx';
 import { SimulationView } from './Simulation.tsx';

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUp, Wand2, X } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import { mean, suggestStations, type CapacityParams } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import { mean, suggestStations, type CapacityParams } from '@hexarch/simulation';
 import { BoundsFields, DistributionInput, ElementSelect, Num, OptNum, nameOf } from './fields.tsx';
 
 type Station = CapacityParams['stations'][number];

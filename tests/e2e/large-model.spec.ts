@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { applyViewFilter } from '@enterarch/archimate-views';
-import { fixtureStats, generateFixture, largestView } from '@enterarch/fixtures';
+import { applyViewFilter } from '@hexarch/archimate-views';
+import { fixtureStats, generateFixture, largestView } from '@hexarch/fixtures';
 
 /**
  * Studio responsiveness with a large model (PLAN.md Phase 7): import fixture profile L
@@ -61,7 +61,7 @@ test('large model (profile L) imports and stays responsive in the Modeler', asyn
   // Native project import goes through the staged import dialog.
   const dialog = page.getByRole('dialog', { name: 'Staged import' });
   await within('import file → staged dialog', 15_000, async () => {
-    await page.locator('input[type=file]').setInputFiles({ name: 'fixture-L.enterarch.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(project)) });
+    await page.locator('input[type=file]').setInputFiles({ name: 'fixture-L.hexarch.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(project)) });
     await expect(dialog).toContainText(`${stats.elements} elements, ${stats.relationships} relationships, ${stats.views} views`, { timeout: 15_000 });
   });
 

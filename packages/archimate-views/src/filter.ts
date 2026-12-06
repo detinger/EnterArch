@@ -8,8 +8,8 @@ import {
   type PropertyFilter,
   type RelationshipTypeId,
   type View,
-} from '@enterarch/archimate-core';
-import { PLATEAU_TYPE, architectureStateMembers, firstProperty, parseNumericValue } from '@enterarch/analysis';
+} from '@hexarch/archimate-core';
+import { PLATEAU_TYPE, architectureStateMembers, firstProperty, parseNumericValue } from '@hexarch/analysis';
 import { resolveFocus, type FocusSpec } from './focus.ts';
 
 // ── Classification ────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ export function classify(
 // ── Element criteria ──────────────────────────────────────────────────────
 
 /**
- * Property criterion (EnterArch convention). The FIRST property with the key is used.
+ * Property criterion (HEXarch convention). The FIRST property with the key is used.
  * - exists / missing: presence of the key.
  * - eq / neq: when both the property value and `f.value` are numeric, numbers are compared;
  *   otherwise trimmed, case-insensitive text. A missing property matches neither eq nor neq

@@ -1,10 +1,10 @@
-import type { GeneratedViewQueryInput, LayoutOptionsInput, ReviewStatus } from '@enterarch/archimate-core';
-import { DEPENDENCY_POLICY, IMPACT_POLICY } from '@enterarch/analysis';
+import type { GeneratedViewQueryInput, LayoutOptionsInput, ReviewStatus } from '@hexarch/archimate-core';
+import { DEPENDENCY_POLICY, IMPACT_POLICY } from '@hexarch/analysis';
 
 /**
- * Catalogue of EnterArch-generated views (PLAN.md 2.4: identify official example viewpoints
- * and EnterArch-generated views by source and purpose). Every entry is an EnterArch product
- * decision, written for EnterArch; none reproduces a C260 example viewpoint.
+ * Catalogue of HEXarch-generated views (PLAN.md 2.4: identify official example viewpoints
+ * and HEXarch-generated views by source and purpose). Every entry is a HEXarch product
+ * decision, written for HEXarch; none reproduces a C260 example viewpoint.
  */
 
 export type CatalogueFamily = 'domain' | 'network' | 'portfolio' | 'intent' | 'service' | 'organization' | 'information' | 'migration' | 'dependency';
@@ -14,7 +14,7 @@ export interface CatalogueEntry {
   name: string;
   purpose: string;
   family: CatalogueFamily;
-  source: 'enterarch-generated';
+  source: 'hexarch-generated';
   status: ReviewStatus;
   /** Input the user must give before the view can be resolved (see `instantiate`). */
   needs?: 'focus' | 'state';
@@ -25,9 +25,9 @@ export interface CatalogueEntry {
 }
 
 export const OFFICIAL_VIEWPOINTS_NOTE =
-  'The example viewpoints of the ArchiMate 4 specification (C260) are not included: their definitions require the licensed specification text. The entries here are EnterArch-generated views, identified by their source and purpose (PLAN.md 2.4); they are EnterArch conventions, not official viewpoints.';
+  'The example viewpoints of the ArchiMate 4 specification (C260) are not included: their definitions require the licensed specification text. The entries here are HEXarch-generated views, identified by their source and purpose (PLAN.md 2.4); they are HEXarch conventions, not official viewpoints.';
 
-const entry = (e: Omit<CatalogueEntry, 'source' | 'status'>): CatalogueEntry => ({ source: 'enterarch-generated', status: 'provisional', ...e });
+const entry = (e: Omit<CatalogueEntry, 'source' | 'status'>): CatalogueEntry => ({ source: 'hexarch-generated', status: 'provisional', ...e });
 
 export const VIEW_CATALOGUE: CatalogueEntry[] = [
   entry({

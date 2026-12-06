@@ -25,8 +25,8 @@ export type SourceKind =
   | 'secondary'
   /** Mechanically derived from other records; the derivation is stated in `note`. */
   | 'derived'
-  /** EnterArch product decision, not a claim about the standard. */
-  | 'enterarch';
+  /** HEXarch product decision, not a claim about the standard. */
+  | 'hexarch';
 
 export interface SourceRef {
   kind: SourceKind;
@@ -74,7 +74,7 @@ export type RelationshipTypeId =
 export type RelationshipCategory = 'structural' | 'dependency' | 'dynamic' | 'other';
 
 export interface ElementTypeDef {
-  /** Stable EnterArch type id, kebab-case, unique within an edition. */
+  /** Stable HEXarch type id, kebab-case, unique within an edition. */
   id: string;
   name: string;
   domain: DomainId;
@@ -82,7 +82,7 @@ export interface ElementTypeDef {
   group?: string;
   aspect: AspectId;
   subAspect: SubAspect;
-  /** EnterArch-authored plain-language meaning. Never a copy of specification prose. */
+  /** HEXarch-authored plain-language meaning. Never a copy of specification prose. */
   meaning: string;
   aliases: string[];
   status: ReviewStatus;
@@ -102,7 +102,7 @@ export interface RelationshipTypeDef {
   sources: SourceRef[];
   /** Relationship-specific attributes supported in this edition. */
   attributes: ('accessMode' | 'influenceStrength' | 'directed' | 'multiplicity')[];
-  /** Whether this relationship may pass through a junction (EnterArch provisional rule). */
+  /** Whether this relationship may pass through a junction (HEXarch provisional rule). */
   junctionEligible: boolean;
   note?: string;
 }

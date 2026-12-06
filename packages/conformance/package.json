@@ -1,5 +1,5 @@
 {
-  "name": "@enterarch/conformance",
+  "name": "@hexarch/conformance",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -7,8 +7,8 @@
   "type": "module",
   "exports": { ".": "./src/index.ts" },
   "dependencies": {
-    "@enterarch/archimate-core": "*",
-    "@enterarch/archimate-notation": "*",
-    "@enterarch/archimate-rules": "*"
+    "@hexarch/archimate-core": "*",
+    "@hexarch/archimate-notation": "*",
+    "@hexarch/archimate-rules": "*"
   }
 }

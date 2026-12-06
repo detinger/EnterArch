@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { candidateBottlenecks, degreeMetrics, orphans } from '@enterarch/analysis';
+import { candidateBottlenecks, degreeMetrics, orphans } from '@hexarch/analysis';
 import { fixture, J } from './fixtures.ts';
 
 const project = fixture(['A', 'B', 'C', 'D', 'Lonely', J('J1'), ['G', 'grouping'], ['Z-orphan', 'node']], [

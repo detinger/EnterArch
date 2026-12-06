@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addElement, addRelationship, createProject, type Project } from '@enterarch/archimate-core';
+import { addElement, addRelationship, createProject, type Project } from '@hexarch/archimate-core';
 import {
   allowedRelationships,
   buildMatrix,

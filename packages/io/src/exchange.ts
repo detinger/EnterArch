@@ -740,10 +740,10 @@ function summarize(ctx: Ctx): void {
     const kinds = [...new Set(ctx.preserved.map((p) => p.path.slice(p.path.lastIndexOf('/') + 1)))]
       .map((s) => ({ '#any': 'extensions', '@': 'attributes' })[s] ?? s)
       .sort();
-    issue(ctx, 'info', 'preserved-content', `Kept ${ctx.preserved.length} group(s) of content EnterArch does not interpret (${kinds.join(', ')}) inert, for export only.`);
+    issue(ctx, 'info', 'preserved-content', `Kept ${ctx.preserved.length} group(s) of content HEXarch does not interpret (${kinds.join(', ')}) inert, for export only.`);
   }
   if (ctx.styled.length > 0) {
-    issue(ctx, 'info', 'style-not-applied', `${ctx.styled.length} node(s) or connection(s) carry styles. They are kept for export; EnterArch draws with its notation theme.`, ctx.styled);
+    issue(ctx, 'info', 'style-not-applied', `${ctx.styled.length} node(s) or connection(s) carry styles. They are kept for export; HEXarch draws with its notation theme.`, ctx.styled);
   }
   if (ctx.multiLanguage.size > 0) {
     issue(ctx, 'info', 'multi-language', `${ctx.multiLanguage.size} item(s) have text in more than one language; all values are kept.`, [...ctx.multiLanguage]);
@@ -770,7 +770,7 @@ export function parseExchangeXml(text: string, opts: { maxBytes?: number; domPar
     if (/<!DOCTYPE/i.test(source) || /<!ENTITY/i.test(source)) {
       return fail(
         'doctype-forbidden',
-        'The file contains a DOCTYPE or entity declaration. EnterArch refuses these for security (entity expansion, external resources); exchange files never need them.',
+        'The file contains a DOCTYPE or entity declaration. HEXarch refuses these for security (entity expansion, external resources); exchange files never need them.',
       );
     }
     if (source.trim() === '') return fail('not-xml', 'The file is empty.');

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Info } from 'lucide-react';
-import { instantiate, materializeView, OFFICIAL_VIEWPOINTS_NOTE } from '@enterarch/archimate-views';
+import { instantiate, materializeView, OFFICIAL_VIEWPOINTS_NOTE } from '@hexarch/archimate-views';
 import { checkViewFilter, viewModel, viewQuery } from './check.ts';
 import { VIEW_MODEL, VIEW_TASKS, type ViewFilterTask } from './tasks.ts';
 import { ElementChecklist, FixtureFigure, OpenCopyButton, TaskCard, useTaskState, type Report } from './ui.tsx';
@@ -14,7 +14,7 @@ export function ViewFilterTasks({ reportFor }: { reportFor: (id: string) => Repo
       <div className="callout" role="note">
         <Info aria-hidden="true" />
         <div>
-          These are <strong>EnterArch-generated views</strong> from EnterArch’s own view catalogue, not the C260 viewpoints. {OFFICIAL_VIEWPOINTS_NOTE.split('. ')[0]}. In Archi you set an ArchiMate 3.2 viewpoint on a view; the skill practised here, filtering one model for one stakeholder’s concern, carries over.
+          These are <strong>HEXarch-generated views</strong> from HEXarch’s own view catalogue, not the C260 viewpoints. {OFFICIAL_VIEWPOINTS_NOTE.split('. ')[0]}. In Archi you set an ArchiMate 3.2 viewpoint on a view; the skill practised here, filtering one model for one stakeholder’s concern, carries over.
         </div>
       </div>
       <div className="ch-group">
@@ -54,16 +54,16 @@ function ViewFilterTaskView({ task, n, report }: { task: ViewFilterTask; n: numb
             <strong>{task.stakeholder}:</strong> “{task.concern}”
           </p>
           <p>
-            EnterArch’s generated view <strong>{entry.name}</strong> answers this. {entry.purpose}
+            HEXarch’s generated view <strong>{entry.name}</strong> answers this. {entry.purpose}
           </p>
-          {entry.note && <p className="hint">How EnterArch builds it: {entry.note}</p>}
+          {entry.note && <p className="hint">How HEXarch builds it: {entry.note}</p>}
         </>
       }
       canCheck={s.answer.length > 0}
       onCheck={() => s.check(checkViewFilter(task, s.answer))}
       feedback={s.feedback}
       onReset={s.reset}
-      after={generated && <FixtureFigure project={generated} caption={`The “${entry.name}” view EnterArch generates from this model.`} />}
+      after={generated && <FixtureFigure project={generated} caption={`The “${entry.name}” view HEXarch generates from this model.`} />}
     >
       <ElementChecklist project={project} ids={ids} selected={s.answer} onChange={s.setAnswer} disabled={s.locked} legend={`Elements that belong in the “${entry.name}” view (select all that apply)`} name={`view-${task.id}`} />
     </TaskCard>

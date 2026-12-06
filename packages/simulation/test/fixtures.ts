@@ -1,5 +1,5 @@
-import { addElement, addRelationship, createProject, type Project, type Relationship } from '@enterarch/archimate-core';
-import type { ImpactScenarioParams } from '@enterarch/simulation';
+import { addElement, addRelationship, createProject, type Project, type Relationship } from '@hexarch/archimate-core';
+import type { ImpactScenarioParams } from '@hexarch/simulation';
 
 export type El = string | [id: string, type: string, name?: string];
 export type Rel = [id: string, type: Relationship['type'], source: string, target: string, extra?: Partial<Relationship>];

@@ -9,9 +9,9 @@ import {
   type EditionId,
   type Project,
   type RelationshipType,
-} from '@enterarch/archimate-core';
-import { RELATIONSHIP_ORDER, allowedRelationships, checkRelationship, suggestions } from '@enterarch/archimate-rules';
-import { TypePreview } from '@enterarch/archimate-renderer';
+} from '@hexarch/archimate-core';
+import { RELATIONSHIP_ORDER, allowedRelationships, checkRelationship, suggestions } from '@hexarch/archimate-rules';
+import { TypePreview } from '@hexarch/archimate-renderer';
 import { Dialog, PopoverMenu } from '../components/Overlay.tsx';
 import { useNotationTheme } from '../lib/util.ts';
 

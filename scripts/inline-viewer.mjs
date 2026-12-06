@@ -13,7 +13,7 @@
  * - Fails (non-zero exit) on a missing/duplicated placeholder or any external reference.
  *
  * Needs Node ≥ 22.18 (built-in TypeScript type stripping) to share escapeJsonForHtml with
- * @enterarch/publisher, so the notices are escaped with exactly the bundle's rules.
+ * @hexarch/publisher, so the notices are escaped with exactly the bundle's rules.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -108,7 +108,7 @@ const headEnd = html.indexOf('</head>');
 if (headEnd === -1 || count(html, '</head>') !== 1) fail('dist/index.html needs exactly one </head>');
 const injected =
   (css ? `  <style>${css}</style>\n` : '') +
-  `    <script type="application/json" id="enterarch-notices">${noticesJson}</script>\n` +
+  `    <script type="application/json" id="hexarch-notices">${noticesJson}</script>\n` +
   `    <script type="module">${scriptText}</script>\n  `;
 html = html.slice(0, headEnd) + injected + html.slice(headEnd);
 
@@ -132,7 +132,7 @@ for (const placeholder of [BUNDLE_PLACEHOLDER, TITLE_PLACEHOLDER]) {
   const n = count(html, placeholder);
   if (n !== 1) fail(`viewer-template.html must contain ${placeholder} exactly once (found ${n}).`);
 }
-if (!html.includes(`<script type="application/json" id="enterarch-bundle">${BUNDLE_PLACEHOLDER}</script>`)) fail('bundle placeholder is not inside its JSON script block');
+if (!html.includes(`<script type="application/json" id="hexarch-bundle">${BUNDLE_PLACEHOLDER}</script>`)) fail('bundle placeholder is not inside its JSON script block');
 if (!html.includes(`<title>${TITLE_PLACEHOLDER}</title>`)) fail('title placeholder is not inside <title>');
 const external = [/\bsrc\s*=\s*["']?\s*(https?:)?\/\//i, /\bhref\s*=\s*["']?\s*(https?:)?\/\//i, /url\(\s*["']?\s*(https?:)?\/\//i, /@import\b/i];
 for (const pattern of external) {
@@ -153,7 +153,7 @@ function scriptElements(text) {
   return tags;
 }
 const scriptOpen = scriptElements(html);
-const expected = ['<script type="application/json" id="enterarch-bundle">', '<script type="application/json" id="enterarch-notices">', '<script type="module">'];
+const expected = ['<script type="application/json" id="hexarch-bundle">', '<script type="application/json" id="hexarch-notices">', '<script type="module">'];
 if (scriptOpen.length !== 3 || !expected.every((tag) => scriptOpen.includes(tag))) fail(`unexpected script elements: ${scriptOpen.join(' ')}`);
 if (count(html.toLowerCase(), '</script') !== 3) fail('a script body contains an unescaped </script');
 const moduleBody = html.slice(html.indexOf('<script type="module">') + '<script type="module">'.length, html.indexOf('</script>', html.indexOf('<script type="module">')));

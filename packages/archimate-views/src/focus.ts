@@ -1,5 +1,5 @@
-import { JUNCTION_TYPE, type Project } from '@enterarch/archimate-core';
-import { IMPACT_POLICY, getPolicy, reach, type TraversalPolicy } from '@enterarch/analysis';
+import { JUNCTION_TYPE, type Project } from '@hexarch/archimate-core';
+import { IMPACT_POLICY, getPolicy, reach, type TraversalPolicy } from '@hexarch/analysis';
 
 /** Focus specification shared by generated-view queries and view filters. */
 export interface FocusSpec {
@@ -28,7 +28,7 @@ export interface FocusReach {
 }
 
 /**
- * Resolve a focus with `reach` from @enterarch/analysis. 'both' is the union of the
+ * Resolve a focus with `reach` from @hexarch/analysis. 'both' is the union of the
  * downstream and upstream traversals, keeping the smaller depth. Unknown policies fall back
  * to IMPACT_POLICY with a warning; depth is rounded down and clamped to 0..MAX_FOCUS_DEPTH.
  */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addRelationship, snapshotHash } from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
+import { addRelationship, snapshotHash } from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
 import {
   BUNDLE_PLACEHOLDER,
   BUNDLE_SCHEMA_VERSION,
@@ -81,9 +81,9 @@ describe('assembleHtml', () => {
 
   it('throws when placeholders are outside their elements or the CSP placeholder survives', async () => {
     const bundle = await bundleOf();
-    const misplaced = TEMPLATE.replace(`<script type="application/json" id="enterarch-bundle">${BUNDLE_PLACEHOLDER}</script>`, `<div>${BUNDLE_PLACEHOLDER}</div>`);
+    const misplaced = TEMPLATE.replace(`<script type="application/json" id="hexarch-bundle">${BUNDLE_PLACEHOLDER}</script>`, `<div>${BUNDLE_PLACEHOLDER}</div>`);
     expect(() => assembleHtml(misplaced, bundle)).toThrow(/directly inside <script/);
-    const csp = TEMPLATE.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="__ENTERARCH_CSP__">');
+    const csp = TEMPLATE.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="__HEXARCH_CSP__">');
     expect(() => assembleHtml(csp, bundle)).toThrow(/CSP placeholder/);
   });
 });
@@ -94,7 +94,7 @@ describe('buildBundle', () => {
     const bundle = await bundleOf(project);
     expect(bundle.bundleSchemaVersion).toBe(BUNDLE_SCHEMA_VERSION);
     expect(bundle.publishedAt).toBe(NOW);
-    expect(bundle.generator).toMatchObject({ app: 'EnterArch', version: '0.1.0-test' });
+    expect(bundle.generator).toMatchObject({ app: 'HEXarch', version: '0.1.0-test' });
     expect(bundle.generator.rulesRevision).toMatch(/provisional/);
     expect(bundle.generator.notationRevision).toMatch(/unresolved/);
     expect(bundle.snapshot).toEqual({
@@ -256,7 +256,7 @@ describe('publishFileName', () => {
     expect(publishFileName('  Ünïversité — Admissions / 2027!  ', date)).toBe('universite-admissions-2027-2026-12-04.html');
   });
   it('falls back when nothing ASCII remains', () => {
-    expect(publishFileName('日本語', date)).toBe('enterarch-model-2026-12-04.html');
+    expect(publishFileName('日本語', date)).toBe('hexarch-model-2026-12-04.html');
     expect(publishFileName('</script>', date)).toBe('script-2026-12-04.html');
   });
   it('limits the slug length and rejects invalid dates', () => {

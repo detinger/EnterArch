@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { TriangleAlert } from 'lucide-react';
-import type { Project } from '@enterarch/archimate-core';
-import { replayOf, type MigrationRunRecord } from '@enterarch/simulation';
+import type { Project } from '@hexarch/archimate-core';
+import { replayOf, type MigrationRunRecord } from '@hexarch/simulation';
 import { formatNumber, slug } from '../../lib/util.ts';
 import { useRevealInModeler } from '../common.tsx';
 import { DataTable } from '../../components/DataTable.tsx';

@@ -1,7 +1,7 @@
-import type { ViewBand } from '@enterarch/archimate-core';
+import type { ViewBand } from '@hexarch/archimate-core';
 
 /**
- * Domain-band backgrounds and labels drawn beneath a view (EnterArch projection, not ArchiMate
+ * Domain-band backgrounds and labels drawn beneath a view (HEXarch projection, not ArchiMate
  * notation). Shared by the Studio explorer, the Modeler and the published viewer so the band
  * backdrop looks the same everywhere. Pass `onToggle` to make collapsed bands expandable.
  */

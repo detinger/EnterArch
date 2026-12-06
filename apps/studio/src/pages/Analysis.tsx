@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Info } from 'lucide-react';
-import { JUNCTION_TYPE, typeLabel, type Project, type RelationshipType } from '@enterarch/archimate-core';
-import { POLICIES, candidateBottlenecks, getPolicy, orphans, reach, type Reached, type ReachResult } from '@enterarch/analysis';
-import { ViewDiagram } from '@enterarch/archimate-renderer';
+import { JUNCTION_TYPE, typeLabel, type Project, type RelationshipType } from '@hexarch/archimate-core';
+import { POLICIES, candidateBottlenecks, getPolicy, orphans, reach, type Reached, type ReachResult } from '@hexarch/analysis';
+import { ViewDiagram } from '@hexarch/archimate-renderer';
 import { useStudio } from '../state/store.ts';
 import { downloadText, toCsv, useNotationTheme } from '../lib/util.ts';
 import { useRevealInModeler } from './common.tsx';

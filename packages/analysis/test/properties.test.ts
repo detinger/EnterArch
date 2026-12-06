@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { addElement, createProject, type Property, type Project } from '@enterarch/archimate-core';
-import { DEFAULT_HEAT_BINS, heatScale, parseNumericValue, propertyKeys, propertyMetric, type MetricResult } from '@enterarch/analysis';
+import { addElement, createProject, type Property, type Project } from '@hexarch/archimate-core';
+import { DEFAULT_HEAT_BINS, heatScale, parseNumericValue, propertyKeys, propertyMetric, type MetricResult } from '@hexarch/analysis';
 
 function withProps(elements: [id: string, name: string, props: Property[], type?: string][]): Project {
   let p = createProject({ name: 'Props', id: 'prj-props', now: '2026-01-01T00:00:00.000Z' });

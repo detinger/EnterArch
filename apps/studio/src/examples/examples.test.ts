@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { getPolicy, reach } from '@enterarch/analysis';
-import { parseProject, type Project } from '@enterarch/archimate-core';
-import { validateProject } from '@enterarch/archimate-rules';
-import { blockedViewConnections } from '@enterarch/archimate-views';
-import { mean, runScenario, validateScenario, type RiskParams, type RunRecord } from '@enterarch/simulation';
+import { getPolicy, reach } from '@hexarch/analysis';
+import { parseProject, type Project } from '@hexarch/archimate-core';
+import { validateProject } from '@hexarch/archimate-rules';
+import { blockedViewConnections } from '@hexarch/archimate-views';
+import { mean, runScenario, validateScenario, type RiskParams, type RunRecord } from '@hexarch/simulation';
 import { EXAMPLES } from './examples.ts';
 
 /** Run records differ only in id and wall-clock times between identical runs. */

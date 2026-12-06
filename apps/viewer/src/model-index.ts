@@ -8,7 +8,7 @@ import {
   type Element,
   type Project,
   type Relationship,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 
 /** Read-only lookups the viewer needs: occurrences, incident relationships and search. */
 

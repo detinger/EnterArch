@@ -1938,11 +1938,11 @@
   "incompleteScope": [
     "Edition ArchiMate 4: 0 of 226 coverage records are reviewed against the authorized specification.",
     "Element and relationship inventory: derived from the publisher’s public change list and secondary sources (42 element types).",
-    "Semantic rules: EnterArch-authored provisional patterns (rules-4.0.0-provisional.1); not C260 Appendix B.",
+    "Semantic rules: HEXarch-authored provisional patterns (rules-4.0.0-provisional.1); not C260 Appendix B.",
     "Notation: application-drawn symbols (notation-4.0.0-unresolved.1); not compared with official figures.",
     "Common Domain symbols and junction rules are unresolved in public sources.",
     "Exchange XML: import of ArchiMate 3.x files with a provisional 3.x → 4 migration, and export as ArchiMate 3.2 for Archi, as an Archi model file or exchange XML; tested with original fixtures and the schemas, not yet opened in Archi by a test. Archi .archimate files (model version 4 and later) are read and written; older Archi files are refused.",
-    "Not yet available: the ArchiMate 4 viewpoint catalogue (needs the licensed text); challenges filter views with EnterArch-generated views instead.",
+    "Not yet available: the ArchiMate 4 viewpoint catalogue (needs the licensed text); challenges filter views with HEXarch-generated views instead.",
     "Published files replay the impact, behaviour and migration runs the publisher includes; scenarios cannot be run inside the offline viewer."
   ],
   "capabilities": [
@@ -1983,7 +1983,7 @@
       "evidence": [
         "packages/archimate-rules/test/rules.test.ts"
       ],
-      "note": "EnterArch-authored provisional patterns, not Appendix B."
+      "note": "HEXarch-authored provisional patterns, not Appendix B."
     },
     {
       "id": "validator",
@@ -2063,7 +2063,7 @@
         "packages/archimate-views/test/catalogue.test.ts",
         "tests/e2e/explorer.spec.ts"
       ],
-      "note": "EnterArch-generated catalogue only; the C260 example viewpoints need the licensed text."
+      "note": "HEXarch-generated catalogue only; the C260 example viewpoints need the licensed text."
     },
     {
       "id": "layout",
@@ -2107,7 +2107,7 @@
         "packages/analysis/test/states.test.ts",
         "tests/e2e/explorer.spec.ts"
       ],
-      "note": "State membership is an EnterArch convention (plateau composes or aggregates the element), shown next to results."
+      "note": "State membership is a HEXarch convention (plateau composes or aggregates the element), shown next to results."
     },
     {
       "id": "drill-through",
@@ -2138,7 +2138,7 @@
         "packages/simulation/test/behaviour.test.ts",
         "apps/studio/src/examples/examples.test.ts"
       ],
-      "note": "Token semantics are EnterArch conventions stated with each run, not normative ArchiMate semantics."
+      "note": "Token semantics are HEXarch conventions stated with each run, not normative ArchiMate semantics."
     },
     {
       "id": "sim-migration",
@@ -2150,7 +2150,7 @@
         "apps/studio/src/examples/examples.test.ts",
         "tests/e2e/phase5.spec.ts"
       ],
-      "note": "Plateau membership and the default transition rule are EnterArch conventions stated with each run."
+      "note": "Plateau membership and the default transition rule are HEXarch conventions stated with each run."
     },
     {
       "id": "sim-risk",
@@ -2316,7 +2316,7 @@
         "tests/e2e/phase6-challenges.spec.ts",
         "tests/e2e/studio-slice.spec.ts"
       ],
-      "note": "Checked against EnterArch’s provisional rules. View filtering uses EnterArch-generated views, not the C260 viewpoints."
+      "note": "Checked against HEXarch’s provisional rules. View filtering uses HEXarch-generated views, not the C260 viewpoints."
     },
     {
       "id": "learn",
@@ -2327,7 +2327,7 @@
         "apps/studio/src/learn/lessons.test.ts",
         "tests/e2e/phase6-learn.spec.ts"
       ],
-      "note": "Explanations are EnterArch wording on the provisional inventory; not reviewed against the licensed specification."
+      "note": "Explanations are HEXarch wording on the provisional inventory; not reviewed against the licensed specification."
     },
     {
       "id": "reference-archi",

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- EnterArch original negative fixture: references that resolve to nothing.
+<!-- HEXarch original negative fixture: references that resolve to nothing.
      Semantic references (relationship ends, propertyDefinitionRef) are import errors;
      view references (elementRef, relationshipRef, connection ends) are warnings. -->
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/"

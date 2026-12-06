@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import type { RelationshipTypeId } from '@enterarch/archimate-core';
-import { RELATIONSHIP_ORDER } from '@enterarch/archimate-rules';
-import { TypePreview } from '@enterarch/archimate-renderer';
+import type { RelationshipTypeId } from '@hexarch/archimate-core';
+import { RELATIONSHIP_ORDER } from '@hexarch/archimate-rules';
+import { TypePreview } from '@hexarch/archimate-renderer';
 import { useNotationTheme } from '../lib/util.ts';
 import { archiName, checkConnectMulti, checkRelationshipChoice, label } from './check.ts';
 import { CONNECT_MULTI_TASKS, CONNECT_TASKS, type ConnectMultiTask, type ConnectTask } from './tasks.ts';

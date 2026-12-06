@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FolderOpen } from 'lucide-react';
-import { deleteFromModel, type Project } from '@enterarch/archimate-core';
-import type { ImpactScenarioParams } from '@enterarch/simulation';
+import { deleteFromModel, type Project } from '@hexarch/archimate-core';
+import type { ImpactScenarioParams } from '@hexarch/simulation';
 import { useStudio } from '../state/store.ts';
 
 export function PageHeader({ title, description, actions, eyebrow }: { title: string; description?: ReactNode; actions?: ReactNode; eyebrow?: string }) {

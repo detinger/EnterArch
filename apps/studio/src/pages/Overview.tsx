@@ -7,7 +7,7 @@ import { Dialog } from '../components/Overlay.tsx';
 import { openExample } from './common.tsx';
 
 const STEPS = [
-  { to: '/projects', icon: Upload, title: 'Create or import', text: 'Start a project or stage an EnterArch file. Imports are validated before they are committed.' },
+  { to: '/projects', icon: Upload, title: 'Create or import', text: 'Start a project or stage a HEXarch file. Imports are validated before they are committed.' },
   { to: '/modeler', icon: Shapes, title: 'Model with guidance', text: 'Add elements and connect them. Only permitted relationships are offered, each with its rule.' },
   { to: '/views', icon: LayoutGrid, title: 'Explore across views', text: 'Domain × aspect, relationship matrix and coverage, with selection synchronized everywhere.' },
   { to: '/analyze', icon: Network, title: 'Analyse and simulate', text: 'Directional reachability and impact with explicit traversal conventions, plus deterministic simulation runs with a full event trace.' },
@@ -24,10 +24,11 @@ export function OverviewPage() {
     <div className="page">
       <section className="hero">
         <div>
-          <div className="eyebrow">ArchiMate 4 workspace · pre-release</div>
-          <h1 className="hero__title">Model, explore, analyse and publish enterprise architecture</h1>
+          <div className="eyebrow">Enterprise Architecture Studio · pre-release</div>
+          <h1 className="hero__title">Model complexity. Design clarity.</h1>
           <p className="hero__text">
-            One architecture repository, explored through synchronized views, tested with explicit scenarios, and published as a single offline HTML file.
+            An interactive modeling and learning environment for ArchiMate® 4: one architecture repository, explored through synchronized views, tested
+            with explicit scenarios, and published as a single offline HTML file.
           </p>
           <div className="cluster">
             <button

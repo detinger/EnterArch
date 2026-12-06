@@ -7,12 +7,12 @@ import {
   type DomainId,
   type Project,
   type RelationshipType,
-} from '@enterarch/archimate-core';
-import type { CapacityParams, ImpactScenarioParams, RiskParams, ScenarioSpec } from '@enterarch/simulation';
+} from '@hexarch/archimate-core';
+import type { CapacityParams, ImpactScenarioParams, RiskParams, ScenarioSpec } from '@hexarch/simulation';
 
 /**
  * Compact, deterministic models for the formative challenges (PLAN.md 2.12). Every model is
- * original and synthetic, written for EnterArch; none is taken from a published case study.
+ * original and synthetic, written for HEXarch; none is taken from a published case study.
  * Built in code with fixed ids and positions, so the same fixture always gives the same
  * answers. All fixtures except `brokenEnrolment` and `brokenLibraryHosting` validate with zero
  * errors (see challenges.test.ts).

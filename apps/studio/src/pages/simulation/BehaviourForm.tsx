@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { JUNCTION_TYPE, typeLabel, type Project, type Relationship } from '@enterarch/archimate-core';
-import type { BehaviourParams, BranchRule } from '@enterarch/simulation';
+import { JUNCTION_TYPE, typeLabel, type Project, type Relationship } from '@hexarch/archimate-core';
+import type { BehaviourParams, BranchRule } from '@hexarch/simulation';
 import { ElementPicker } from '../Analysis.tsx';
 import { BoundsFields, DelayInput, Num, NumberList, nameOf } from './fields.tsx';
 

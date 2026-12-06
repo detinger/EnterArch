@@ -6,7 +6,7 @@ import type { BehaviourRunRecord, ImpactRunRecord, MigrationRunRecord, RunRecord
  * changes, and the overlay marks at each of them. Studio's result pages and the offline
  * viewer both use this module, so both show the same replay. It imports no engine code.
  *
- * Mark colours are CSS custom properties from @enterarch/ui. The overlay is simulation
+ * Mark colours are CSS custom properties from @hexarch/ui. The overlay is simulation
  * output, not ArchiMate notation.
  */
 

@@ -1,4 +1,4 @@
-import { parseProject, type Project } from '@enterarch/archimate-core';
+import { parseProject, type Project } from '@hexarch/archimate-core';
 
 /**
  * Revisioned local project storage (PLAN.md 2.13).
@@ -11,10 +11,16 @@ import { parseProject, type Project } from '@enterarch/archimate-core';
  * - Loading falls back to the newest stored revision that still parses.
  */
 
+/**
+ * Kept from the product's former name (EnterArch): projects saved in this browser live in
+ * this database, and renaming it would hide them.
+ */
 export const DB_NAME = 'enterarch';
 export const DB_VERSION = 1;
 export const REVISIONS_KEPT = 60;
-export const BACKUP_FORMAT = 'enterarch-backup';
+export const BACKUP_FORMAT = 'hexarch-backup';
+/** Backups written under the product's former name (EnterArch); same layout, still read. */
+export const LEGACY_BACKUP_FORMATS: readonly string[] = ['enterarch-backup'];
 export const BACKUP_FORMAT_VERSION = 1;
 
 export interface ProjectSummary {
@@ -105,7 +111,7 @@ export class Repository {
   private listeners = new Set<(e: RepositoryEvent) => void>();
 
   constructor(private db: IDBDatabase) {
-    this.channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('enterarch-repository') : null;
+    this.channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('hexarch-repository') : null;
     if (this.channel) {
       this.channel.onmessage = (msg: MessageEvent<RepositoryEvent>) => {
         if (msg.data?.tabId !== this.tabId) this.listeners.forEach((l) => l(msg.data));
@@ -273,7 +279,7 @@ export type RestoreResult =
   | { ok: false; issues: string[]; original: string };
 
 /**
- * Parse a backup or a bare EnterArch project JSON. Unresolved references are reported as
+ * Parse a backup or a bare HEXarch project JSON. Unresolved references are reported as
  * warnings by the caller's validator; schema failures keep the original text for download.
  */
 export function importBackup(text: string): RestoreResult {
@@ -287,7 +293,8 @@ export function importBackup(text: string): RestoreResult {
   const warnings: string[] = [];
   let projectInput: unknown = data;
   let runs: StoredRun[] = [];
-  if (obj && obj.format === BACKUP_FORMAT) {
+  const format: unknown = obj?.format;
+  if (format === BACKUP_FORMAT || LEGACY_BACKUP_FORMATS.includes(format as string)) {
     if (obj.formatVersion !== BACKUP_FORMAT_VERSION) {
       return { ok: false, issues: [`Unsupported backup format version ${String(obj.formatVersion)}.`], original: text };
     }

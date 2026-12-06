@@ -19,8 +19,8 @@ import {
   type View,
   type ViewConnection,
   type ViewNode,
-} from '@enterarch/archimate-core';
-import { allowedRelationships, checkRelationship, validateProject } from '@enterarch/archimate-rules';
+} from '@hexarch/archimate-core';
+import { allowedRelationships, checkRelationship, validateProject } from '@hexarch/archimate-rules';
 import { EXCHANGE_FORMAT_NAME } from './exchange.ts';
 import { SPECIALIZATION_PROPERTY_ID } from './export3.ts';
 import type {
@@ -52,10 +52,10 @@ import { EXCHANGE_RELATIONSHIP_CONNECTION_TYPES, isExchangeElementType, isExchan
 const EDITION = 'archimate-4' as const;
 
 export const MIGRATION_CONVENTIONS: string[] = [
-  'Element types are mapped with EnterArch’s provisional ArchiMate 3.2 → 4 table, which follows the publisher’s public change list. Merged and moved types become Common Domain types and keep their former layer as the domain context.',
+  'Element types are mapped with HEXarch’s provisional ArchiMate 3.2 → 4 table, which follows the publisher’s public change list. Merged and moved types become Common Domain types and keep their former layer as the domain context.',
   'Types removed in ArchiMate 4 (the three interactions, Contract, Representation, Constraint and Gap) need a decision. The first suggested replacement is proposed, and a converted element keeps its 3.x type name as its specialization.',
   'Element types this importer does not recognise are dropped unless you choose a type for them.',
-  'A relationship keeps its type when EnterArch’s provisional ArchiMate 4 rules still allow it between the migrated types. Otherwise Association is proposed and the relationship needs a decision.',
+  'A relationship keeps its type when HEXarch’s provisional ArchiMate 4 rules still allow it between the migrated types. Otherwise Association is proposed and the relationship needs a decision.',
   'A relationship whose source or target is dropped is dropped too, and so is every view connection that shows it.',
   'Identifiers from the file are kept. A missing, duplicated or unsafe identifier is replaced by a predictable one, and the replacement is listed in the losses.',
   'Names, documentation and property values use the English (xml:lang “en”) text when there is one, otherwise the first text. Other languages are listed in the losses.',
@@ -478,16 +478,16 @@ function evaluateView(
   const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   if (counts.labels || counts.containers) {
     const parts = [counts.labels ? plural(counts.labels, 'label (note)', 'labels (notes)') : '', counts.containers ? plural(counts.containers, 'container (visual group)', 'containers (visual groups)') : ''].filter(Boolean);
-    notes.push(`${parts.join(' and ')} not carried: EnterArch views show model elements only.`);
+    notes.push(`${parts.join(' and ')} not carried: HEXarch views show model elements only.`);
   }
   if (counts.orphanNodes) notes.push(`${plural(counts.orphanNodes, 'node shows an element that is', 'nodes show elements that are')} dropped or missing; ${counts.orphanNodes === 1 ? 'it is' : 'they are'} removed from the view.`);
   if (nested) notes.push(`${plural(nested, 'nested node is', 'nested nodes are')} moved to the top level at ${nested === 1 ? 'its' : 'their'} absolute position; nesting is not turned into relationships.`);
   if (groupings) notes.push(`${plural(groupings, 'Grouping node is kept as a Grouping element', 'Grouping nodes are kept as Grouping elements')}; nodes that were inside are drawn on top at the same position.`);
   if (counts.lines) notes.push(`${plural(counts.lines, 'line connection is', 'line connections are')} not carried.`);
   if (counts.brokenConnections) notes.push(`${plural(counts.brokenConnections, 'connection is', 'connections are')} removed because ${counts.brokenConnections === 1 ? 'its' : 'their'} relationship or end nodes are dropped, missing or not shown as nodes.`);
-  if (counts.styled) notes.push(`Styles on ${plural(counts.styled, 'node or connection', 'nodes or connections')} are not carried; EnterArch draws with its notation theme.`);
+  if (counts.styled) notes.push(`Styles on ${plural(counts.styled, 'node or connection', 'nodes or connections')} are not carried; HEXarch draws with its notation theme.`);
   if (counts.nodeLabels) notes.push(`Label overrides on ${plural(counts.nodeLabels, 'node are', 'nodes are')} not carried; nodes show the element name.`);
-  if (v.viewpoint) notes.push(`Viewpoint “${v.viewpoint}” is not carried; EnterArch viewpoints come from its own catalogue.`);
+  if (v.viewpoint) notes.push(`Viewpoint “${v.viewpoint}” is not carried; HEXarch viewpoints come from its own catalogue.`);
   return {
     item: {
       id: v.identifier,
@@ -594,7 +594,7 @@ function text(losses: Losses, id: string, list: LangString[], max: number): stri
   if (list.length > 1) losses.add('other-languages', 'info', id, (n) => `${n_(n, 'item has', 'items have')} text in more than one language; only the English (or first) text is kept.`);
   const value = preferred(list);
   if (value.length > max) {
-    losses.add('text-truncated', 'warning', id, (n) => `${n_(n, 'text was', 'texts were')} longer than EnterArch allows and ${n === 1 ? 'was' : 'were'} shortened.`);
+    losses.add('text-truncated', 'warning', id, (n) => `${n_(n, 'text was', 'texts were')} longer than HEXarch allows and ${n === 1 ? 'was' : 'were'} shortened.`);
     return `${value.slice(0, max - 1)}…`;
   }
   return value;
@@ -659,7 +659,7 @@ export function applyMigration(
       domainContext = undefined;
     }
     const st = sourceType(e.type);
-    // Archi (and EnterArch's 3.2 export) write a specialization as the property whose definition is "specialization".
+    // Archi (and HEXarch's 3.2 export) write a specialization as the property whose definition is "specialization".
     const specProp = e.properties.find((p) => p.definitionRef === SPECIALIZATION_PROPERTY_ID);
     const specValue = specProp ? preferred(specProp.values).trim().slice(0, 200) : '';
     const specialization = item.mapping === 'removed' && st.known ? label32(st.from) : specValue || undefined;
@@ -749,7 +749,7 @@ export function applyMigration(
     if (r.modifier !== undefined && r.modifier !== '') {
       if (type === 'influence') {
         if (r.modifier.length > 20) {
-          losses.add('text-truncated', 'warning', id, (n) => `${n_(n, 'text was', 'texts were')} longer than EnterArch allows and ${n === 1 ? 'was' : 'were'} shortened.`);
+          losses.add('text-truncated', 'warning', id, (n) => `${n_(n, 'text was', 'texts were')} longer than HEXarch allows and ${n === 1 ? 'was' : 'were'} shortened.`);
         }
         rel.influenceStrength = r.modifier.slice(0, 20);
       } else losses.add('attribute-dropped', 'info', id, (n) => `Access type, direction or influence modifier was dropped from ${n_(n, 'relationship', 'relationships')} whose type changed.`);
@@ -803,14 +803,14 @@ export function applyMigration(
     if (ev.item.nestedFlattened) losses.add('nesting-flattened', 'info', viewId, (n) => `Nested nodes were moved to the top level at their absolute positions in ${n_(n, 'view', 'views')}.`);
     if (c.lines) losses.add('lines-dropped', 'info', viewId, (n) => `Line connections were not carried from ${n_(n, 'view', 'views')}.`);
     if (c.brokenConnections) losses.add('connections-dropped', 'warning', viewId, (n) => `Connections whose relationship or end nodes were dropped were removed from ${n_(n, 'view', 'views')}.`);
-    if (c.styled) losses.add('styles-not-carried', 'info', viewId, (n) => `Styles were not carried from ${n_(n, 'view', 'views')}; EnterArch draws with its notation theme.`);
+    if (c.styled) losses.add('styles-not-carried', 'info', viewId, (n) => `Styles were not carried from ${n_(n, 'view', 'views')}; HEXarch draws with its notation theme.`);
     if (c.nodeLabels) losses.add('node-labels-not-carried', 'info', viewId, (n) => `Label overrides on nodes were not carried from ${n_(n, 'view', 'views')}.`);
     if (v.viewpoint) losses.add('viewpoint-not-carried', 'info', viewId, (n) => `Viewpoints of ${n_(n, 'view were', 'views were')} not carried.`);
     if (v.properties.length) losses.add('view-properties-not-carried', 'info', viewId, (n) => `Properties of ${n_(n, 'view were', 'views were')} not carried.`);
   }
 
   // ── Model-level losses ──
-  if (model.organizations.length) losses.add('organizations-not-carried', 'info', null, () => 'Organizations (folders) were not carried; EnterArch organizes the model by domain.');
+  if (model.organizations.length) losses.add('organizations-not-carried', 'info', null, () => 'Organizations (folders) were not carried; HEXarch organizes the model by domain.');
   if (model.properties.length) losses.add('model-properties-not-carried', 'info', null, () => `${n_(model.properties.length, 'model property was', 'model properties were')} not carried.`);
   if (model.propertyDefinitions.some((d) => d.type !== 'string')) {
     losses.add('property-types-not-carried', 'info', null, () => 'Property data types (number, date, boolean…) were not carried; values are kept as text.');
@@ -863,7 +863,7 @@ function properties(losses: Losses, model: ExchangeModel, ownerId: string, list:
     let key = (def ? preferred(def.names) : '').trim() || p.definitionRef || 'property';
     if (def && def.names.length > 1) losses.add('other-languages', 'info', ownerId, (n) => `${n_(n, 'item has', 'items have')} text in more than one language; only the English (or first) text is kept.`);
     if (key.length > 200) {
-      losses.add('text-truncated', 'warning', ownerId, (n) => `${n_(n, 'text was', 'texts were')} longer than EnterArch allows and ${n === 1 ? 'was' : 'were'} shortened.`);
+      losses.add('text-truncated', 'warning', ownerId, (n) => `${n_(n, 'text was', 'texts were')} longer than HEXarch allows and ${n === 1 ? 'was' : 'were'} shortened.`);
       key = `${key.slice(0, 199)}…`;
     }
     const value = text(losses, ownerId, p.values, 10_000);

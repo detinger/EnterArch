@@ -1,4 +1,4 @@
-import type { RunRecord } from '@enterarch/simulation';
+import type { RunRecord } from '@hexarch/simulation';
 import { formatNumber } from '../../lib/util.ts';
 
 /** One-line key figure for run lists and status lines. */

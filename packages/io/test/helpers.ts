@@ -12,7 +12,7 @@ export const FIXTURES = join(ROOT, 'tests', 'fixtures', 'exchange');
 export const XSD_DIR = join(ROOT, 'conformance', 'cache', 'xsd', '3.1');
 export const CATALOG = join(XSD_DIR, 'catalog.xml');
 export const ENTRY_XSD = join(XSD_DIR, 'archimate3_Diagram.xsd');
-export const EXT_XSD = join(FIXTURES, 'ext', 'enterarch-test-extension.xsd');
+export const EXT_XSD = join(FIXTURES, 'ext', 'hexarch-test-extension.xsd');
 
 /** Schema-valid fixtures that must round-trip. */
 export const VALID_FIXTURES = ['ferry-cooperative.xml', 'unicode-long-names.xml', 'extensions.xml'] as const;
@@ -67,7 +67,7 @@ export const XSD_SKIP_REASON: string | null = cacheProblem() ?? (xmllintAvailabl
 
 let workDir: string | null = null;
 function scratch(): string {
-  workDir ??= mkdtempSync(join(tmpdir(), 'enterarch-io-xsd-'));
+  workDir ??= mkdtempSync(join(tmpdir(), 'hexarch-io-xsd-'));
   return workDir;
 }
 
@@ -78,7 +78,7 @@ function extensionWrapper(): string {
     const url = (p: string) => `file://${p.split('\\').join('/')}`;
     writeFileSync(
       path,
-      `<?xml version="1.0" encoding="UTF-8"?>\n<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">\n  <xs:import namespace="http://www.opengroup.org/xsd/archimate/3.0/" schemaLocation="${url(ENTRY_XSD)}"/>\n  <xs:import namespace="urn:x-enterarch:test-extension" schemaLocation="${url(EXT_XSD)}"/>\n</xs:schema>\n`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">\n  <xs:import namespace="http://www.opengroup.org/xsd/archimate/3.0/" schemaLocation="${url(ENTRY_XSD)}"/>\n  <xs:import namespace="urn:x-hexarch:test-extension" schemaLocation="${url(EXT_XSD)}"/>\n</xs:schema>\n`,
     );
   }
   return path;

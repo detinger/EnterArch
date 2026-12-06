@@ -6,7 +6,7 @@ import {
   type Project,
   type Relationship,
   type RelationshipTypeId,
-} from '@enterarch/archimate-core';
+} from '@hexarch/archimate-core';
 import { RULES_PACKAGE, checkRelationship, explainExclusion } from './engine.ts';
 
 /**

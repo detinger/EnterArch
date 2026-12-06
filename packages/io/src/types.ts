@@ -1,5 +1,5 @@
-import type { DomainId, Project, RelationshipTypeId } from '@enterarch/archimate-core';
-import type { Diagnostic } from '@enterarch/archimate-rules';
+import type { DomainId, Project, RelationshipTypeId } from '@hexarch/archimate-core';
+import type { Diagnostic } from '@hexarch/archimate-rules';
 
 /**
  * Interchange contracts (PLAN.md 2.2, 4.2). The exchange adapter is pinned to the Open Group
@@ -83,7 +83,7 @@ export interface ExchangeNode {
   w: number;
   h: number;
   labels: LangString[];
-  /** Style kept as inert serialized XML for round trip; EnterArch draws with its notation theme. */
+  /** Style kept as inert serialized XML for round trip; HEXarch draws with its notation theme. */
   styleXml?: string;
   nodes: ExchangeNode[];
 }

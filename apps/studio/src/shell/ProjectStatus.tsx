@@ -1,4 +1,4 @@
-import { getEdition, type Project } from '@enterarch/archimate-core';
+import { getEdition, type Project } from '@hexarch/archimate-core';
 import { useStudio } from '../state/store.ts';
 
 const SAVE_LABELS: Record<string, { full: string; short: string }> = {
