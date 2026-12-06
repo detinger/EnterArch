@@ -366,20 +366,47 @@ const VIEWS: ViewDef[] = [
       'as-acc-api', 'as-acc-legacy', 'as-ledger', 'as-instant',
       'nd-mainframe', 'nd-cloud', 'ts-mf', 'ts-containers', 'ss-mfos',
     ],
-    hide: ['r-v-ts-containers-ac-fraud'],
-    layout: { kind: 'domain-bands', maxPerRow: 8 },
+    // Which application realizes which capability is the capability map's subject; what runs on the containers, the usage views'.
+    hide: [
+      'r-v-ts-containers-ac-fraud', 'r-r-ac-mainframe-cap-accounts', 'r-r-ac-ledger-cap-accounts', 'r-r-ac-payengine-cap-payments',
+      'r-r-ac-hub-cap-payments', 'r-r-ac-fraud-cap-fincrime', 'r-r-ac-sanctions-cap-fincrime',
+    ],
+    // Strategy, business, application and technology from top to bottom; the Account API in the middle of the application layer.
+    columns: true,
+    rows: [
+      ['', '', '', 'go-realtime', 'go-cost'],
+      ['', '', '', 'coa-modernise'],
+      ['', '', 'cap-accounts', 'cap-payments', 'cap-fincrime'],
+      ['ba-customer', '', '', 'ro-holder'],
+      ['', 'bs-current', 'bp-manage', '', 'bp-pay', 'bs-instant'],
+      ['ac-mobile', '', 'as-acc-api', 'ac-payengine', 'as-instant'],
+      ['ac-hub', 'as-acc-legacy', 'ac-apigw', 'as-ledger', 'ac-fraud', 'ac-sanctions'],
+      ['', 'ac-mainframe', '', 'ac-ledger'],
+      ['', 'ts-mf', '', 'ts-containers'],
+      ['nd-mainframe', 'ss-mfos', '', 'nd-cloud'],
+    ],
   },
   {
     key: 'motivation',
     name: 'Why modernise',
     viewpoint: 'Motivation',
-    doc: 'The stakeholders, the drivers and assessments behind the programme, and the requirements the new architecture must meet.',
+    doc: 'The stakeholders, the drivers and assessments behind the programme, the goals and outcomes they lead to, and the principles and requirements the new architecture must meet, with what realizes each requirement.',
     show: [
       'sh-board', 'sh-cio', 'sh-supervisor', 'sh-customers', 'dr-instant', 'dr-skills', 'dr-cost', 'dr-open', 'as-batch', 'as-retire', 'as-cost',
       'go-realtime', 'go-cost', 'go-compliant', 'oc-instant', 'oc-cost', 'pri-strangler', 'pri-api',
       'rq-10s', 'rq-247', 'rq-sanctions', 'rq-audit', 'rq-dualrun', 'ac-payengine', 'nd-cloud', 'ac-sanctions', 'ac-ledger', 'wp-dualrun',
     ],
-    layout: { kind: 'domain-bands', maxPerRow: 11 },
+    // Stakeholders, drivers, assessments, goals, outcomes and principles, requirements, and what realizes them, from top to bottom.
+    columns: true,
+    rows: [
+      ['', 'sh-customers', '', 'sh-supervisor', '', 'sh-board', 'sh-cio'],
+      ['', 'dr-open', '', 'dr-instant', '', 'dr-cost', 'dr-skills'],
+      ['', 'as-batch', '', '', '', 'as-cost', 'as-retire'],
+      ['', 'go-realtime', '', 'go-compliant', '', 'go-cost', ''],
+      ['pri-api', 'oc-instant', '', '', '', 'oc-cost', 'pri-strangler'],
+      ['rq-247', 'rq-10s', '', 'rq-sanctions', 'rq-audit', '', 'rq-dualrun'],
+      ['nd-cloud', 'ac-payengine', '', 'ac-sanctions', 'ac-ledger', '', 'wp-dualrun'],
+    ],
   },
   {
     key: 'capabilities',
@@ -390,101 +417,283 @@ const VIEWS: ViewDef[] = [
       'coa-modernise', 'go-realtime', 'go-cost', 'cap-accounts', 'cap-payments', 'cap-lending', 'cap-onboarding', 'cap-fincrime', 'cap-reporting', 'res-ledger',
       'ac-mainframe', 'ac-ledger', 'ac-payengine', 'ac-hub', 'ac-loans', 'ac-mobile', 'ac-fraud', 'ac-sanctions', 'ac-dwh', 'do-ledger',
     ],
-    layout: { kind: 'domain-bands', maxPerRow: 9 },
+    // How the capabilities serve each other is in the overview; the core ledger's data, in “Two ledgers during the migration”.
+    hide: ['r-v-cap-accounts-cap-payments', 'r-v-cap-fincrime-cap-payments', 'r-a-ac-ledger-do-ledger'],
+    // Goals and the course of action on top; each capability straight above an application that realizes it, the second one beside.
+    columns: true,
+    rows: [
+      ['', '', 'go-realtime', 'go-cost'],
+      ['do-ledger', 'res-ledger', 'coa-modernise'],
+      ['', 'cap-accounts', 'cap-payments', '', 'cap-fincrime', '', 'cap-lending', 'cap-onboarding', 'cap-reporting'],
+      ['ac-mainframe', 'ac-ledger', 'ac-hub', 'ac-payengine', 'ac-fraud', 'ac-sanctions', 'ac-loans', 'ac-mobile', 'ac-dwh'],
+    ],
   },
   {
     key: 'instant',
     name: 'Instant payment flow',
     viewpoint: 'Process',
-    doc: 'From payment order to credit in under 10 seconds: validation, sanctions and fraud screening in parallel (AND junctions), a three-way decision, manual review for flagged payments, and OR junctions where the paths meet again.',
+    doc: 'From payment order to credit in under 10 seconds: validation, sanctions and fraud screening in parallel (AND junctions), a three-way decision (release, review or reject), manual review for flagged payments, and OR junctions where the paths meet again.',
     show: [
       'ae-order', 'ap-validate', 'j-screen', 'ap-sanctions', 'ap-fraud', 'j-screened', 'ap-decide', 'bp-review', 'j-release', 'j-refuse',
       'ap-settle', 'ap-notify', 'ae-credited', 'ap-reject', 'ae-rejected', 'ro-investigator', 'ba-fincrime',
-      'as-screening', 'as-scoring', 'as-acc-api', 'do-pacs', 'do-lists', 'bo-case', 'bo-payment',
+      'as-screening', 'as-scoring', 'as-acc-api',
     ],
-    layout: { kind: 'layered', orientation: 'horizontal', maxPerRow: 6 },
+    // The flow runs left to right; the decision releases a payment upwards, rejects it downwards, or hands it to review in the middle.
+    columns: true,
+    rows: [
+      ['', '', '', 'as-screening', '', '', '', 'as-acc-api'],
+      ['', '', '', 'ap-sanctions', '', '', 'j-release', 'ap-settle', 'ap-notify', 'ae-credited'],
+      ['ae-order', 'ap-validate', 'j-screen', '', 'j-screened', 'ap-decide', 'bp-review', 'ro-investigator', 'ba-fincrime'],
+      ['', '', '', 'ap-fraud', '', '', 'j-refuse', 'ap-reject', 'ae-rejected'],
+      ['', '', '', 'as-scoring'],
+    ],
   },
   {
     key: 'payments-app',
     name: 'Who runs the payment steps',
     viewpoint: 'Application process',
-    doc: 'Which component performs each step of the instant payment process, and how the process realizes the service customers use.',
-    show: [
-      'ac-payengine', 'ac-sanctions', 'ac-fraud', 'ap-instant', 'ae-order', 'ap-validate', 'ap-sanctions', 'ap-fraud', 'ap-decide', 'ap-settle', 'ap-notify', 'ap-reject',
-      'as-instant', 'bp-pay', 'ro-holder', 'ba-customer', 'bs-instant', 'pd-everyday', 'bs-current', 'bp-manage', 'bo-payment', 'bo-account',
+    doc: 'Which component or team performs each step of the instant payment process, and the records the steps read and write.',
+    show: ['do-pacs', 'do-lists', 'bo-payment', 'bo-case'],
+    nest: [
+      { parent: 'ac-payengine', children: ['ae-order', 'ap-validate', 'ap-decide', 'ap-settle', 'ap-notify', 'ap-reject'], columns: 6 },
+      { parent: 'ac-sanctions', children: ['ap-sanctions'] },
+      { parent: 'ac-fraud', children: ['ap-fraud'] },
+      { parent: 'ba-fincrime', children: ['ro-investigator'] },
+      { parent: 'ro-investigator', children: ['bp-review'] },
     ],
-    hide: ['r-t-ap-validate-j-screen', 'r-t-ap-settle-ap-notify'],
-    layout: { kind: 'layered', maxPerRow: 9 },
+    // The order of the steps is the flow view's subject.
+    hide: ['r-t-ae-order-ap-validate', 'r-t-ap-settle-ap-notify', 'r-t-ap-decide-bp-review'],
+    // The screening components on top, the engine with the financial crime team beside it, the records below the steps that use them.
+    valign: 'top',
+    rows: [['do-lists'], ['ac-sanctions', 'ac-fraud'], ['ac-payengine', 'ba-fincrime'], ['do-pacs', 'bo-payment', 'bo-case']],
+    align: {
+      'ac-sanctions': 'ap-validate', 'ac-fraud': ['ap-validate', 256], 'do-lists': ['ap-sanctions', -192],
+      'do-pacs': 'ap-settle', 'bo-payment': 'bp-review', 'bo-case': ['bp-review', 192],
+    },
+  },
+  {
+    key: 'instant-service',
+    name: 'Instant payments for customers',
+    viewpoint: 'Service realization',
+    doc: 'The everyday banking package bundles a current account and instant payments. The account holder’s processes realize them; sending a payment is served by instant payment processing, realized by the process whose steps the payments engine runs.',
+    show: ['ba-customer', 'ro-holder', 'bp-manage', 'bp-pay', 'bo-account', 'bo-payment', 'as-instant', 'ac-payengine'],
+    nest: [
+      { parent: 'pd-everyday', children: ['bs-current', '', 'bs-instant'] },
+      { parent: 'ap-instant', children: ['ap-validate', 'ap-sanctions', 'ap-fraud', 'ap-decide', 'ap-settle', 'ap-notify', 'ap-reject', ''], columns: 4 },
+    ],
+    // Who runs each step is in “Who runs the payment steps”; their order, in the flow.
+    hide: [
+      'r-t-ap-settle-ap-notify', 'r-i-ac-payengine-ap-validate', 'r-i-ac-payengine-ap-decide', 'r-i-ac-payengine-ap-settle',
+      'r-i-ac-payengine-ap-notify', 'r-i-ac-payengine-ap-reject',
+    ],
+    rows: [
+      ['pd-everyday'],
+      ['bo-account', 'bp-manage', 'ro-holder', 'bp-pay', 'bo-payment'],
+      ['ba-customer', 'as-instant'],
+      ['ac-payengine', 'ap-instant'],
+    ],
+    align: { 'bp-manage': 'bs-current', 'bp-pay': 'bs-instant', 'ro-holder': ['bs-current', 160], 'ba-customer': ['bs-current', 160], 'as-instant': 'bs-instant', 'ap-instant': 'as-instant' },
   },
   {
     key: 'landscape',
     name: 'Application landscape: legacy and new',
     viewpoint: 'Application cooperation',
-    doc: 'Legacy systems (specialization “Legacy”) and new ones side by side, the services between them, and the Account API that hides which ledger owns an account.',
+    doc: 'Legacy systems (specialization “Legacy”) and new ones side by side: the mainframe core and its channels on the left, the API gateway, the core ledger and the event stream on the right, the services between them, and the Account API that hides which ledger owns an account.',
     show: [
       'ac-mainframe', 'ac-batch', 'ac-hub', 'ac-teller', 'ac-ibank', 'ac-dwh', 'ac-loans', 'ac-apigw', 'ac-cdc', 'ac-mobile', 'ac-payengine', 'ac-fraud', 'ac-sanctions', 'ac-ledger',
       'as-acc-legacy', 'as-acc-api', 'as-ledger', 'as-batchpay', 'as-screening', 'as-scoring', 'as-events', 'as-loans', 'as-reports',
       'ba-customer', 'ba-branch', 'bp-loan', 'bs-loans', 'bo-loan',
     ],
-    layout: { kind: 'layered', maxPerRow: 10 },
+    // Branch staff and customers on top, the channels they use below them, the mainframe's account service feeding
+    // them; along the bottom the overnight batch and the event stream that feed the data warehouse.
+    columns: true,
+    rows: [
+      ['', 'bo-loan'],
+      ['ba-branch', 'bp-loan', 'bs-loans', '', '', '', '', 'ac-sanctions', 'as-screening'],
+      ['', 'as-loans', 'ba-customer', '', '', 'ac-mobile'],
+      ['', 'ac-loans', 'ac-ibank', 'as-batchpay', 'ac-hub', 'as-acc-api', 'ac-payengine'],
+      ['ac-teller', '', 'as-acc-legacy', '', '', 'ac-apigw', 'as-ledger', 'ac-ledger'],
+      ['', '', 'ac-mainframe', '', 'ac-batch', '', 'ac-dwh', 'as-events', 'ac-cdc'],
+      ['', '', '', '', '', '', 'as-reports', 'ac-fraud', 'as-scoring'],
+    ],
   },
   {
     key: 'data',
     name: 'Two ledgers during the migration',
     viewpoint: 'Information structure',
-    doc: 'Both ledgers realize the same business object while they dual-run; change data capture keeps the new one in step.',
+    doc: 'Both ledgers realize the same business object while they dual-run; change data capture keeps the new one in step through the account event stream.',
     show: ['bo-account', 'bo-payment', 'do-ledger-old', 'do-ledger', 'do-events', 'do-pacs', 'ac-mainframe', 'ac-cdc', 'ac-ledger', 'res-ledger', 'ap-settle', 'ap-validate'],
-    layout: { kind: 'layered', maxPerRow: 6 },
+    // Business objects on top, the data objects that realize them, and the applications and steps that read and write them.
+    columns: true,
+    rows: [
+      ['', 'bo-account', '', '', 'bo-payment'],
+      ['do-ledger-old', 'do-events', 'do-ledger', 'res-ledger', 'do-pacs'],
+      ['ac-mainframe', 'ac-cdc', 'ac-ledger', '', 'ap-validate', 'ap-settle'],
+    ],
   },
   {
     key: 'infrastructure',
     name: 'Data centres and platforms',
     viewpoint: 'Technology',
-    doc: 'Two data centres host both the mainframe and the private cloud; the clearing network and the security modules serve the payments engine.',
-    show: [
-      'fa-dc1', 'fa-dc2', 'tn-dci', 'tn-clearing', 'nd-mainframe', 'nd-cloud', 'dv-hsm', 'ss-mfos', 'ss-mfdb', 'ss-stream', 'ss-sqldb',
-      'ts-mf', 'ts-mfdb', 'ts-containers', 'ts-stream', 'ts-sqldb', 'ts-keys', 'ts-clearing', 'ar-cobol', 'ar-ledger', 'ar-payengine',
-      'ac-mainframe', 'ac-batch', 'ac-hub', 'ac-cdc', 'ac-ledger', 'ac-payengine', 'ac-apigw', 'ac-fraud', 'ac-dwh',
+    doc: 'Two data centres both host the mainframe, the private cloud and the hardware security modules; the interconnect joins the mainframe and the private cloud. What each platform consists of is in “Inside the platforms”.',
+    show: ['fa-dc1', 'fa-dc2', 'tn-dci', 'nd-mainframe', 'nd-cloud', 'dv-hsm'],
+    // The platforms in a column with the interconnect between mainframe and cloud, one data centre on each side.
+    columns: true,
+    rows: [
+      ['', '', '', 'nd-mainframe'],
+      ['', '', '', 'tn-dci'],
+      ['fa-dc1', '', '', 'nd-cloud', '', '', 'fa-dc2'],
+      ['', '', '', 'dv-hsm'],
     ],
-    layout: { kind: 'layered', maxPerRow: 11 },
+  },
+  {
+    key: 'platforms',
+    name: 'Inside the platforms',
+    viewpoint: 'Technology',
+    doc: 'What each platform consists of: its system software, the technology services they offer and the artifacts deployed on it, with the applications those artifacts realize below them.',
+    show: ['ac-mainframe', 'ac-ledger', 'ac-payengine'],
+    nest: [
+      { parent: 'nd-mainframe', children: ['ss-mfos', 'ss-mfdb', 'ar-cobol'], columns: 2 },
+      { parent: 'ss-mfos', children: ['ts-mf'] },
+      { parent: 'ss-mfdb', children: ['ts-mfdb'] },
+      { parent: 'nd-cloud', children: ['ss-stream', 'ss-sqldb', 'ts-containers', 'ar-ledger', 'ar-payengine'] },
+      { parent: 'ss-stream', children: ['ts-stream'] },
+      { parent: 'ss-sqldb', children: ['ts-sqldb'] },
+      { parent: 'dv-hsm', children: ['ts-keys'] },
+    ],
+    // The artifacts' realizations only: which services the applications use is in the two usage views.
+    only: ['realization'],
+    // Each application straight below the artifact that realizes it.
+    rows: [['nd-mainframe', 'nd-cloud', 'dv-hsm'], ['ac-mainframe', 'ac-ledger', 'ac-payengine']],
+    align: { 'ac-mainframe': 'ar-cobol', 'ac-ledger': 'ar-ledger', 'ac-payengine': 'ar-payengine' },
+  },
+  {
+    key: 'platform-usage',
+    name: 'What the applications run on: mainframe and containers',
+    viewpoint: 'Technology usage',
+    doc: 'The mainframe’s transaction processing serves the core banking system, the batch scheduler and the payments hub; its data access serves the core banking system and change data capture. The container platform runs change data capture, the data warehouse, fraud detection and the core ledger.',
+    show: ['ts-mf', 'ts-mfdb', 'ts-containers', 'ac-mainframe', 'ac-batch', 'ac-hub', 'ac-cdc', 'ac-dwh', 'ac-fraud', 'ac-ledger'],
+    // The flows between the applications are in the landscape.
+    hide: ['r-f-ac-mainframe-ac-batch', 'r-f-ac-batch-ac-dwh'],
+    // Each service between or beside the applications it serves, so every line is straight.
+    columns: true,
+    rows: [
+      ['', 'ac-batch', '', '', '', 'ac-dwh'],
+      ['ac-hub', 'ts-mf', 'ac-mainframe', 'ts-mfdb', 'ac-cdc', 'ts-containers', 'ac-ledger'],
+      ['', '', '', '', '', 'ac-fraud'],
+    ],
+  },
+  {
+    key: 'cloud-services',
+    name: 'What the applications run on: streaming, data, keys and clearing',
+    viewpoint: 'Technology usage',
+    doc: 'Event streaming feeds change data capture, the data warehouse, fraud detection and the core ledger. The SQL database serves the core ledger and the payments engine; key management and the container platform serve the payments engine and the API gateway, and the clearing network’s settlement service the payments engine.',
+    show: ['ts-stream', 'ts-sqldb', 'ts-keys', 'ts-clearing', 'tn-clearing', 'ts-containers', 'ac-cdc', 'ac-dwh', 'ac-fraud', 'ac-ledger', 'ac-payengine', 'ac-apigw'],
+    // The container platform's other four applications are in the mainframe and containers view.
+    hide: ['r-v-ts-containers-ac-cdc', 'r-v-ts-containers-ac-dwh', 'r-v-ts-containers-ac-fraud', 'r-v-ts-containers-ac-ledger'],
+    // Event streaming in the middle of the four applications it feeds; the shared services between the applications they serve.
+    columns: true,
+    rows: [
+      ['', 'ac-cdc', '', '', '', 'ts-containers'],
+      ['ac-dwh', 'ts-stream', 'ac-ledger', 'ts-sqldb', 'ac-payengine', 'ts-keys', 'ac-apigw'],
+      ['', 'ac-fraud', '', '', 'ts-clearing', 'tn-clearing'],
+    ],
   },
   {
     key: 'roadmap',
     name: 'Modernisation roadmap',
     viewpoint: 'Implementation and migration',
-    doc: 'Work packages in finish-to-start order, the deliverables they produce and the plateaus those deliverables complete.',
+    doc: 'The four plateaus on top and, below them in finish-to-start order, the platform, API, event and core ledger work, in columns by the month it can start: 0, 4, 7 to 8, 18, 22, 24 and 29. The work for the instant payments go-live is in “Roadmap to instant payments”.',
     show: [
-      'ba-pmo', 'wp-platform', 'wp-apigw', 'wp-cdc', 'wp-mobile', 'wp-payengine', 'wp-screening', 'wp-fraud', 'wp-network', 'wp-training', 'wp-golive',
-      'wp-ledger', 'wp-dualrun', 'wp-wave1', 'wp-wave2', 'wp-dwh', 'wp-decom',
-      'dl-platform', 'dl-apigw', 'dl-cdc', 'dl-mobile', 'dl-payengine', 'dl-instant', 'dl-ledger', 'dl-migrated', 'dl-reporting', 'dl-decom',
-      'pl-base', 'pl-t1', 'pl-t2', 'pl-target', 'rq-dualrun',
+      'pl-base', 'pl-t1', 'pl-t2', 'pl-target',
+      'wp-platform', 'wp-apigw', 'wp-mobile', 'wp-cdc', 'wp-dwh', 'wp-ledger', 'wp-dualrun', 'wp-wave1', 'wp-wave2', 'wp-decom',
     ],
-    layout: { kind: 'layered', orientation: 'horizontal', maxPerRow: 8 },
+    columns: true,
+    rows: [
+      ['pl-base', '', '', 'pl-t1', 'pl-t2', '', '', 'pl-target'],
+      ['', 'wp-apigw', 'wp-mobile'],
+      ['wp-platform', '', 'wp-ledger', '', 'wp-dualrun', 'wp-wave1', 'wp-wave2', 'wp-decom'],
+      ['', 'wp-cdc', 'wp-dwh'],
+    ],
+  },
+  {
+    key: 'roadmap-instant',
+    name: 'Roadmap to instant payments',
+    viewpoint: 'Implementation and migration',
+    doc: 'Everything that must finish before the instant payments go-live, which the regulator pins to month 12, drawn around it: the payments engine, sanctions screening and fraud detection, which wait for the private cloud platform, joining the clearing network from month 3 and training from month 8. The roadmap scenarios give the dates.',
+    show: ['wp-platform', 'wp-payengine', 'wp-screening', 'wp-fraud', 'wp-network', 'wp-training', 'wp-golive'],
+    columns: true,
+    rows: [
+      ['', '', 'wp-payengine', 'wp-training'],
+      ['wp-platform', 'wp-screening', 'wp-golive', 'wp-network'],
+      ['', '', 'wp-fraud'],
+    ],
+  },
+  {
+    key: 'deliverables',
+    name: 'What the work packages deliver',
+    viewpoint: 'Implementation and migration',
+    doc: 'Each work package with the deliverable it produces below it and, below that, what the deliverable realizes: an application, the private cloud or a plateau. The programme office runs the five work packages in its box; the other five are beside it and below.',
+    show: [
+      'wp-apigw', 'wp-cdc', 'wp-mobile', 'wp-golive', 'wp-dwh',
+      'dl-platform', 'dl-apigw', 'dl-cdc', 'dl-mobile', 'dl-payengine', 'dl-instant', 'dl-ledger', 'dl-migrated', 'dl-reporting', 'dl-decom',
+      'nd-cloud', 'ac-apigw', 'ac-cdc', 'ac-mobile', 'ac-payengine', 'ac-ledger', 'pl-t1', 'pl-t2', 'pl-target',
+    ],
+    nest: [{ parent: 'ba-pmo', children: ['wp-platform', 'wp-payengine', 'wp-ledger', 'wp-wave2', 'wp-decom'], columns: 5 }],
+    // The order of the work is the roadmaps' subject.
+    only: ['realization', 'assignment'],
+    // Each column reads top to bottom: work package, deliverable, what it realizes.
+    rows: [
+      ['ba-pmo', 'wp-dwh'],
+      ['dl-platform', 'dl-payengine', 'dl-ledger', 'dl-migrated', 'dl-decom', 'dl-reporting'],
+      ['nd-cloud', 'ac-payengine', 'ac-ledger', 'pl-target'],
+      [''],
+      ['wp-apigw', 'wp-cdc', 'wp-mobile', 'wp-golive'],
+      ['dl-apigw', 'dl-cdc', 'dl-mobile', 'dl-instant'],
+      ['ac-apigw', 'pl-t1', 'ac-cdc', 'ac-mobile', 'pl-t2'],
+    ],
+    align: {
+      'dl-platform': 'wp-platform', 'dl-payengine': 'wp-payengine', 'dl-ledger': 'wp-ledger', 'dl-migrated': 'wp-wave2', 'dl-decom': 'wp-decom', 'dl-reporting': 'wp-dwh',
+      'nd-cloud': 'dl-platform', 'ac-payengine': 'dl-payengine', 'ac-ledger': 'dl-ledger', 'pl-target': 'dl-decom',
+      'wp-apigw': 'wp-platform', 'wp-cdc': 'wp-ledger', 'wp-mobile': 'wp-wave2', 'wp-golive': 'wp-decom',
+      'dl-apigw': 'wp-apigw', 'dl-cdc': 'wp-cdc', 'dl-mobile': 'wp-mobile', 'dl-instant': 'wp-golive',
+      'ac-apigw': 'dl-apigw', 'pl-t1': 'dl-payengine', 'ac-cdc': 'dl-cdc', 'ac-mobile': 'dl-mobile', 'pl-t2': 'dl-instant',
+    },
   },
   {
     key: 'states-early',
     name: 'Architecture states: baseline and transition 1',
     viewpoint: 'Migration',
-    doc: 'What the baseline and the first transition aggregate, and the deliverables that add the API gateway, change data capture, the mobile app and the private cloud. Compare plateaus in Explorer → Architecture states to see what is added and removed at each step.',
-    show: [
-      'pl-base', 'pl-t1', 'ac-mainframe', 'ac-batch', 'ac-hub', 'ac-teller', 'ac-ibank', 'ac-dwh', 'ac-loans', 'nd-mainframe',
-      'ac-apigw', 'ac-cdc', 'ac-mobile', 'nd-cloud', 'dl-apigw', 'dl-cdc', 'dl-mobile', 'dl-platform',
+    doc: 'What the baseline and the first transition aggregate, and the deliverables that add the private cloud, the mobile app, the API gateway and change data capture. Compare plateaus in Explorer → Architecture states to see what is added and removed at each step.',
+    show: ['dl-platform', 'dl-mobile', 'dl-apigw', 'dl-cdc'],
+    // Each plateau holds what it aggregates; what the baseline keeps sits in the same places in both, what is new in the bottom row.
+    nest: [
+      { parent: 'pl-base', children: ['ac-mainframe', 'ac-batch', 'ac-hub', 'ac-teller', 'ac-ibank', 'ac-dwh', 'ac-loans', 'nd-mainframe'], columns: 4 },
+      { parent: 'pl-t1', children: ['ac-mainframe', 'ac-batch', 'ac-hub', 'ac-teller', 'ac-ibank', 'ac-dwh', 'ac-loans', 'nd-mainframe', 'nd-cloud', 'ac-mobile', 'ac-apigw', 'ac-cdc'], columns: 4 },
     ],
     only: ['aggregation', 'realization', 'triggering'],
-    layout: { kind: 'layered', maxPerRow: 12 },
+    // That the API and the events complete the transition is in “What the work packages deliver”.
+    hide: ['r-r-dl-apigw-pl-t1', 'r-r-dl-cdc-pl-t1'],
+    rows: [['pl-base', 'pl-t1'], ['dl-platform', 'dl-mobile', 'dl-apigw', 'dl-cdc']],
+    align: { 'dl-platform': 'nd-cloud', 'dl-mobile': 'ac-mobile', 'dl-apigw': 'ac-apigw', 'dl-cdc': 'ac-cdc' },
   },
   {
     key: 'states-late',
     name: 'Architecture states: transition 2 and target',
     viewpoint: 'Migration',
-    doc: 'What the second transition and the target aggregate: the payments engine and screening arrive, then the core ledger replaces the mainframe, the payments hub and the batch scheduler.',
-    show: [
-      'pl-t2', 'pl-target', 'ac-mainframe', 'ac-batch', 'ac-teller', 'ac-dwh', 'ac-loans', 'ac-apigw', 'ac-cdc', 'ac-mobile',
-      'ac-payengine', 'ac-fraud', 'ac-sanctions', 'ac-ledger', 'nd-mainframe', 'nd-cloud',
-      'dl-instant', 'dl-payengine', 'dl-ledger', 'dl-migrated', 'dl-reporting', 'dl-decom',
+    doc: 'What the second transition and the target aggregate: the payments engine, fraud detection and sanctions screening have arrived, and in the target the core ledger replaces the mainframe, change data capture and the batch scheduler.',
+    show: [],
+    // What both plateaus hold sits in the same places in both; the core ledger takes the mainframe’s place.
+    nest: [
+      {
+        parent: 'pl-t2',
+        children: ['ac-teller', 'ac-dwh', 'ac-loans', 'ac-apigw', 'ac-mobile', 'ac-payengine', 'ac-fraud', 'ac-sanctions', 'ac-mainframe', 'ac-cdc', 'ac-batch', '', 'nd-cloud', 'nd-mainframe'],
+        columns: 4,
+      },
+      { parent: 'pl-target', children: ['ac-teller', 'ac-dwh', 'ac-loans', 'ac-apigw', 'ac-mobile', 'ac-payengine', 'ac-fraud', 'ac-sanctions', 'ac-ledger', '', '', '', 'nd-cloud', ''], columns: 4 },
     ],
-    only: ['aggregation', 'realization', 'triggering'],
-    layout: { kind: 'layered', maxPerRow: 14 },
+    only: ['aggregation', 'triggering'],
+    rows: [['pl-t2', 'pl-target']],
   },
 ];
 

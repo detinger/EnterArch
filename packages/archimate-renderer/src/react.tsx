@@ -133,7 +133,7 @@ export function ViewDiagram(props: ViewDiagramProps) {
         {ov && (
           <rect x={nd.box.x - 5} y={nd.box.y - 5} width={nd.box.w + 10} height={nd.box.h + 10} rx={6} fill="none" style={{ stroke: ov.color }} strokeWidth={3} strokeDasharray={ov.dashed ? '5 3' : undefined} className="am-overlay" />
         )}
-        {toReact(elementPrimitive({ typeId: nd.typeId, label: nd.label, x: nd.box.x, y: nd.box.y, w: nd.box.w, h: nd.box.h, theme, variant: nd.variant, domainContext: nd.domainContext, junctionType: nd.junctionType }))}
+        {toReact(elementPrimitive({ typeId: nd.typeId, label: nd.label, x: nd.box.x, y: nd.box.y, w: nd.box.w, h: nd.box.h, theme, variant: nd.variant, domainContext: nd.domainContext, junctionType: nd.junctionType, nested: nd.nested }))}
         {sel && (
           <rect x={nd.box.x - 3} y={nd.box.y - 3} width={nd.box.w + 6} height={nd.box.h + 6} rx={4} fill="none" style={{ stroke: "var(--canvas-selection, #1f5f8b)" }} strokeWidth={2} strokeDasharray="4 2" className="am-selection" />
         )}

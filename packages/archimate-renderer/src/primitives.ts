@@ -11,7 +11,7 @@ import {
   type SvgNode,
 } from '@hexarch/archimate-notation';
 import { along, polylineMidpoint, type Pt } from './geometry.ts';
-import { LABEL_FONT_FAMILY, LABEL_FONT_SIZE, LABEL_LINE_HEIGHT, textWidth, wrapText } from './text.ts';
+import { LABEL_FONT_FAMILY, LABEL_FONT_SIZE, LABEL_LINE_HEIGHT, textWidth, WRAP_SAFETY, wrapText } from './text.ts';
 
 /**
  * Pure primitive builders. Inputs are local coordinates; outputs are SvgNode trees.
@@ -98,6 +98,22 @@ function labelLines(label: string, x: number, y: number, w: number, hh: number, 
   );
 }
 
+/**
+ * True when `label` shows in full in an element of type `typeId` drawn as a plain (not container)
+ * box of w × h: no ellipsis and no word broken with a hyphen. Same geometry as elementPrimitive.
+ */
+export function labelFits(typeId: string, label: string, w: number, hh: number): boolean {
+  const rec = ELEMENT_NOTATION_4[typeId];
+  if (!rec || rec.outline === 'junction') return true;
+  const top = rec.outline === 'object' || rec.outline === 'product' ? Math.min(14, hh / 3) + 15 : 17;
+  const margin = rec.glyph === 'none' ? PAD : GLYPH_SIZE + 6;
+  const width = w - margin * 2;
+  const maxLines = Math.max(1, Math.floor((hh - top - 4) / LABEL_LINE_HEIGHT) + 1);
+  const words = label.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  if (words.some((word) => textWidth(word) > width)) return false;
+  return wrapText(label, width, maxLines + 1).length <= maxLines;
+}
+
 export function elementPrimitive(input: ElementPrimitiveInput): SvgNode {
   const { typeId, label, w, h: hh, theme } = input;
   const x = input.x ?? 0;
@@ -125,7 +141,8 @@ export function elementPrimitive(input: ElementPrimitiveInput): SvgNode {
   }
 
   if (rec.outline === 'grouping') {
-    const tabW = Math.min(w, Math.max(60, textWidth(label) + 16));
+    // The label has a 5px margin each side and wraps with a safety margin: size the tab for both.
+    const tabW = Math.min(w, Math.max(60, Math.ceil(textWidth(label) * WRAP_SAFETY) + 12));
     const tabH = 18;
     return h('g', { className: 'am-element am-grouping', 'data-type': typeId },
       h('path', { d: `M${n(x)} ${n(y + tabH)} V${n(y)} H${n(x + tabW)} V${n(y + tabH)}`, fill: 'none', stroke, strokeWidth: 1, strokeDasharray: '5 3' }),

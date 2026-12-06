@@ -90,7 +90,7 @@
 
 /* Diagrams and their text equivalents */
 .ch-figure { margin: 0 0 10px; }
-.ch-figure .diagram-frame { max-height: 480px; padding: 8px; }
+.ch-figure .diagram-frame { max-height: 720px; padding: 8px; }
 .ch-figure figcaption { margin-top: 4px; }
 .ch-figure__legend { margin-top: 6px; }
 .ch-text { margin-top: 4px; font-size: 13px; }

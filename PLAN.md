@@ -111,11 +111,11 @@ Use safe JSON embedding, escaped text, allowlisted or sanitized rich documentati
 
 Ship original editable Architecture Lab examples with a brief, starter and completed models, expected checks, a runnable scenario and a publish walkthrough. Use campus service outage, admissions workflow, cloud migration, supplier risk and enrolment capacity to cover the five scenario types. Provide compact deterministic fixtures for assessment alongside larger examples for exploration.
 
-The larger examples are three IT-industry case studies (online retail platform, core banking modernisation, security operations and incident response). Each has every domain from motivation to implementation and migration, ten or more views that together show every element and relationship, saved generated views and several scenarios. Every scenario has an expected outcome that `apps/studio/src/examples/examples.test.ts` checks, and risk means are compared with an analytic value.
+The larger examples are six IT-industry case studies (online retail platform, core banking modernisation, security operations and incident response, running IT as a value chain, DevOps from commit to customer, platform engineering). Each has every domain from motivation to implementation and migration, ten or more views that together show every element and relationship (a nested element shows the relationship its nesting stands for), saved generated views and several scenarios. Every scenario has an expected outcome that `apps/studio/src/examples/examples.test.ts` checks, and risk means are compared with an analytic value.
 
 ## 2.11 Module K — Learn
 
-Sequence six units from notation and concepts, through relationships and viewpoints, cross-domain modelling, analysis, simulation assumptions, and publication/interchange. Each lesson includes a sourced explanation, verified canvas example, activity and debrief. Open examples as independent project copies.
+Sequence seven units from notation and concepts, through relationships and viewpoints, cross-domain modelling, analysis, simulation assumptions, publication/interchange, and nesting and containment. Each lesson includes a sourced explanation, verified canvas example, activity and debrief. Open examples as independent project copies.
 
 ## 2.12 Module L — Challenges and Formative Assessment
 

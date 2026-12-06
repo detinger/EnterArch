@@ -350,6 +350,19 @@ describe('scenario comparison', () => {
     const rb = fees.b as RiskRunRecord;
     expect([+ra.summary.mean.toFixed(2), +rb.summary.mean.toFixed(2)]).toEqual([1.63, 1.28]);
     expect([+ra.summary.pAnyLoss.toFixed(3), +rb.summary.pAnyLoss.toFixed(3)]).toEqual([0.215, 0.135]);
+    const desk = comparisonRuns(comparisonDef('desk'));
+    const da = (desk.a as CapacityRunRecord).stations.map((s) => [s.elementId, s.servers, +s.utilization.toFixed(3), +s.meanWait.toFixed(1)]);
+    const db = (desk.b as CapacityRunRecord).stations.map((s) => [s.elementId, s.servers, +s.utilization.toFixed(3), +s.meanWait.toFixed(1)]);
+    expect(da).toEqual([
+      ['ro-agent', 5, 0.942, 6.4],
+      ['ro-fulfiller', 8, 0.998, 39.7],
+    ]);
+    expect(db).toEqual([
+      ['ac-portal', 100, 0, 0],
+      ['ac-fulfil', 20, 0.049, 0],
+      ['ro-fulfiller', 8, 0.563, 0.1],
+    ]);
+    expect([(desk.a as CapacityRunRecord).stations[0].arrived, (desk.b as CapacityRunRecord).stations[0].arrived]).toEqual([299, 299]);
   });
 
   it('exactly one statement holds per task, computed from the two runs', () => {
@@ -359,7 +372,7 @@ describe('scenario comparison', () => {
         return [t.id, t.options.filter((o) => comparisonClaimHolds(o.claim, a, b)).map((o) => o.id)];
       }),
     );
-    expect(correct).toEqual({ 'cmp-wait': ['c'], 'cmp-why': ['c'], 'cmp-mean-loss': ['b'], 'cmp-bad-terms': ['c'] });
+    expect(correct).toEqual({ 'cmp-wait': ['c'], 'cmp-why': ['c'], 'cmp-mean-loss': ['b'], 'cmp-bad-terms': ['c'], 'cmp-desk-wait': ['a'], 'cmp-desk-why': ['b'] });
     for (const t of COMPARISON_TASKS) {
       expect(checkComparison(t, correct[t.id][0]).outcome).toBe('correct');
       for (const o of t.options.filter((x) => x.id !== correct[t.id][0])) {

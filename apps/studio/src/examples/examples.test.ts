@@ -1,76 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { getPolicy, reach } from '@hexarch/analysis';
-import { parseProject, type Project } from '@hexarch/archimate-core';
-import { validateProject } from '@hexarch/archimate-rules';
-import { blockedViewConnections } from '@hexarch/archimate-views';
-import { mean, runScenario, validateScenario, type RiskParams, type RunRecord } from '@hexarch/simulation';
 import { EXAMPLES } from './examples.ts';
-
-/** Run records differ only in id and wall-clock times between identical runs. */
-const stable = (r: RunRecord) => ({ ...r, id: '', startedAt: '', finishedAt: '' });
-
-/**
- * Expected total loss, computed without the engine: Σ p × E[loss] for the risks, plus, under
- * propagation, P(some reaching risk occurs) × E[affected loss] for each affected element.
- */
-function analyticRiskMean(project: Project, params: RiskParams): number {
-  let total = params.risks.reduce((sum, r) => sum + r.probability * mean(r.impact), 0);
-  const dep = params.dependence;
-  if (dep.kind === 'propagate') {
-    const policy = getPolicy(dep.policyId)!;
-    const reaches = params.risks.map((r) => ({
-      p: r.probability,
-      ids: new Set(reach(project, { seeds: [r.elementId], policy, direction: 'downstream', maxDepth: dep.maxDepth }).reached.map((x) => x.elementId)),
-    }));
-    for (const [id, dist] of Object.entries(dep.affectedImpact)) {
-      const none = reaches.filter((r) => r.ids.has(id)).reduce((q, r) => q * (1 - r.p), 1);
-      total += (1 - none) * mean(dist);
-    }
-  }
-  return total;
-}
-
-/** Within 4 standard errors of the analytic mean (false-failure rate about 1 in 16,000). */
-function expectAnalyticMean(project: Project, r: RunRecord) {
-  if (r.mode !== 'monte-carlo-risk') throw new Error(r.mode);
-  expect(Math.abs(r.summary.mean - analyticRiskMean(project, r.params))).toBeLessThan(4 * r.summary.stdError);
-}
-
-const affectedIds = (r: RunRecord) => {
-  if (r.mode !== 'impact-propagation') throw new Error(r.mode);
-  return r.affected.map((a) => a.elementId);
-};
-const blockedIds = (r: RunRecord) => {
-  if (r.mode !== 'impact-propagation') throw new Error(r.mode);
-  return r.trace.filter((e) => e.kind === 'blocked').map((e) => e.elementId);
-};
-const counter = (r: RunRecord) => {
-  if (r.mode !== 'behaviour') throw new Error(r.mode);
-  return (id: string) => r.activations.find((a) => a.elementId === id)?.count ?? 0;
-};
-const reachedAt = (r: RunRecord, plateauId: string) => {
-  if (r.mode !== 'migration') throw new Error(r.mode);
-  return r.timeline.find((t) => t.plateauId === plateauId)?.reachedAt;
-};
-const station = (r: RunRecord, id: string) => {
-  if (r.mode !== 'capacity') throw new Error(r.mode);
-  return r.stations.find((s) => s.elementId === id)!;
-};
-
-/** An AND join: each activation of `after` starts no earlier than the completions it waits for. */
-function expectJoinWaits(r: RunRecord, before: string[], after: string) {
-  if (r.mode !== 'behaviour') throw new Error(r.mode);
-  const times = (kind: 'start' | 'complete', id: string) => r.trace.filter((e) => e.kind === kind && e.elementId === id).map((e) => e.time);
-  const starts = times('start', after);
-  for (const id of before) {
-    const done = times('complete', id).sort((a, b) => a - b);
-    // The k-th start of `after` needs at least k completions of every branch before it.
-    starts.forEach((t, k) => expect(done[k], `${after} #${k + 1} waits for ${id}`).toBeLessThanOrEqual(t));
-  }
-}
+import {
+  affectedIds,
+  blockedIds,
+  counter,
+  describeExample,
+  expectAnalyticMean,
+  expectJoinWaits,
+  expectJunctionWaits,
+  reachedAt,
+  station,
+  type Check,
+} from './testing.ts';
 
 /** What each scenario must show (the "expected outcome" on its card, checked). Keyed by scenario id. */
-const EXPECT: Record<string, (r: RunRecord, project: Project) => void> = {
+const EXPECT: Record<string, Check> = {
   // ── Guided examples ──
   'scn-campus-outage': (r) => {
     const ids = affectedIds(r);
@@ -247,6 +191,256 @@ const EXPECT: Record<string, (r: RunRecord, project: Project) => void> = {
     expect(r.schedule.find((s) => s.workPackageId === 'wp-tabletop')).toMatchObject({ start: 9, finish: 10 });
     expect(r.schedule.filter((s) => s.critical).map((s) => s.workPackageId)).toEqual(expect.arrayContaining(['wp-logs', 'wp-soar']));
   },
+
+  // ── Running IT as a value chain ──
+  'scn-it-cmdb': (r) => {
+    const ids = affectedIds(r);
+    expect(ids).toEqual(
+      expect.arrayContaining(['as-ci', 'bp-approve', 'bp-diagnose', 'bp-deploy', 'bp-showback', 'bp-fulfil', 'vs-s2p', 'vs-r2d', 'vs-r2f', 'vs-d2c', 'bs-workplace', 'pl-chain']),
+    );
+    // Production and the tools that do not read configuration items keep running.
+    for (const id of ['ac-tms', 'ac-tracking', 'ac-itsm', 'ac-ci', 'ac-cd', 'ac-portal', 'ac-fulfil', 'ac-monitor']) expect(ids, id).not.toContain(id);
+    expect(blockedIds(r)).toEqual(['ac-monitor']);
+  },
+  'scn-it-incidents': (r) => {
+    const count = counter(r);
+    expect(count('ap-filter')).toBe(48);
+    expect(count('ev-selfhealed') + count('ap-open')).toBe(48);
+    // Every incident is closed exactly once; a failed confirmation loops back to diagnosis.
+    expect(count('ev-closed')).toBe(count('ap-open'));
+    expect(count('bp-diagnose')).toBe(count('ap-open') + 2);
+    expect(count('bp-workaround') + count('bp-rollback') + count('bp-hotfix')).toBe(count('bp-diagnose'));
+    expect(count('bp-verify')).toBe(count('bp-diagnose'));
+    // The fix path: the AND junction waits for the tested fix and the emergency approval.
+    expect(count('bp-hotfix')).toBe(5);
+    expect(count('bp-emergency')).toBe(count('bp-hotfix'));
+    expect(count('bp-deployfix')).toBe(count('bp-hotfix'));
+    expectJoinWaits(r, ['bp-hotfix', 'bp-emergency'], 'bp-deployfix');
+  },
+  'scn-it-desk-phone': (r) => {
+    if (r.mode !== 'capacity') throw new Error(r.mode);
+    expect(r.conservation.holds).toBe(true);
+    expect(station(r, 'ro-agent').utilization).toBeLessThan(0.97);
+    expect(station(r, 'ro-fulfiller').utilization).toBeGreaterThan(0.95);
+    expect(station(r, 'ro-fulfiller').maxQueue).toBeGreaterThan(30);
+    expect(r.warnings.some((w) => w.includes('ro-fulfiller') || w.includes('unstable'))).toBe(true);
+  },
+  'scn-it-desk-portal': (r) => {
+    if (r.mode !== 'capacity') throw new Error(r.mode);
+    expect(r.conservation.holds).toBe(true);
+    expect(r.warnings).toEqual([]);
+    expect(station(r, 'ro-fulfiller').utilization).toBeLessThan(0.7);
+    expect(station(r, 'ro-fulfiller').maxQueue).toBeLessThan(10);
+    expect(r.endToEnd.meanLatency).toBeLessThan(20);
+  },
+  'scn-it-risk': (r, p) => {
+    if (r.mode !== 'monte-carlo-risk') throw new Error(r.mode);
+    expectAnalyticMean(p, r);
+    const byShare = [...r.perElement].sort((a, b) => b.share - a.share).map((e) => e.elementId);
+    expect(byShare[0]).toBe('bp-deploy');
+    expect(byShare.indexOf('vs-d2c')).toBeLessThan(byShare.indexOf('vs-r2d'));
+    expect(byShare.indexOf('vs-r2d')).toBeLessThan(byShare.indexOf('vs-r2f'));
+  },
+  'scn-it-roadmap': (r) => {
+    if (r.mode !== 'migration') throw new Error(r.mode);
+    expect(reachedAt(r, 'pl-silos')).toBe(0);
+    expect(reachedAt(r, 'pl-connected')).toBe(9);
+    expect(reachedAt(r, 'pl-chain')).toBe(13);
+    expect(r.conflicts).toEqual([expect.objectContaining({ kind: 'fixed-start-before-prerequisite' })]);
+    expect(r.schedule.find((s) => s.workPackageId === 'wp-audit')).toMatchObject({ start: 8, finish: 9 });
+    expect(r.schedule.filter((s) => s.critical).map((s) => s.workPackageId)).toEqual(expect.arrayContaining(['wp-pipeline', 'wp-trace', 'wp-policy']));
+  },
+  // ── DevOps: from commit to customer ──
+  'scn-dev-day': (r) => {
+    if (r.mode !== 'behaviour') throw new Error(r.mode);
+    const count = counter(r);
+    expect(count('bp-merge')).toBe(30);
+    // Gate failures and rollbacks meet at the OR junction; every one comes back as a fix.
+    expect(count('st-report')).toBe(3);
+    expect(count('st-rollback')).toBe(2);
+    expect(count('bp-fix')).toBe(count('st-report') + count('st-rollback'));
+    // Merges and merged fixes both run the pipeline.
+    expect(count('ev-merged')).toBe(count('bp-merge') + count('bp-fix'));
+    for (const id of ['st-build', 'st-unit', 'st-contract', 'st-scan', 'st-gate']) expect(count(id), id).toBe(35);
+    expect(count('st-sign')).toBe(count('st-gate') - count('st-report'));
+    expect(count('st-promote')).toBe(count('st-analyse') - count('st-rollback'));
+    expect(count('ev-live')).toBe(30);
+    expectJoinWaits(r, ['st-unit', 'st-contract', 'st-scan'], 'st-gate');
+    const live = r.trace.filter((e) => e.kind === 'complete' && e.elementId === 'ev-live').map((e) => e.time);
+    expect(Math.min(...live)).toBeGreaterThan(50);
+    expect(Math.min(...live)).toBeLessThan(70);
+    expect(Math.max(...live)).toBeGreaterThan(510);
+    expect(Math.max(...live)).toBeLessThan(570);
+    for (const id of ['bp-code', 'bp-review', 'bp-assess', 'vs-plan']) expect(count(id), id).toBe(0);
+  },
+  'scn-dev-runners-peak': (r) => {
+    if (r.mode !== 'capacity') throw new Error(r.mode);
+    expect(r.conservation.holds).toBe(true);
+    expect(r.conservation.arrived).toBe(216);
+    const runners = station(r, 'nd-runners');
+    expect(runners.utilization).toBeGreaterThan(0.98);
+    expect(runners.maxQueue).toBe(20);
+    expect(runners.dropped).toBe(15);
+    expect(runners.meanWait).toBeGreaterThan(14);
+    expect(runners.meanWait).toBeLessThan(20);
+    expect(r.endToEnd.p95).toBeGreaterThan(40);
+    expect(station(r, 'ac-ci').utilization).toBeLessThan(0.05);
+    expect(station(r, 'ac-registry').utilization).toBeLessThan(0.2);
+  },
+  'scn-dev-runners-cache': (r) => {
+    if (r.mode !== 'capacity') throw new Error(r.mode);
+    expect(r.conservation.holds).toBe(true);
+    expect(r.conservation.arrived).toBe(216);
+    const runners = station(r, 'nd-runners');
+    expect(runners.utilization).toBeGreaterThan(0.4);
+    expect(runners.utilization).toBeLessThan(0.5);
+    expect(runners.dropped).toBe(0);
+    expect(runners.maxQueue).toBe(0);
+    expect(r.endToEnd.p95).toBeGreaterThan(8);
+    expect(r.endToEnd.p95).toBeLessThan(10);
+  },
+  'scn-dev-flags': (r) => {
+    const ids = affectedIds(r);
+    expect([...ids].sort()).toEqual(['ac-flags', 'as-flagadmin', 'as-flagrules', 'bp-release', 'do-flags', 'go-flow', 'oc-freq', 'pl-cd', 'rq-flags']);
+    expect([...new Set(blockedIds(r))].sort()).toEqual(['ac-sdk', 'bp-mitigate']);
+    for (const id of ['ac-sdk', 'as-flageval', 'ac-web', 'ac-api', 'ac-pay', 'as-web', 'as-booking', 'as-pay', 'bp-mitigate', 'bp-verify', 'ev-resolved']) {
+      expect(ids, id).not.toContain(id);
+    }
+  },
+  'scn-dev-budget': (r, p) => {
+    if (r.mode !== 'monte-carlo-risk') throw new Error(r.mode);
+    expectAnalyticMean(p, r);
+    expect(r.summary.mean).toBeGreaterThan(170);
+    expect(r.summary.mean).toBeLessThan(185);
+    const byShare = [...r.perElement].sort((a, b) => b.share - a.share);
+    expect(byShare.slice(0, 2).map((e) => e.elementId)).toEqual(['st-promote', 'ac-pay']);
+    expect(byShare[0].share).toBeGreaterThan(0.6);
+    expect(byShare[0].share).toBeLessThan(0.75);
+    const median = r.quantiles.find((q) => q.p === 0.5)!.value;
+    expect(median).toBeGreaterThan(125);
+    expect(median).toBeLessThan(145);
+    const over = (t: number) => r.exceedance.find((e) => e.threshold === t)!.probability;
+    expect(over(263)).toBeGreaterThan(0.16);
+    expect(over(263)).toBeLessThan(0.21);
+    expect(over(526)).toBeGreaterThan(0.03);
+    expect(over(526)).toBeLessThan(0.05);
+    expect(over(1_000)).toBeLessThan(over(526));
+  },
+  'scn-dev-roadmap': (r) => {
+    if (r.mode !== 'migration') throw new Error(r.mode);
+    expect(r.conflicts).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(reachedAt(r, 'pl-train')).toBe(0);
+    expect(reachedAt(r, 'pl-weekly')).toBe(8);
+    expect(reachedAt(r, 'pl-cd')).toBe(17);
+    const at = (id: string) => r.schedule.find((s) => s.workPackageId === id);
+    expect(at('wp-pipeline')).toMatchObject({ start: 5, finish: 8 });
+    expect(at('wp-oncall')).toMatchObject({ start: 4, finish: 6 });
+    expect(at('wp-flags')).toMatchObject({ start: 6, finish: 8 });
+    expect(at('wp-canary')).toMatchObject({ start: 11, finish: 14 });
+    expect(at('wp-retire')).toMatchObject({ start: 16, finish: 17 });
+  },
+
+  // ── Platform engineering ──
+  'scn-plat-control-plane': (r) => {
+    const ids = affectedIds(r);
+    expect(ids).toHaveLength(47);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'ts-api', 'ss-gitops', 'ac-orchestrator', 'ap-repo', 'ap-namespace', 'ap-deploy', 'bp-golden', 'bs-golden', 'bs-envs', 'ro-dev',
+        'go-fast', 'go-self', 'nd-prod', 'lo-region', 'pl-tickets', 'pl-paved', 'pl-product',
+      ]),
+    );
+    // Running workloads keep running: the namespaces stop the spread.
+    expect(blockedIds(r).sort()).toEqual(['nd-ns-billing', 'nd-ns-booking', 'nd-ns-driver', 'nd-ns-optim', 'nd-ns-pricing', 'nd-ns-tracking']);
+    for (const id of ['ac-booking', 'ac-tracking', 'ac-billing', 'ac-pricing', 'ac-driver', 'ac-optimiser', 'bs-book', 'bs-track', 'bs-invoice', 'ba-customers']) {
+      expect(ids, id).not.toContain(id);
+    }
+    // The ticket path does not use the cluster API.
+    for (const id of ['bp-ticket', 'ss-iac', 'ts-infra', 'ac-tickets']) expect(ids, id).not.toContain(id);
+    expect(r.warnings.some((w) => w.includes('cycle'))).toBe(true);
+  },
+  'scn-plat-golden-path': (r) => {
+    const count = counter(r);
+    expect(count('ev-need')).toBe(12);
+    for (const id of ['bp-choose', 'ap-scaffold', 'ap-repo', 'ap-namespace', 'ap-identity', 'ap-observe', 'ap-deploy', 'ev-live']) expect(count(id), id).toBe(12);
+    // Every request is checked once, plus once more after each fix.
+    expect(count('ap-policy')).toBe(16);
+    expect(count('bp-fix')).toBe(4);
+    expect(count('bp-exception')).toBe(2);
+    expect(count('ap-policy')).toBe(12 + count('bp-fix'));
+    expectJunctionWaits(r, ['ap-repo', 'ap-namespace', 'ap-identity', 'ap-observe'], 'j-join', 'j-recheck');
+    if (r.mode !== 'behaviour') throw new Error(r.mode);
+    const lastLive = Math.max(...r.trace.filter((e) => e.kind === 'complete' && e.elementId === 'ev-live').map((e) => e.time));
+    expect(lastLive).toBeGreaterThan(3000);
+    expect(lastLive).toBeLessThan(3200);
+    expect(r.warnings.some((w) => w.includes('never activated'))).toBe(true);
+  },
+  'scn-plat-tickets': (r) => {
+    if (r.mode !== 'capacity') throw new Error(r.mode);
+    expect(r.conservation.holds).toBe(true);
+    const pe = station(r, 'ro-pe');
+    expect(pe.utilization).toBeGreaterThan(0.88);
+    expect(pe.utilization).toBeLessThan(0.96);
+    expect(pe.maxQueue).toBe(18);
+    expect(pe.meanWait).toBeGreaterThan(3);
+    expect(pe.dropped).toBe(0);
+    expect(r.endToEnd.meanLatency).toBeGreaterThan(7);
+    expect(r.endToEnd.meanLatency).toBeLessThan(8.5);
+    expect(r.endToEnd.p95).toBeGreaterThan(12);
+    expect(r.endToEnd.p95).toBeLessThan(16);
+    expect(station(r, 'ss-iac').utilization).toBeLessThan(0.1);
+  },
+  'scn-plat-selfservice': (r) => {
+    if (r.mode !== 'capacity') throw new Error(r.mode);
+    expect(r.conservation.holds).toBe(true);
+    expect(r.conservation.dropped).toBe(0);
+    const pe = station(r, 'ro-pe');
+    expect(pe.utilization).toBeGreaterThan(0.1);
+    expect(pe.utilization).toBeLessThan(0.2);
+    expect(pe.maxQueue).toBeLessThanOrEqual(1);
+    expect(r.endToEnd.meanLatency).toBeGreaterThan(0.6);
+    expect(r.endToEnd.meanLatency).toBeLessThan(0.9);
+    expect(r.endToEnd.p95).toBeLessThan(1.6);
+  },
+  'scn-plat-incidents': (r, p) => {
+    if (r.mode !== 'monte-carlo-risk') throw new Error(r.mode);
+    expectAnalyticMean(p, r);
+    expect(r.summary.mean).toBeGreaterThan(75);
+    expect(r.summary.mean).toBeLessThan(85);
+    expect(r.quantiles.find((q) => q.p === 0.5)?.value).toBe(0);
+    const p99 = r.quantiles.find((q) => q.p === 0.99)!.value;
+    expect(p99).toBeGreaterThan(380);
+    expect(p99).toBeLessThan(470);
+    const over = (t: number) => r.exceedance.find((e) => e.threshold === t)!.probability;
+    expect(over(50)).toBeGreaterThan(0.22);
+    expect(over(50)).toBeLessThan(0.3);
+    expect(over(200)).toBeGreaterThan(0.19);
+    expect(over(200)).toBeLessThan(0.26);
+    const byShare = [...r.perElement].sort((a, b) => b.share - a.share).map((e) => e.elementId);
+    expect(byShare.slice(0, 2)).toEqual(['bs-book', 'ro-dev']);
+    expect(byShare.at(-1)).toBe('ac-registry');
+    // Booking and invoicing are reached by the same four risks, so they fail together.
+    const rate = (id: string) => r.perElement.find((e) => e.elementId === id)!.occurrenceRate;
+    expect(rate('bs-book')).toBe(rate('bs-invoice'));
+    expect(rate('bs-track')).toBeLessThan(rate('bs-book'));
+  },
+  'scn-plat-roadmap': (r) => {
+    if (r.mode !== 'migration') throw new Error(r.mode);
+    expect(reachedAt(r, 'pl-tickets')).toBe(0);
+    expect(reachedAt(r, 'pl-paved')).toBe(8);
+    expect(reachedAt(r, 'pl-product')).toBe(18);
+    expect(r.conflicts).toEqual([expect.objectContaining({ kind: 'fixed-start-before-prerequisite', ids: ['wp-retire', 'wp-migrate'] })]);
+    const at = (id: string) => r.schedule.find((s) => s.workPackageId === id);
+    expect(at('wp-paths')).toMatchObject({ start: 5, finish: 8 });
+    expect(at('wp-policy')).toMatchObject({ start: 9, finish: 13 });
+    expect(at('wp-showback')).toMatchObject({ start: 12, finish: 15 });
+    expect(at('wp-migrate')).toMatchObject({ start: 8, finish: 18 });
+    expect(at('wp-retire')).toMatchObject({ start: 17, finish: 18 });
+    expect(r.schedule.filter((s) => s.critical).map((s) => s.workPackageId).sort()).toEqual(
+      ['wp-catalogue', 'wp-gitops', 'wp-migrate', 'wp-paths', 'wp-portal', 'wp-retire'],
+    );
+  },
 };
 
 describe('example projects', () => {
@@ -273,44 +467,5 @@ describe('example projects', () => {
     expect(new Set(security.scenarios.map((s) => s.spec.mode)).size).toBe(5);
   });
 
-  for (const ex of EXAMPLES.filter((e) => e.status === 'available')) {
-    it(`${ex.title} builds a valid project with no errors`, () => {
-      const p = ex.build!();
-      expect(parseProject(JSON.parse(JSON.stringify(p))).ok).toBe(true);
-      const diagnostics = validateProject(p);
-      expect(diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
-      // The only warnings allowed are junction relationships, whose rule is still unresolved against C260.
-      const warnings = diagnostics.filter((d) => d.severity === 'warning');
-      for (const w of warnings) expect(`${w.code} ${w.message}`).toMatch(/^W-REL-002 .*A4-J01/);
-      // The views read like they do in Archi: no connection runs through another element.
-      for (const v of p.views) expect(blockedViewConnections(p, v), v.name).toEqual([]);
-    });
-
-    if (ex.kind === 'case-study') {
-      it(`${ex.title} shows every element and relationship in some view`, () => {
-        const p = ex.build!();
-        expect(Object.keys(p.elements).length).toBeGreaterThan(120);
-        expect(p.views.length).toBeGreaterThanOrEqual(10);
-        expect(p.generatedViews.length).toBeGreaterThanOrEqual(2);
-        const shownElements = new Set(p.views.flatMap((v) => v.nodes.map((n) => n.conceptId)));
-        const shownRelationships = new Set(p.views.flatMap((v) => v.connections.map((c) => c.relationshipId)));
-        expect(Object.keys(p.elements).filter((id) => !shownElements.has(id))).toEqual([]);
-        expect(Object.keys(p.relationships).filter((id) => !shownRelationships.has(id))).toEqual([]);
-      });
-    }
-
-    for (const scenario of ex.scenarios) {
-      it(`${ex.title}: “${scenario.name}” validates, is deterministic and shows the expected outcome`, async () => {
-        const p = ex.build!();
-        const { spec, name } = scenario;
-        expect(validateScenario(p, spec)).toEqual([]);
-        const a = await runScenario(p, spec, name);
-        const b = await runScenario(p, spec, name);
-        expect(a.mode).toBe(spec.mode);
-        expect(a.status).toBe('completed');
-        expect(stable(a)).toEqual(stable(b));
-        EXPECT[scenario.id](a, p);
-      });
-    }
-  }
+  for (const ex of EXAMPLES.filter((e) => e.status === 'available')) describeExample(ex, EXPECT);
 });

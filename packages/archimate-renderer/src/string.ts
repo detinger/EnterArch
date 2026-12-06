@@ -46,12 +46,10 @@ export function renderViewSvg(project: Project, view: View, theme: NotationTheme
     h('title', {}, view.name),
     markerDefs(idPrefix, theme),
     h('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill: theme.surface }),
-    ...scene.nodes
-      .filter((nd) => nd.typeId === 'grouping')
-      .map((nd) => elementPrimitive({ typeId: nd.typeId, label: nd.label, x: nd.box.x, y: nd.box.y, w: nd.box.w, h: nd.box.h, theme, variant: nd.variant, domainContext: nd.domainContext, junctionType: nd.junctionType })),
-    ...scene.nodes
-      .filter((nd) => nd.typeId !== 'grouping')
-      .map((nd) => elementPrimitive({ typeId: nd.typeId, label: nd.label, x: nd.box.x, y: nd.box.y, w: nd.box.w, h: nd.box.h, theme, variant: nd.variant, domainContext: nd.domainContext, junctionType: nd.junctionType })),
+    // Scene order: top-level groupings, then containers before the nodes nested in them.
+    ...scene.nodes.map((nd) =>
+      elementPrimitive({ typeId: nd.typeId, label: nd.label, x: nd.box.x, y: nd.box.y, w: nd.box.w, h: nd.box.h, theme, variant: nd.variant, domainContext: nd.domainContext, junctionType: nd.junctionType, nested: nd.nested }),
+    ),
     // Connections above elements, as in Archi: a line that crosses a box stays visible.
     ...scene.connections.map((c) =>
       relationshipPrimitive({

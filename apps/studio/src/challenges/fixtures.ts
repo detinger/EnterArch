@@ -9,12 +9,13 @@ import {
   type RelationshipType,
 } from '@hexarch/archimate-core';
 import type { CapacityParams, ImpactScenarioParams, RiskParams, ScenarioSpec } from '@hexarch/simulation';
+import { buildItValueChain, IT_SCENARIOS } from '../examples/itvaluechain.ts';
 
 /**
  * Compact, deterministic models for the formative challenges (PLAN.md 2.12). Every model is
  * original and synthetic, written for HEXarch; none is taken from a published case study.
  * Built in code with fixed ids and positions, so the same fixture always gives the same
- * answers. All fixtures except `brokenEnrolment` and `brokenLibraryHosting` validate with zero
+ * answers. One comparison reuses the IT value chain case study and two of its scenarios. All fixtures except `brokenEnrolment` and `brokenLibraryHosting` validate with zero
  * errors (see challenges.test.ts).
  */
 
@@ -319,6 +320,21 @@ export function feeRiskScenario(standby: boolean): { name: string; spec: { mode:
       },
     },
   };
+}
+
+/* ── Scenario comparison: the IT value chain's service desk ──────────────────── */
+
+/** The “Running IT as a value chain” case study, opened on its service desk view, which shows the stations of both runs. */
+export function itServiceDesk(): Project {
+  const p = buildItValueChain();
+  const view = p.views.find((v) => v.id === 'v-service-desk')!;
+  return { ...p, views: [view, ...p.views.filter((v) => v !== view)], workspace: { ...p.workspace, lastViewId: view.id } };
+}
+
+/** The case study's service desk scenario for requests by phone and e-mail, or through the portal. */
+export function deskScenario(channel: 'phone' | 'portal'): { name: string; spec: ScenarioSpec } {
+  const s = IT_SCENARIOS.find((x) => x.id === `scn-it-desk-${channel}`)!;
+  return { name: s.name, spec: s.spec };
 }
 
 /** Scenario list in the shape stored on a project (for "Open as a project copy"). */

@@ -127,14 +127,14 @@ test('every challenge type: wrong answer, feedback, retry, right answer', async 
   await expect(wait.getByRole('button', { name: 'Check answer' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(status(wait)).toContainText('Correct');
-  await expect(page.getByTestId('progress-comparison')).toHaveText('1 of 4 correct');
+  await expect(page.getByTestId('progress-comparison')).toHaveText('1 of 6 correct');
 
   // Progress: six right answers, and retrying one task resets only that task.
-  await expect(index).toContainText('6 of 29 correct');
+  await expect(index).toContainText('6 of 31 correct');
   await sel.getByRole('button', { name: /^Reset/ }).click();
   await expect(page.getByTestId('progress-selection')).toHaveText('0 of 5 correct');
   await expect(status(serve)).toContainText('Correct');
-  await expect(index).toContainText('5 of 29 correct');
+  await expect(index).toContainText('5 of 31 correct');
   expect(errors).toEqual([]);
 });
 
