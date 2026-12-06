@@ -606,7 +606,7 @@ export function generateFixture(profile: FixtureProfileId | FixtureProfile, opts
       type: 'impact-propagation',
       parameters: {
         seeds: seeds.map((elementId) => ({ elementId, time: 0 })),
-        policyId: 'enterarch-impact-v1',
+        policyId: 'hexarch-impact-v1',
         delays: { serving: { kind: 'uniform', min: 0.5, max: 2 }, realization: { kind: 'fixed', value: 0.5 } },
         resilient: first.pool.get('device')?.slice(0, 1) ?? [],
         maxTime: 10_000,

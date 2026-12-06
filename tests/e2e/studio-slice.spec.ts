@@ -46,7 +46,7 @@ test('example → modeler → simulation → results → offline HTML', async ({
 
   // The run record carries provenance and the expected affected elements, shown inline.
   await expect(page.getByRole('heading', { name: 'Run provenance' })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Run provenance' })).toContainText('enterarch-impact-engine/');
+  await expect(page.getByRole('region', { name: 'Run provenance' })).toContainText('hexarch-impact-engine/');
   // The run's result views are tab panels inside the Analyze page's Simulation panel.
   const affected = page.getByRole('tabpanel', { name: 'Simulation' }).getByRole('tabpanel');
   for (const name of ['Campus data centre', 'Submit coursework']) await expect(affected).toContainText(name);

@@ -31,7 +31,7 @@ export const J = (id: string): El => [id, 'junction'];
 export function params(overrides: Partial<ImpactScenarioParams> = {}): ImpactScenarioParams {
   return {
     seeds: [{ elementId: 'A', time: 0 }],
-    policyId: 'enterarch-impact-v1',
+    policyId: 'hexarch-impact-v1',
     delays: {},
     resilient: [],
     maxTime: 1000,

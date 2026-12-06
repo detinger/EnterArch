@@ -30,8 +30,7 @@ import type { Distribution, RiskParams, RiskRunRecord, RunMeta, RunMetric, Simul
  * - Per-sample totals are kept in a Float64Array (bounded by MAX_SAMPLES); statistics are
  *   recomputed from them on result(), over the samples drawn so far.
  */
-/** Keeps the former product name, like ENGINE_VERSION in types.ts. */
-export const RISK_ENGINE_VERSION = 'enterarch-risk-engine/0.1.0';
+export const RISK_ENGINE_VERSION = 'hexarch-risk-engine/0.1.0';
 
 const MAX_SAMPLES = 1_000_000;
 const DEFAULT_STEP = 1000;

@@ -35,7 +35,7 @@ test('Monte Carlo risk example: worker run, charts with tables, conventions and 
   const errors = watchErrors(page);
   await runExampleScenario(page, 'Supplier risk');
   const provenance = page.getByRole('region', { name: 'Run provenance' });
-  await expect(provenance).toContainText('enterarch-risk-engine/');
+  await expect(provenance).toContainText('hexarch-risk-engine/');
   await expect(provenance).toContainText('Monte Carlo risk');
   await expect(page.getByRole('tab', { name: 'Loss distribution' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('img', { name: /Total loss per sample/ })).toBeVisible();

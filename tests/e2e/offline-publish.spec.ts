@@ -233,7 +233,7 @@ test('opt-in run records replay offline on the views, with provenance as text', 
   const project = fixture();
   const impact = (await runScenario(
     project,
-    { mode: 'impact-propagation', params: { seeds: [{ elementId: 'el-db', time: 0 }], policyId: 'enterarch-impact-v1', delays: {}, resilient: [], maxTime: 1000, maxEvents: 10_000, seed: 7, timeUnit: 'h' } },
+    { mode: 'impact-propagation', params: { seeds: [{ elementId: 'el-db', time: 0 }], policyId: 'hexarch-impact-v1', delays: {}, resilient: [], maxTime: 1000, maxEvents: 10_000, seed: 7, timeUnit: 'h' } },
     `Database outage ${IMG_XSS}`,
   )) as ImpactRunRecord;
   const total = impact.affected.length;

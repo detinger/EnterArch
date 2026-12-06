@@ -18,8 +18,7 @@ import type { CapacityParams, CapacityRunRecord, Distribution, RunMeta, RunMetri
  * - Per-request statistics count the cohort that arrived at the first station at or after the
  *   warm-up; time-weighted statistics integrate over [warm-up, end] and include everyone.
  */
-/** Keeps the former product name, like ENGINE_VERSION in types.ts. */
-export const CAPACITY_ENGINE_VERSION = 'enterarch-capacity-engine/0.1.0';
+export const CAPACITY_ENGINE_VERSION = 'hexarch-capacity-engine/0.1.0';
 
 const DEFAULT_STEP = 1000;
 const MAX_EVENTS_LIMIT = 10_000_000;

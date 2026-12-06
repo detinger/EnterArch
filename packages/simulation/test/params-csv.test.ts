@@ -57,8 +57,8 @@ describe('runToCsv', () => {
     for (const expected of [
       '# scenario: Outage weekend',
       '# model hash: hash-test',
-      '# engine: enterarch-impact-engine/0.1.0',
-      '# policy: enterarch-impact-v1',
+      '# engine: hexarch-impact-engine/0.1.0',
+      '# policy: hexarch-impact-v1',
       '# seed: 9',
       '# time unit: h',
       '# termination: queue-empty',

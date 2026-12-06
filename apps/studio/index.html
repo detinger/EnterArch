@@ -11,19 +11,6 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
       try {
-        // Move settings saved under the product's former name (enterarch.*) to hexarch.* once.
-        var legacy = [];
-        for (var i = 0; i < localStorage.length; i++) {
-          var k = localStorage.key(i);
-          if (k && k.indexOf('enterarch.') === 0) legacy.push(k);
-        }
-        legacy.forEach(function (k) {
-          var next = 'hexarch.' + k.slice('enterarch.'.length);
-          if (localStorage.getItem(next) === null) localStorage.setItem(next, localStorage.getItem(k));
-          localStorage.removeItem(k);
-        });
-      } catch (e) {}
-      try {
         var p = localStorage.getItem('hexarch.theme') || 'system';
         var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';

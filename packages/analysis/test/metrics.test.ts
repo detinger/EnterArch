@@ -28,10 +28,10 @@ describe('metrics', () => {
   it('candidateBottlenecks ranks by downstream reach with an explanatory reason', () => {
     const top = candidateBottlenecks(project);
     expect(top.map((r) => r.elementId)).toEqual(['A', 'B']);
-    expect(top[0].reason).toBe('affects 3 elements under policy enterarch-impact-v1');
+    expect(top[0].reason).toBe('affects 3 elements under policy hexarch-impact-v1');
     expect(candidateBottlenecks(project, 1)).toHaveLength(1);
     expect(candidateBottlenecks(fixture(['A', 'B'], [['r', 'serving', 'A', 'B']]))[0].reason).toBe(
-      'affects 1 element under policy enterarch-impact-v1',
+      'affects 1 element under policy hexarch-impact-v1',
     );
   });
 });

@@ -20,7 +20,7 @@ export const ENGINE_VERSIONS: Record<SimulationMode, string> = {
   capacity: CAPACITY_ENGINE_VERSION,
 };
 
-const IMPACT_DEFAULTS: ImpactScenarioParams = { seeds: [], policyId: 'enterarch-impact-v1', delays: {}, resilient: [], maxTime: 1000, maxEvents: 10_000, seed: 1, timeUnit: 'h' };
+const IMPACT_DEFAULTS: ImpactScenarioParams = { seeds: [], policyId: 'hexarch-impact-v1', delays: {}, resilient: [], maxTime: 1000, maxEvents: 10_000, seed: 1, timeUnit: 'h' };
 
 /** Adapt the impact engine (which steps by trace events) to the generic run handle. */
 function impactAsSimulationRun(project: Project, params: ImpactScenarioParams, meta: RunMeta): SimulationRun<ImpactRunRecord> {

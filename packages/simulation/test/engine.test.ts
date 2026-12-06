@@ -31,7 +31,7 @@ describe('impact propagation engine', () => {
     ]);
     expect(rec).toMatchObject({
       id: 'run-test', mode: 'impact-propagation', status: 'completed', termination: 'queue-empty',
-      engineVersion: ENGINE_VERSION, policyId: 'enterarch-impact-v1', modelHash: 'hash-test', projectId: 'prj-fixture',
+      engineVersion: ENGINE_VERSION, policyId: 'hexarch-impact-v1', modelHash: 'hash-test', projectId: 'prj-fixture',
       modelRevision: 0, edition: 'archimate-4', clock: 'discrete-event', timeUnit: 'h', seed: 42,
       startedAt: '2026-01-01T00:00:00.000Z', finishedAt: '2026-01-01T00:00:00.000Z', warnings: [],
     });
